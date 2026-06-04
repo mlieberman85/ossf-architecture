@@ -1,0 +1,2 @@
+check-jsonschema>=0.29,<1.0
+PyYAML>=6.0,<7.0

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OSSF source-list exclusion record (v1)",
+  "description": "A source-inventory entry deliberately not catalogued. One record per file under data/exclusions/.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "excluded_text", "source", "reason", "decided_on"],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "excluded_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "source": {
+      "$ref": "common.schema.json#/$defs/source_citation"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "decided_on": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

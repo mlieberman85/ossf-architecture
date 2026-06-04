@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Common definitions for the OSSF architecture corpus (v1)",
+  "description": "Shared types referenced by project, working-group, and exclusion schemas.",
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*[a-z0-9]$",
+      "minLength": 2,
+      "maxLength": 80,
+      "description": "Stable kebab-case identifier; equals the filename stem."
+    },
+    "sdlc_stage": {
+      "type": "string",
+      "enum": [
+        "producer",
+        "source",
+        "build",
+        "distribution",
+        "consumer",
+        "dependencies"
+      ]
+    },
+    "persona": {
+      "type": "string",
+      "enum": [
+        "software-producer",
+        "software-distributor",
+        "software-consumer",
+        "other"
+      ]
+    },
+    "classification_status": {
+      "type": "string",
+      "enum": ["confirmed", "needs-review"]
+    },
+    "source_citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "description"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "retrieved": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "classified_sdlc_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "status"],
+      "properties": {
+        "value": { "$ref": "#/$defs/sdlc_stage" },
+        "status": { "$ref": "#/$defs/classification_status" },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/source_citation" },
+          "minItems": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "needs-review" } }, "required": ["status"] },
+          "then": { "required": ["note"] }
+        }
+      ]
+    },
+    "classified_persona_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "status"],
+      "properties": {
+        "value": { "$ref": "#/$defs/persona" },
+        "status": { "$ref": "#/$defs/classification_status" },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/source_citation" },
+          "minItems": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "needs-review" } }, "required": ["status"] },
+          "then": { "required": ["note"] }
+        }
+      ]
+    }
+  }
+}
