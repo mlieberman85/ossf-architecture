@@ -1,0 +1,38 @@
+id: openssf-model-signing
+name: OpenSSF Model Signing
+aliases:
+  - OMS
+  - Model Signing
+upstream_status: sandbox
+summary: Provides a library and CLI for signing and verifying machine-learning models, extending supply-chain integrity practices to AI artifacts.
+sdlc_stages:
+  - value: build
+    status: confirmed
+    sources:
+      - url: https://github.com/sigstore/model-transparency
+        description: Signs ML model artifacts as part of model build/release pipelines.
+  - value: distribution
+    status: confirmed
+    sources:
+      - url: https://github.com/sigstore/model-transparency
+        description: Signatures travel with the model through distribution to consumers.
+personas:
+  - value: software-producer
+    status: confirmed
+    sources:
+      - url: https://github.com/sigstore/model-transparency
+        description: ML producers sign models they release.
+  - value: software-consumer
+    status: confirmed
+    sources:
+      - url: https://github.com/sigstore/model-transparency
+        description: ML consumers verify models before use.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: US2 will resolve this against the working-group catalog; OMS is closely aligned with the AI/ML security working group.
+sources:
+  - url: https://openssf.org/projects/model-signing/
+    description: OSSF projects page entry; lists project as sandbox.
+    retrieved: '2026-06-03'
+  - url: https://github.com/sigstore/model-transparency
+    description: Project repository (under sigstore org).

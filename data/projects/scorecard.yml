@@ -1,0 +1,37 @@
+id: scorecard
+name: OpenSSF Scorecard
+aliases:
+  - Scorecard
+upstream_status: incubating
+summary: Evaluates open source projects for security risks by running automated checks against the source repository and assigning each a score.
+sdlc_stages:
+  - value: source
+    status: confirmed
+    sources:
+      - url: https://scorecard.dev/
+        description: Most checks target the source repository (branch protection, code review, tooling hygiene).
+  - value: build
+    status: needs-review
+    note: Some checks (signed releases, packaging) touch the build/release stage; confirm whether to also tag `build`.
+personas:
+  - value: software-producer
+    status: confirmed
+    sources:
+      - url: https://scorecard.dev/
+        description: Aimed at project maintainers to assess and improve their own posture.
+  - value: software-consumer
+    status: confirmed
+    sources:
+      - url: https://scorecard.dev/
+        description: Consumers use scores to assess dependencies.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: US2 will resolve this against the working-group catalog.
+sources:
+  - url: https://openssf.org/projects/scorecard/
+    description: OSSF projects page entry; lists project as incubating.
+    retrieved: '2026-06-03'
+  - url: https://scorecard.dev/
+    description: Project home.
+  - url: https://github.com/ossf/scorecard
+    description: Project repository.

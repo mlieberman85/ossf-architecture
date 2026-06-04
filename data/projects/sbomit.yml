@@ -1,0 +1,33 @@
+id: sbomit
+name: SBOMit
+upstream_status: sandbox
+summary: A format-independent component-attestation method that ties SBOM contents to verifiable build-time observations, improving SBOM trustworthiness.
+sdlc_stages:
+  - value: build
+    status: confirmed
+    sources:
+      - url: https://github.com/SBOMit/sbomit
+        description: Central concern is build-time attestation tying SBOM contents to observed build behavior.
+  - value: distribution
+    status: needs-review
+    note: Attested SBOMs travel with artifacts; confirm distribution-stage scope.
+personas:
+  - value: software-producer
+    status: confirmed
+    sources:
+      - url: https://github.com/SBOMit/sbomit
+        description: Producers integrate SBOMit into their build to emit attested SBOMs.
+  - value: software-consumer
+    status: confirmed
+    sources:
+      - url: https://github.com/SBOMit/sbomit
+        description: Consumers gain higher-assurance SBOMs to verify.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: US2 will resolve this against the working-group catalog.
+sources:
+  - url: https://openssf.org/projects/sbomit/
+    description: OSSF projects page entry; lists project as sandbox.
+    retrieved: '2026-06-03'
+  - url: https://github.com/SBOMit/sbomit
+    description: Project repository.

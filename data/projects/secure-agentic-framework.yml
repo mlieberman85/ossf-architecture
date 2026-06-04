@@ -1,0 +1,22 @@
+id: secure-agentic-framework
+name: Secure Agentic Framework
+upstream_status: unknown
+summary: An OSSF project approved by the TAC and currently in LF legal formation; public documentation is not yet available, so scope and classification are provisional.
+sdlc_stages:
+  - value: producer
+    status: needs-review
+    note: Provisional; "agentic framework" naming suggests developer/producer tooling (likely AI-assisted). Awaiting public docs.
+personas:
+  - value: software-producer
+    status: needs-review
+    note: Provisional; agentic-AI security tooling typically targets producers. Awaiting public docs.
+  - value: other
+    status: needs-review
+    note: Governance/policy aspects may apply if the framework addresses AI safety; awaiting public docs.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: US2 will resolve this against the working-group catalog; likely the AI/ML security working group given the topic area.
+sources:
+  - url: https://docs.google.com/document/d/1OxjsWHO2v8SfzG4KkqyJEAy8yn1GA1yjgN7QCm6q85Q/edit
+    description: Architecture meeting notes (2026-06-02) record TAC approval and ongoing LF legal formation.
+    retrieved: '2026-06-03'

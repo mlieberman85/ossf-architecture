@@ -1,0 +1,28 @@
+id: oss-crs
+name: OSS-CRS
+aliases:
+  - Open Source Cyber Reasoning System
+upstream_status: sandbox
+summary: A framework for LLM-based bug-finding and bug-fixing systems applied to open source software, exploring autonomous vulnerability discovery and remediation.
+sdlc_stages:
+  - value: source
+    status: confirmed
+    sources:
+      - url: https://openssf.org/projects/oss-crs/
+        description: Acts on source code to find and fix bugs.
+  - value: producer
+    status: needs-review
+    note: The framework targets developer/producer workflows; confirm formal stage scoping with upstream docs.
+personas:
+  - value: software-producer
+    status: confirmed
+    sources:
+      - url: https://openssf.org/projects/oss-crs/
+        description: Producers use OSS-CRS to find and fix issues in their own code.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: US2 will resolve this against the working-group catalog; OSS-CRS is closely aligned with the AI/ML security working group.
+sources:
+  - url: https://openssf.org/projects/oss-crs/
+    description: OSSF projects page entry; lists project as sandbox.
+    retrieved: '2026-06-03'

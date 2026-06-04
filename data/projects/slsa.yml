@@ -1,0 +1,35 @@
+id: slsa
+name: SLSA
+aliases:
+  - Supply-chain Levels for Software Artifacts
+upstream_status: graduated
+summary: A security framework with a checklist of standards and controls to prevent tampering and improve integrity of software artifacts across any supply chain.
+sdlc_stages:
+  - value: build
+    status: confirmed
+    sources:
+      - url: https://slsa.dev/
+        description: SLSA's central concern is build integrity and provenance.
+  - value: distribution
+    status: needs-review
+    note: SLSA provenance flows through distribution channels; confirm whether the framework formally scopes distribution-stage controls.
+personas:
+  - value: software-producer
+    status: confirmed
+    sources:
+      - url: https://slsa.dev/
+        description: Producers adopt SLSA levels for their build pipelines.
+  - value: software-consumer
+    status: confirmed
+    sources:
+      - url: https://slsa.dev/
+        description: Consumers verify SLSA provenance to gauge supply-chain assurance.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: US2 will resolve this against the working-group catalog; SLSA has its own community/steering structure within OSSF.
+sources:
+  - url: https://openssf.org/projects/slsa/
+    description: OSSF projects page entry; lists project as graduated.
+    retrieved: '2026-06-03'
+  - url: https://slsa.dev/
+    description: Project home and specification.

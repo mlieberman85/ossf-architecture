@@ -1,0 +1,46 @@
+id: sigstore
+name: Sigstore
+upstream_status: graduated
+summary: A standard and toolchain for signing, verifying, and protecting software artifacts using keyless signing backed by transparency logs.
+sdlc_stages:
+  - value: build
+    status: confirmed
+    sources:
+      - url: https://www.sigstore.dev/
+        description: Signs build outputs (artifacts) as part of the build/release pipeline.
+  - value: distribution
+    status: confirmed
+    sources:
+      - url: https://www.sigstore.dev/
+        description: Signatures travel with the artifact through distribution channels.
+  - value: consumer
+    status: needs-review
+    note: Sigstore's verification flows are exercised by consumers at install time; confirm with upstream verification docs.
+personas:
+  - value: software-producer
+    status: confirmed
+    sources:
+      - url: https://www.sigstore.dev/
+        description: Producers use cosign/fulcio/rekor to sign their releases.
+  - value: software-distributor
+    status: confirmed
+    sources:
+      - url: https://www.sigstore.dev/
+        description: Distributors (registries, package managers) integrate verification.
+  - value: software-consumer
+    status: confirmed
+    sources:
+      - url: https://www.sigstore.dev/
+        description: Consumers verify artifacts at install/use time.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: US2 will resolve this against the working-group catalog.
+sources:
+  - url: https://openssf.org/projects/sigstore/
+    description: OSSF projects page entry; lists project as graduated.
+    retrieved: '2026-06-03'
+  - url: https://www.sigstore.dev/
+
+    description: Project home.
+  - url: https://github.com/sigstore
+    description: GitHub organization.

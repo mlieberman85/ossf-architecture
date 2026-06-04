@@ -1,0 +1,35 @@
+id: guac
+name: GUAC
+aliases:
+  - Graph for Understanding Artifact Composition
+upstream_status: incubating
+summary: Aggregates software security metadata (SBOMs, provenance, vulnerabilities) into a graph database to provide directed, actionable insights about the supply chain.
+sdlc_stages:
+  - value: dependencies
+    status: confirmed
+    sources:
+      - url: https://guac.sh/
+        description: GUAC's central concern is making sense of dependency and provenance graphs across the supply chain.
+  - value: consumer
+    status: needs-review
+    note: Consumers query GUAC for supply-chain insights at evaluation time; confirm formal stage scoping with upstream docs.
+personas:
+  - value: software-consumer
+    status: confirmed
+    sources:
+      - url: https://guac.sh/
+        description: Primarily aimed at consumers/manufacturers evaluating their dependency graph.
+  - value: software-producer
+    status: needs-review
+    note: Producers may also publish/consume their own metadata via GUAC; confirm with upstream guidance.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: US2 will resolve this against the working-group catalog.
+sources:
+  - url: https://openssf.org/projects/guac/
+    description: OSSF projects page entry; lists project as incubating.
+    retrieved: '2026-06-03'
+  - url: https://guac.sh/
+    description: Project home.
+  - url: https://github.com/guacsec/guac
+    description: Project repository.

@@ -1,0 +1,28 @@
+id: fuzz-introspector
+name: Fuzz Introspector
+upstream_status: sandbox
+summary: Improves the fuzzing experience for projects by providing visibility into fuzzer coverage and reachability.
+sdlc_stages:
+  - value: source
+    status: confirmed
+    sources:
+      - url: https://github.com/ossf/fuzz-introspector
+        description: Operates on source code and fuzzer harnesses to improve coverage.
+  - value: build
+    status: needs-review
+    note: Fuzzing happens in CI/build pipelines; confirm whether the project formally scopes the build stage.
+personas:
+  - value: software-producer
+    status: confirmed
+    sources:
+      - url: https://github.com/ossf/fuzz-introspector
+        description: Producers running fuzzers benefit from the introspection.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: US2 will resolve this against the working-group catalog.
+sources:
+  - url: https://openssf.org/projects/fuzz-introspector/
+    description: OSSF projects page entry; lists project as sandbox.
+    retrieved: '2026-06-03'
+  - url: https://github.com/ossf/fuzz-introspector
+    description: Project repository.

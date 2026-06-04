@@ -1,0 +1,35 @@
+id: package-analysis
+name: Package Analysis
+upstream_status: sandbox
+summary: Dynamically and statically analyzes packages from open source package registries to detect malicious behavior such as credential exfiltration and backdoors.
+sdlc_stages:
+  - value: distribution
+    status: confirmed
+    sources:
+      - url: https://github.com/ossf/package-analysis
+        description: Analyzes packages at the distribution layer (registries).
+  - value: dependencies
+    status: confirmed
+    sources:
+      - url: https://github.com/ossf/package-analysis
+        description: Central concern is identifying malicious dependencies before they reach consumers.
+personas:
+  - value: software-distributor
+    status: confirmed
+    sources:
+      - url: https://github.com/ossf/package-analysis
+        description: Registries integrate Package Analysis to detect bad packages they host.
+  - value: software-consumer
+    status: confirmed
+    sources:
+      - url: https://github.com/ossf/package-analysis
+        description: Consumers benefit from upstream detection of malicious packages.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: US2 will resolve this against the working-group catalog; likely Securing Software Repositories WG.
+sources:
+  - url: https://openssf.org/projects/package-analysis/
+    description: OSSF projects page entry; lists project as sandbox.
+    retrieved: '2026-06-03'
+  - url: https://github.com/ossf/package-analysis
+    description: Project repository.

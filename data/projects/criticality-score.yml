@@ -1,0 +1,28 @@
+id: criticality-score
+name: Criticality Score
+upstream_status: sandbox
+summary: Computes a criticality score for open source projects based on signals such as contributor count, dependents, and update cadence to identify projects that warrant prioritized attention.
+sdlc_stages:
+  - value: dependencies
+    status: confirmed
+    sources:
+      - url: https://github.com/ossf/criticality_score
+        description: Central concern is identifying critical dependencies in the ecosystem.
+personas:
+  - value: software-consumer
+    status: confirmed
+    sources:
+      - url: https://github.com/ossf/criticality_score
+        description: Consumers and ecosystem stewards use scores to prioritize attention.
+  - value: other
+    status: needs-review
+    note: Funders and policy orgs reportedly use criticality scores to direct support; confirm with upstream documentation.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: US2 will resolve this against the working-group catalog.
+sources:
+  - url: https://openssf.org/projects/criticality-score/
+    description: OSSF projects page entry; lists project as sandbox.
+    retrieved: '2026-06-03'
+  - url: https://github.com/ossf/criticality_score
+    description: Project repository.

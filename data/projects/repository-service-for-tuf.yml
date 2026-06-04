@@ -1,0 +1,32 @@
+id: repository-service-for-tuf
+name: Repository Service for TUF
+aliases:
+  - RSTUF
+upstream_status: incubating
+summary: A service implementation of The Update Framework (TUF) that secures content downloads from tampering between a repository and its clients.
+sdlc_stages:
+  - value: distribution
+    status: confirmed
+    sources:
+      - url: https://repository-service-tuf.readthedocs.io/
+        description: RSTUF sits at the distribution layer, protecting artifact transit between repo and client.
+personas:
+  - value: software-distributor
+    status: confirmed
+    sources:
+      - url: https://repository-service-tuf.readthedocs.io/
+        description: Distributors run RSTUF to protect what they serve.
+  - value: software-consumer
+    status: confirmed
+    sources:
+      - url: https://repository-service-tuf.readthedocs.io/
+        description: Consumers benefit via tamper-resistant downloads.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: US2 will resolve this against the working-group catalog.
+sources:
+  - url: https://openssf.org/projects/repository-service-for-tuf/
+    description: OSSF projects page entry; lists project as incubating.
+    retrieved: '2026-06-03'
+  - url: https://repository-service-tuf.readthedocs.io/
+    description: Project documentation.

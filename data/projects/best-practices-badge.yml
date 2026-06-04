@@ -1,0 +1,36 @@
+id: best-practices-badge
+name: Best Practices Badge
+aliases:
+  - OpenSSF Best Practices Badge
+  - CII Best Practices Badge
+upstream_status: graduated
+summary: Awards badges to FLOSS projects that follow a set of security and quality best practices; serves as a self-assessment and signal for downstream users.
+sdlc_stages:
+  - value: source
+    status: confirmed
+    sources:
+      - url: https://www.bestpractices.dev/en
+        description: Project home; badge criteria target repository hygiene and source-level practices.
+  - value: producer
+    status: confirmed
+    sources:
+      - url: https://www.bestpractices.dev/en
+        description: Targets project maintainers (producers) with self-assessment criteria.
+personas:
+  - value: software-producer
+    status: confirmed
+    sources:
+      - url: https://www.bestpractices.dev/en
+        description: Maintainers complete the badge self-assessment for their own project.
+  - value: software-consumer
+    status: needs-review
+    note: Consumers reportedly use the badge as a heuristic when evaluating dependencies; confirm with upstream documentation.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: US2 will resolve this against the working-group catalog; likely the OpenSSF Best Practices WG.
+sources:
+  - url: https://openssf.org/projects/best-practices-badge/
+    description: OSSF projects page entry; lists project as graduated.
+    retrieved: '2026-06-03'
+  - url: https://github.com/coreinfrastructure/best-practices-badge
+    description: Project repository.

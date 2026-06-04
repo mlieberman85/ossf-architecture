@@ -1,0 +1,33 @@
+id: zarf
+name: Zarf
+upstream_status: sandbox
+summary: Enables continuous software delivery onto air-gapped, disconnected, or otherwise constrained systems by bundling applications and their dependencies into portable packages.
+sdlc_stages:
+  - value: distribution
+    status: confirmed
+    sources:
+      - url: https://zarf.dev/
+        description: Zarf packages and distributes software bundles for disconnected delivery.
+  - value: consumer
+    status: confirmed
+    sources:
+      - url: https://zarf.dev/
+        description: Operators consume Zarf packages on the target (disconnected) environment.
+personas:
+  - value: software-consumer
+    status: confirmed
+    sources:
+      - url: https://zarf.dev/
+        description: Aimed at operators / end-users deploying into constrained environments.
+  - value: software-distributor
+    status: needs-review
+    note: Zarf reshapes the distribution model; confirm whether to classify the project as a distributor itself or a tool used by distributors.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: US2 will resolve this against the working-group catalog.
+sources:
+  - url: https://openssf.org/projects/zarf/
+    description: OSSF projects page entry; lists project as sandbox.
+    retrieved: '2026-06-03'
+  - url: https://zarf.dev/
+    description: Project home.
