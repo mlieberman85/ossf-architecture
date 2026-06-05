@@ -22,12 +22,14 @@ personas:
   - value: software-distributor
     status: needs-review
     note: Zarf reshapes the distribution model; confirm whether to classify the project as a distributor itself or a tool used by distributors.
-stewarded_by: unknown
-stewarded_by_status: needs-review
-stewarded_by_note: US2 will resolve this against the working-group catalog.
+stewarded_by: supply-chain-integrity
+stewarded_by_status: confirmed
 sources:
   - url: https://openssf.org/projects/zarf/
     description: OSSF projects page entry; lists project as sandbox.
     retrieved: '2026-06-03'
   - url: https://zarf.dev/
     description: Project home.
+  - url: https://github.com/ossf/tac
+    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+    retrieved: '2026-06-04'

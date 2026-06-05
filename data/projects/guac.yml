@@ -22,9 +22,8 @@ personas:
   - value: software-producer
     status: needs-review
     note: Producers may also publish/consume their own metadata via GUAC; confirm with upstream guidance.
-stewarded_by: unknown
-stewarded_by_status: needs-review
-stewarded_by_note: US2 will resolve this against the working-group catalog.
+stewarded_by: supply-chain-integrity
+stewarded_by_status: confirmed
 sources:
   - url: https://openssf.org/projects/guac/
     description: OSSF projects page entry; lists project as incubating.
@@ -33,3 +32,6 @@ sources:
     description: Project home.
   - url: https://github.com/guacsec/guac
     description: Project repository.
+  - url: https://github.com/ossf/tac
+    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+    retrieved: '2026-06-04'

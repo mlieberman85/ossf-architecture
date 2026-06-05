@@ -20,12 +20,14 @@ personas:
   - value: other
     status: needs-review
     note: Compliance teams reportedly use Minder; confirm formal persona scope.
-stewarded_by: unknown
-stewarded_by_status: needs-review
-stewarded_by_note: US2 will resolve this against the working-group catalog.
+stewarded_by: orbit
+stewarded_by_status: confirmed
 sources:
   - url: https://openssf.org/projects/minder/
     description: OSSF projects page entry; lists project as sandbox.
     retrieved: '2026-06-03'
   - url: https://github.com/mindersec/minder
     description: Project repository.
+  - url: https://github.com/ossf/tac
+    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+    retrieved: '2026-06-04'

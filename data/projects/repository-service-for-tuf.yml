@@ -21,12 +21,14 @@ personas:
     sources:
       - url: https://repository-service-tuf.readthedocs.io/
         description: Consumers benefit via tamper-resistant downloads.
-stewarded_by: unknown
-stewarded_by_status: needs-review
-stewarded_by_note: US2 will resolve this against the working-group catalog.
+stewarded_by: securing-software-repositories
+stewarded_by_status: confirmed
 sources:
   - url: https://openssf.org/projects/repository-service-for-tuf/
     description: OSSF projects page entry; lists project as incubating.
     retrieved: '2026-06-03'
   - url: https://repository-service-tuf.readthedocs.io/
     description: Project documentation.
+  - url: https://github.com/ossf/tac
+    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+    retrieved: '2026-06-04'

@@ -12,7 +12,7 @@ personas:
     note: Provisional; fuzzing tools typically target producers (maintainers running fuzzers). Awaiting public docs.
 stewarded_by: unknown
 stewarded_by_status: needs-review
-stewarded_by_note: US2 will resolve this against the working-group catalog once the project's formation is complete.
+stewarded_by_note: Project still in LF formation; stewarding WG not yet assigned in ossf/tac README at the 2026-06-04 retrieval.
 sources:
   - url: https://docs.google.com/document/d/1OxjsWHO2v8SfzG4KkqyJEAy8yn1GA1yjgN7QCm6q85Q/edit
     description: Architecture meeting notes (2026-06-02) record TAC approval and ongoing LF legal formation.

@@ -21,7 +21,7 @@ personas:
         description: Producers use OSS-CRS to find and fix issues in their own code.
 stewarded_by: unknown
 stewarded_by_status: needs-review
-stewarded_by_note: US2 will resolve this against the working-group catalog; OSS-CRS is closely aligned with the AI/ML security working group.
+stewarded_by_note: No WG mapping found in the ossf/tac README at the 2026-06-04 retrieval; needs upstream confirmation.
 sources:
   - url: https://openssf.org/projects/oss-crs/
     description: OSSF projects page entry; lists project as sandbox.

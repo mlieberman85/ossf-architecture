@@ -22,9 +22,8 @@ personas:
   - value: software-producer
     status: needs-review
     note: Producers may publish OSV records for vulnerabilities in their software; confirm formal persona scope.
-stewarded_by: unknown
-stewarded_by_status: needs-review
-stewarded_by_note: US2 will resolve this against the working-group catalog.
+stewarded_by: vulnerability-disclosures
+stewarded_by_status: confirmed
 sources:
   - url: https://openssf.org/projects/osv-schema/
     description: OSSF projects page entry; lists project as sandbox.
@@ -33,3 +32,6 @@ sources:
     description: Schema specification.
   - url: https://github.com/ossf/osv-schema
     description: Project repository.
+  - url: https://github.com/ossf/tac
+    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+    retrieved: '2026-06-04'

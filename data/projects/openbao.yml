@@ -24,7 +24,7 @@ personas:
         description: Operators/end-users consume OpenBao at runtime.
 stewarded_by: unknown
 stewarded_by_status: needs-review
-stewarded_by_note: US2 will resolve this against the working-group catalog.
+stewarded_by_note: No WG mapping found in the ossf/tac README at the 2026-06-04 retrieval; needs upstream confirmation.
 sources:
   - url: https://openssf.org/projects/openbao/
     description: OSSF projects page entry; lists project as sandbox.

@@ -24,12 +24,14 @@ personas:
     sources:
       - url: https://github.com/ossf/package-analysis
         description: Consumers benefit from upstream detection of malicious packages.
-stewarded_by: unknown
-stewarded_by_status: needs-review
-stewarded_by_note: US2 will resolve this against the working-group catalog; likely Securing Software Repositories WG.
+stewarded_by: securing-software-repositories
+stewarded_by_status: confirmed
 sources:
   - url: https://openssf.org/projects/package-analysis/
     description: OSSF projects page entry; lists project as sandbox.
     retrieved: '2026-06-03'
   - url: https://github.com/ossf/package-analysis
     description: Project repository.
+  - url: https://github.com/ossf/tac
+    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+    retrieved: '2026-06-04'
