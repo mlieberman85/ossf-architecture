@@ -1,0 +1,24 @@
+id: bear
+name: BEAR (Belonging, Empowerment, Allyship, and Representation)
+type: working-group
+summary: Focuses on increasing representation and strengthening the effectiveness of the cybersecurity workforce through belonging, empowerment, allyship, and representation initiatives.
+sdlc_stages:
+  - value: producer
+    status: needs-review
+    note: BEAR primarily targets community and workforce development rather than a specific SDLC stage; confirm whether `producer` is the appropriate placement or if a broader classification is needed.
+personas:
+  - value: other
+    status: confirmed
+    sources:
+      - url: https://openssf.org/community/openssf-working-groups/
+        description: BEAR's scope is community/governance/representation, fitting the `other` persona (governance, advocacy).
+  - value: software-producer
+    status: needs-review
+    note: BEAR's work shapes the producer community indirectly via DEI initiatives; confirm scope.
+sources:
+  - url: https://openssf.org/community/openssf-working-groups/
+    description: Working group landing page lists BEAR as an active WG.
+    retrieved: '2026-06-04'
+  - url: https://github.com/ossf/tac
+    description: ossf/tac README enumerates BEAR as an active WG.
+    retrieved: '2026-06-04'

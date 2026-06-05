@@ -1,0 +1,26 @@
+id: security-tooling
+name: Security Tooling
+type: working-group
+summary: Provides the best security tools for open source developers and makes them universally accessible.
+sdlc_stages:
+  - value: source
+    status: needs-review
+    note: Security tooling spans multiple SDLC stages; many of its projects (Bomctl, Protobom, SBOMit, Fuzz Introspector) sit closer to build than source. Confirm primary stage scoping with WG charter.
+  - value: build
+    status: confirmed
+    sources:
+      - url: https://github.com/ossf/tac
+        description: Stewarded projects (SBOMit, Protobom, Bomctl, Fuzz Introspector) cluster around build-time SBOM and fuzzing tooling.
+personas:
+  - value: software-producer
+    status: confirmed
+    sources:
+      - url: https://openssf.org/community/openssf-working-groups/
+        description: Tools targeted at open source developers (producers).
+sources:
+  - url: https://openssf.org/community/openssf-working-groups/
+    description: Working group landing page lists Security Tooling as an active WG.
+    retrieved: '2026-06-04'
+  - url: https://github.com/ossf/tac
+    description: ossf/tac README enumerates this WG and its stewarded projects.
+    retrieved: '2026-06-04'

@@ -1,0 +1,21 @@
+id: global-cyber-policy
+name: Global Cyber Policy
+type: working-group
+summary: Provides a multi-discipline approach to international regulation and legislation and the application of cybersecurity frameworks.
+sdlc_stages:
+  - value: producer
+    status: needs-review
+    note: Policy work indirectly shapes producer-side practices; confirm whether the WG self-identifies with a primary SDLC stage.
+personas:
+  - value: other
+    status: confirmed
+    sources:
+      - url: https://openssf.org/community/openssf-working-groups/
+        description: Policy/regulatory scope clearly fits the `other` persona (governance, policy).
+sources:
+  - url: https://openssf.org/community/openssf-working-groups/
+    description: Working group landing page lists Global Cyber Policy as an active WG.
+    retrieved: '2026-06-04'
+  - url: https://github.com/ossf/tac
+    description: ossf/tac README enumerates Global Cyber Policy as an active WG.
+    retrieved: '2026-06-04'
