@@ -1,0 +1,20 @@
+# Optional pre-commit configuration.
+#
+# To enable:
+#   pip install pre-commit
+#   pre-commit install
+#
+# This runs `make validate` on every commit so schema/lint failures
+# surface before they reach CI. Skip with `git commit --no-verify` if
+# you really need to (e.g. WIP commits on a feature branch).
+
+repos:
+  - repo: local
+    hooks:
+      - id: validate-corpus
+        name: validate OSSF architecture corpus
+        entry: make validate
+        language: system
+        pass_filenames: false
+        # Only run when YAML records or schemas change.
+        files: '^(data/.*\.ya?ml|schemas/.*\.json|scripts/(validate\.sh|lint_corpus\.py))$'
