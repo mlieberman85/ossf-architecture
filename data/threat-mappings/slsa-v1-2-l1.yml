@@ -1,0 +1,11 @@
+id: slsa-v1-2-l1
+slsa_version: v1.2
+threat_code: L1
+label: Tamper with recorded expectations
+description: Modify verifier's configuration to accept unauthorized artifacts. Mitigated by requiring
+  two-party authorization for expectation changes.
+mitigations: []
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat L1.
+  retrieved: '2026-06-08'

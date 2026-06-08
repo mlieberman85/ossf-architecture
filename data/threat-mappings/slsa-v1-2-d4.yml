@@ -1,0 +1,17 @@
+id: slsa-v1-2-d4
+slsa_version: v1.2
+threat_code: D4
+label: Build from unofficial parameters
+description: Inject malicious behavior through build environment variables or flags. Mitigated by verifying
+  all external parameters match expected values.
+mitigations:
+- ref: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SLSA provenance records external parameters used in the build.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat D4.
+  retrieved: '2026-06-08'

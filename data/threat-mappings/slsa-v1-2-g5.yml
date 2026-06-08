@@ -1,0 +1,23 @@
+id: slsa-v1-2-g5
+slsa_version: v1.2
+threat_code: G5
+label: Tamper with artifact after upload
+description: Modify benign package post-publication while retaining attestation. SLSA Build L1 requires
+  the subject hash match the served artifact.
+mitigations:
+- ref: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SLSA Build L1's subject-hash verification detects post-upload tampering.
+    retrieved: '2026-06-08'
+- ref: repository-service-for-tuf
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: RSTUF uses TUF metadata to detect tampering between repository and client.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat G5.
+  retrieved: '2026-06-08'

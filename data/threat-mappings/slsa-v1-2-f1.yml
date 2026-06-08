@@ -1,0 +1,17 @@
+id: slsa-v1-2-f1
+slsa_version: v1.2
+threat_code: F1
+label: Build with untrusted CI/CD
+description: Use unofficial pipeline not meeting security standards. Mitigated by verifying the builder
+  matches the expected value in provenance.
+mitigations:
+- ref: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SLSA provenance identifies the builder; verifiers can reject unexpected builders.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat F1.
+  retrieved: '2026-06-08'

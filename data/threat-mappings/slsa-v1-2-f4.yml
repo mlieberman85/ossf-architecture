@@ -1,0 +1,23 @@
+id: slsa-v1-2-f4
+slsa_version: v1.2
+threat_code: F4
+label: Tamper with provenance
+description: Modify provenance metadata to pass expectations checks. SLSA Build L2 requires a valid cryptographic
+  signature on provenance.
+mitigations:
+- ref: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SLSA Build L2 requires a cryptographic signature on provenance.
+    retrieved: '2026-06-08'
+- ref: sigstore
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: Sigstore provides the keyless signing infrastructure SLSA Build L2 typically relies on.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat F4.
+  retrieved: '2026-06-08'

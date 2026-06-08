@@ -1,0 +1,11 @@
+id: slsa-v1-2-g2
+slsa_version: v1.2
+threat_code: G2
+label: Issue VSA from untrusted intermediary
+description: An unauthorized entity issues a verification summary for a malicious package. Mitigated by
+  verifying VSAs come from a trusted intermediary only.
+mitigations: []
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat G2.
+  retrieved: '2026-06-08'

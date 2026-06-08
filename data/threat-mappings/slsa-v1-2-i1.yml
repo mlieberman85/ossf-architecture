@@ -1,0 +1,11 @@
+id: slsa-v1-2-i1
+slsa_version: v1.2
+threat_code: I1
+label: Improper usage
+description: Software used insecurely, enabling adversary compromise. Not addressed by SLSA; complemented
+  by 'Secure by Design' practices.
+mitigations: []
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat I1.
+  retrieved: '2026-06-08'

@@ -1,0 +1,17 @@
+id: slsa-v1-2-b3
+slsa_version: v1.2
+threat_code: B3
+label: Use robot account to submit change
+description: Exploit automated accounts with change submission privileges to push unreviewed code.
+mitigations:
+- ref: scorecard
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: Scorecard's Code-Review check flags PRs merged without human review, catching bot-only
+      merges.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat B3.
+  retrieved: '2026-06-08'

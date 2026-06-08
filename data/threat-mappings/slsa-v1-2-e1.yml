@@ -1,0 +1,25 @@
+id: slsa-v1-2-e1
+slsa_version: v1.2
+threat_code: E1
+label: Forge provenance values
+description: Generate false provenance and obtain a trusted platform signature. SLSA Build L2+ requires
+  a trusted control plane generate provenance; L3+ hardens the control plane.
+mitigations:
+- ref: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SLSA Build L2+ pushes provenance generation into a trusted control plane, directly mitigating
+      E1.
+    retrieved: '2026-06-08'
+- ref: sigstore
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: Sigstore signs provenance with keyless certificates rooted in a trusted CA, preventing
+      offline forgery.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat E1.
+  retrieved: '2026-06-08'

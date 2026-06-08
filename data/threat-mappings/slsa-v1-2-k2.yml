@@ -1,0 +1,10 @@
+id: slsa-v1-2-k2
+slsa_version: v1.2
+threat_code: K2
+label: Dependency becomes unavailable
+description: Build cannot proceed due to missing transitive dependencies. Not currently addressed by SLSA.
+mitigations: []
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat K2.
+  retrieved: '2026-06-08'

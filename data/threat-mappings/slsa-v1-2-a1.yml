@@ -1,0 +1,19 @@
+id: slsa-v1-2-a1
+slsa_version: v1.2
+threat_code: A1
+label: Software producer intentionally creates malicious revision
+description: A producer deliberately creates harmful code targeting consumers. SLSA does not address this
+  directly; the trust basis comes from open source community governance and organizational incentives.
+mitigations:
+- ref: best-practices-wg
+  status: needs-review
+  note: OSSF Best Practices WG addresses producer trustworthiness indirectly through community-level guidance,
+    but no direct technical control exists upstream.
+- ref: best-practices-badge
+  status: needs-review
+  note: Badge criteria signal a producer's commitment to vetted practices, which contributes to the trust
+    basis SLSA references for this threat.
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat A1.
+  retrieved: '2026-06-08'

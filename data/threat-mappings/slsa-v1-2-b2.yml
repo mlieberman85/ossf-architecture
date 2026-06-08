@@ -1,0 +1,14 @@
+id: slsa-v1-2-b2
+slsa_version: v1.2
+threat_code: B2
+label: Single actor controls multiple accounts
+description: One person uses multiple accounts to self-approve code changes, defeating two-party review.
+mitigations:
+- ref: scorecard
+  status: needs-review
+  note: Scorecard does not currently detect multi-account control; the threat is identified but not automatically
+    caught.
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat B2.
+  retrieved: '2026-06-08'

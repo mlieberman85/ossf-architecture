@@ -1,0 +1,17 @@
+id: slsa-v1-2-e6
+slsa_version: v1.2
+threat_code: E6
+label: Poison the build cache
+description: Inject malicious artifacts into a cache for reuse by benign builds. SLSA Build L3 isolates
+  the cache and keys entries by transitive closure.
+mitigations:
+- ref: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SLSA Build L3 requires cache isolation keyed by inputs.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat E6.
+  retrieved: '2026-06-08'

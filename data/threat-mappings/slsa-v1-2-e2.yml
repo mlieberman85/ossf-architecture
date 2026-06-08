@@ -1,0 +1,11 @@
+id: slsa-v1-2-e2
+slsa_version: v1.2
+threat_code: E2
+label: Forge output digest of provenance
+description: Set the artifact hash without platform verification of actual production. Not a security
+  problem per the SLSA spec — provenance binds to whatever artifact carries the matching digest.
+mitigations: []
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat E2.
+  retrieved: '2026-06-08'

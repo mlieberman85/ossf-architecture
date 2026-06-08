@@ -40,10 +40,16 @@ THREAT_MAPPINGS_DIR = DATA_DIR / "threat-mappings"
 SOURCE_DOC_ENUM_COUNT = 25
 
 # SC-007 coverage for feature 002: threat-mapping count MUST equal the
-# pinned SLSA v1.2 threat count. The constant lands once T022/T023
-# enumerate the SLSA v1.2 threats; set to None to disable the assertion
-# until the curation phase ships.
-SLSA_V1_2_THREAT_COUNT: int | None = None
+# pinned SLSA v1.2 threat count. The count below is pinned to the
+# 2026-06-08 snapshot of https://slsa.dev/spec/v1.2/threats: 1 producer
+# threat (A1) + 16 source-control threats (B1-B16) + 2 source-platform
+# (C1-C2) + 5 build-input (D1-D5) + 7 build-process (E1-E7) + 4
+# publication (F1-F4) + 6 distribution (G1-G6) + 2 package-selection
+# (H1-H2) + 1 usage (I1) + 4 dependency (J1-J4) + 4 availability (K1-K4)
+# + 2 verification (L1-L2) = 54 threats. Bump only when re-pinning to a
+# newer SLSA version (would also require adding new records or
+# adjusting the schema's slsa_version enum).
+SLSA_V1_2_THREAT_COUNT: int | None = 54
 
 
 @dataclass

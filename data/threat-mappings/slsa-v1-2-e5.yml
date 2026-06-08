@@ -1,0 +1,27 @@
+id: slsa-v1-2-e5
+slsa_version: v1.2
+threat_code: E5
+label: Steal cryptographic secrets
+description: Exfiltrate or misuse provenance signing keys. SLSA Build L3 isolates builds so only the control
+  plane accesses secrets.
+mitigations:
+- ref: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SLSA Build L3's build isolation prevents user code from accessing signing keys.
+    retrieved: '2026-06-08'
+- ref: sigstore
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: Sigstore's keyless signing eliminates long-lived keys to steal.
+    retrieved: '2026-06-08'
+- ref: openbao
+  status: needs-review
+  note: OpenBao manages secrets used by build pipelines; reduces the surface where keys can be stolen,
+    but doesn't directly mitigate runtime compromise.
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat E5.
+  retrieved: '2026-06-08'

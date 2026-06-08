@@ -1,0 +1,24 @@
+id: slsa-v1-2-f2
+slsa_version: v1.2
+threat_code: F2
+label: Upload package without provenance
+description: Publish artifact lacking cryptographic build attestation. SLSA Build L1 requires provenance
+  before acceptance.
+mitigations:
+- ref: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SLSA Build L1 requires provenance for any published artifact.
+    retrieved: '2026-06-08'
+- ref: sbomit
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SBOMit ties SBOMs to verifiable build-time observations, providing component-level attestation
+      analogous to provenance.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat F2.
+  retrieved: '2026-06-08'

@@ -1,0 +1,14 @@
+id: slsa-v1-2-k1
+slsa_version: v1.2
+threat_code: K1
+label: Delete the code
+description: Erase the source revision after the build, preventing inspection. Not currently addressed
+  by SLSA.
+mitigations:
+- ref: gittuf
+  status: needs-review
+  note: gittuf's signed history makes deletions auditable but does not prevent them at the platform layer.
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat K1.
+  retrieved: '2026-06-08'

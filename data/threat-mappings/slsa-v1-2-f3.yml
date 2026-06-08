@@ -1,0 +1,23 @@
+id: slsa-v1-2-f3
+slsa_version: v1.2
+threat_code: F3
+label: Tamper with artifact after CI/CD
+description: Modify benign artifact post-build, then re-upload with the original provenance. Mitigated
+  by verifying the provenance subject hash matches the artifact.
+mitigations:
+- ref: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SLSA Build L1 mandates subject-hash verification against the artifact.
+    retrieved: '2026-06-08'
+- ref: sigstore
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: Sigstore's signature binds to a specific artifact digest, detecting post-build tampering.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat F3.
+  retrieved: '2026-06-08'

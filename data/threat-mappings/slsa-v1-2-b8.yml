@@ -1,0 +1,17 @@
+id: slsa-v1-2-b8
+slsa_version: v1.2
+threat_code: B8
+label: Skip required checks
+description: Submit code without following documented development processes. SLSA Source L3+ mitigates
+  by enforcing process via technical controls.
+mitigations:
+- ref: scorecard
+  status: needs-review
+  note: Scorecard checks for required-status-checks settings; confirm coverage matches SLSA Source L3+.
+- ref: osps-baseline
+  status: needs-review
+  note: OSPS Baseline includes process-enforcement criteria; confirm coverage.
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat B8.
+  retrieved: '2026-06-08'

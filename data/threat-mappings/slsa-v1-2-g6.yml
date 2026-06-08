@@ -1,0 +1,23 @@
+id: slsa-v1-2-g6
+slsa_version: v1.2
+threat_code: G6
+label: Tamper with provenance or VSA
+description: Modify attestation to pass verification checks. SLSA Build L2 requires valid cryptographic
+  signatures.
+mitigations:
+- ref: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SLSA Build L2's signature requirement directly mitigates G6.
+    retrieved: '2026-06-08'
+- ref: sigstore
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: Sigstore's signing infrastructure protects attestation integrity.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat G6.
+  retrieved: '2026-06-08'

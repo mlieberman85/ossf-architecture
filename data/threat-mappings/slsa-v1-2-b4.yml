@@ -1,0 +1,15 @@
+id: slsa-v1-2-b4
+slsa_version: v1.2
+threat_code: B4
+label: Abuse of rule exceptions
+description: Circumvent policies through poorly defined exception clauses (e.g., branch protection bypass
+  lists).
+mitigations:
+- ref: minder
+  status: needs-review
+  note: Minder enforces policies that could narrow rule exceptions; confirm whether existing rulesets
+    cover this.
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat B4.
+  retrieved: '2026-06-08'

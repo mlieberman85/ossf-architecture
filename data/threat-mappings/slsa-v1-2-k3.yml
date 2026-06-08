@@ -1,0 +1,14 @@
+id: slsa-v1-2-k3
+slsa_version: v1.2
+threat_code: K3
+label: De-list artifact
+description: Package registry stops serving a published artifact. Not currently addressed by SLSA.
+mitigations:
+- ref: zarf
+  status: needs-review
+  note: Zarf's air-gapped bundles preserve artifacts after registry de-listing for the consumer's local
+    use; not a generalised mitigation.
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat K3.
+  retrieved: '2026-06-08'
