@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="3510" viewBox="0 0 1400 3510" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <metadata>
+    <audiences>end-user community tac governing-board</audiences>
+    <generated_by>scripts/generators/slsa_threats.py</generated_by>
+    <slsa_version>v1.2</slsa_version>
+  </metadata>
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #111827; }
+    .subtitle { font-size: 14px; fill: #4b5563; }
+    .legend-label { font-size: 12px; fill: #374151; }
+    .category-title { font-size: 18px; font-weight: 700; fill: #1f2937; }
+    .category-count { font-size: 12px; fill: #6b7280; font-style: italic; }
+    .threat-code { font-size: 13px; font-family: 'SF Mono', Menlo, monospace; font-weight: 700; fill: white; }
+    .threat-label { font-size: 13px; fill: #111827; font-weight: 600; }
+    .mitigation-text { font-size: 12px; font-family: 'SF Mono', Menlo, monospace; fill: #047857; }
+    .no-coverage-text { font-size: 12px; fill: #b91c1c; font-style: italic; }
+    .row-row { fill: #f9fafb; }
+    .row-gap { fill: #fef2f2; }
+    .code-box { fill: #1f2937; }
+    .code-box-gap { fill: #991b1b; }
+    .footer { font-size: 11px; fill: #6b7280; }
+  </style>
+
+  <text class="title" x="30" y="40">SLSA v1.2 Threats × OSSF Coverage</text>
+  <text class="subtitle" x="30" y="62">Every SLSA v1.2 supply-chain threat is shown below, overlaid with the OSSF projects and working groups that address it.</text>
+  <text class="subtitle" x="30" y="80">54 threats total; 37 with at least one OSSF mitigation; 17 with no current OSSF coverage.</text>
+
+  <g transform="translate(30, 100)">
+    <rect x="0" y="0" width="160" height="22" rx="3" class="row-row" />
+    <text class="legend-label" x="170" y="16">covered threat row</text>
+    <rect x="320" y="0" width="160" height="22" rx="3" class="row-gap" />
+    <text class="legend-label" x="490" y="16">gap (no OSSF coverage)</text>
+    <text class="legend-label" x="660" y="16">A mitigation marked with "?" is needs-review (curator inference, not directly stated upstream).</text>
+  </g>
+
+<g transform="translate(30, 170)">
+    <text class="category-title" x="0" y="22">A. Producer</text>
+    <text class="category-count" x="160" y="22">(1 threat)</text>
+  </g>
+<g transform="translate(30, 220)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">A1</text>
+    <text class="threat-label" x="68" y="18">Software producer intentionally creates malicious revision</text>
+<text class="mitigation-text" x="68" y="34">best-practices-badge? · best-practices-wg?</text>
+</g>
+<g transform="translate(30, 270)">
+    <text class="category-title" x="0" y="22">B. Modifying the Source</text>
+    <text class="category-count" x="280" y="22">(16 threats)</text>
+  </g>
+<g transform="translate(30, 320)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">B1</text>
+    <text class="threat-label" x="68" y="18">Submit change without review</text>
+<text class="mitigation-text" x="68" y="34">osps-baseline? · scorecard · slsa</text>
+</g>
+<g transform="translate(30, 370)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">B2</text>
+    <text class="threat-label" x="68" y="18">Single actor controls multiple accounts</text>
+<text class="mitigation-text" x="68" y="34">scorecard?</text>
+</g>
+<g transform="translate(30, 420)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">B3</text>
+    <text class="threat-label" x="68" y="18">Use robot account to submit change</text>
+<text class="mitigation-text" x="68" y="34">scorecard</text>
+</g>
+<g transform="translate(30, 470)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">B4</text>
+    <text class="threat-label" x="68" y="18">Abuse of rule exceptions</text>
+<text class="mitigation-text" x="68" y="34">minder?</text>
+</g>
+<g transform="translate(30, 520)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-gap" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box-gap" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">B5</text>
+    <text class="threat-label" x="68" y="18">Highly-permissioned actor bypasses controls</text>
+<text class="no-coverage-text" x="68" y="34">(no current OSSF coverage)</text>
+</g>
+<g transform="translate(30, 570)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">B6</text>
+    <text class="threat-label" x="68" y="18">Alter change history</text>
+<text class="mitigation-text" x="68" y="34">gittuf · scorecard</text>
+</g>
+<g transform="translate(30, 620)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">B7</text>
+    <text class="threat-label" x="68" y="18">Replace tagged content with malicious content</text>
+<text class="mitigation-text" x="68" y="34">gittuf</text>
+</g>
+<g transform="translate(30, 670)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">B8</text>
+    <text class="threat-label" x="68" y="18">Skip required checks</text>
+<text class="mitigation-text" x="68" y="34">osps-baseline? · scorecard?</text>
+</g>
+<g transform="translate(30, 720)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">B9</text>
+    <text class="threat-label" x="68" y="18">Modify code after review</text>
+<text class="mitigation-text" x="68" y="34">gittuf</text>
+</g>
+<g transform="translate(30, 770)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-gap" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box-gap" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">B10</text>
+    <text class="threat-label" x="68" y="18">Submit unreviewable change</text>
+<text class="no-coverage-text" x="68" y="34">(no current OSSF coverage)</text>
+</g>
+<g transform="translate(30, 820)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-gap" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box-gap" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">B11</text>
+    <text class="threat-label" x="68" y="18">Copy reviewed change to another context</text>
+<text class="no-coverage-text" x="68" y="34">(no current OSSF coverage)</text>
+</g>
+<g transform="translate(30, 870)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">B12</text>
+    <text class="threat-label" x="68" y="18">Commit graph attacks</text>
+<text class="mitigation-text" x="68" y="34">gittuf?</text>
+</g>
+<g transform="translate(30, 920)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-gap" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box-gap" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">B13</text>
+    <text class="threat-label" x="68" y="18">Collude with another trusted person</text>
+<text class="no-coverage-text" x="68" y="34">(no current OSSF coverage)</text>
+</g>
+<g transform="translate(30, 970)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-gap" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box-gap" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">B14</text>
+    <text class="threat-label" x="68" y="18">Trick reviewer into approving bad code</text>
+<text class="no-coverage-text" x="68" y="34">(no current OSSF coverage)</text>
+</g>
+<g transform="translate(30, 1020)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-gap" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box-gap" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">B15</text>
+    <text class="threat-label" x="68" y="18">Reviewer blindly approves changes</text>
+<text class="no-coverage-text" x="68" y="34">(no current OSSF coverage)</text>
+</g>
+<g transform="translate(30, 1070)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">B16</text>
+    <text class="threat-label" x="68" y="18">Forge change metadata</text>
+<text class="mitigation-text" x="68" y="34">gittuf</text>
+</g>
+<g transform="translate(30, 1120)">
+    <text class="category-title" x="0" y="22">C. Source Code Management</text>
+    <text class="category-count" x="300" y="22">(2 threats)</text>
+  </g>
+<g transform="translate(30, 1170)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-gap" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box-gap" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">C1</text>
+    <text class="threat-label" x="68" y="18">Platform admin abuses privileges</text>
+<text class="no-coverage-text" x="68" y="34">(no current OSSF coverage)</text>
+</g>
+<g transform="translate(30, 1220)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-gap" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box-gap" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">C2</text>
+    <text class="threat-label" x="68" y="18">Exploit vulnerability in SCM</text>
+<text class="no-coverage-text" x="68" y="34">(no current OSSF coverage)</text>
+</g>
+<g transform="translate(30, 1270)">
+    <text class="category-title" x="0" y="22">D. External Build Parameters</text>
+    <text class="category-count" x="330" y="22">(5 threats)</text>
+  </g>
+<g transform="translate(30, 1320)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">D1</text>
+    <text class="threat-label" x="68" y="18">Build from unofficial fork of code</text>
+<text class="mitigation-text" x="68" y="34">slsa</text>
+</g>
+<g transform="translate(30, 1370)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">D2</text>
+    <text class="threat-label" x="68" y="18">Build from unofficial branch or tag</text>
+<text class="mitigation-text" x="68" y="34">slsa</text>
+</g>
+<g transform="translate(30, 1420)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">D3</text>
+    <text class="threat-label" x="68" y="18">Build from unofficial build steps</text>
+<text class="mitigation-text" x="68" y="34">slsa</text>
+</g>
+<g transform="translate(30, 1470)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">D4</text>
+    <text class="threat-label" x="68" y="18">Build from unofficial parameters</text>
+<text class="mitigation-text" x="68" y="34">slsa</text>
+</g>
+<g transform="translate(30, 1520)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">D5</text>
+    <text class="threat-label" x="68" y="18">Build from modified version after checkout</text>
+<text class="mitigation-text" x="68" y="34">slsa</text>
+</g>
+<g transform="translate(30, 1570)">
+    <text class="category-title" x="0" y="22">E. Build Process</text>
+    <text class="category-count" x="210" y="22">(7 threats)</text>
+  </g>
+<g transform="translate(30, 1620)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">E1</text>
+    <text class="threat-label" x="68" y="18">Forge provenance values</text>
+<text class="mitigation-text" x="68" y="34">sigstore · slsa</text>
+</g>
+<g transform="translate(30, 1670)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-gap" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box-gap" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">E2</text>
+    <text class="threat-label" x="68" y="18">Forge output digest of provenance</text>
+<text class="no-coverage-text" x="68" y="34">(no current OSSF coverage)</text>
+</g>
+<g transform="translate(30, 1720)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">E3</text>
+    <text class="threat-label" x="68" y="18">Compromise project owner</text>
+<text class="mitigation-text" x="68" y="34">slsa</text>
+</g>
+<g transform="translate(30, 1770)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">E4</text>
+    <text class="threat-label" x="68" y="18">Compromise other build</text>
+<text class="mitigation-text" x="68" y="34">slsa</text>
+</g>
+<g transform="translate(30, 1820)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">E5</text>
+    <text class="threat-label" x="68" y="18">Steal cryptographic secrets</text>
+<text class="mitigation-text" x="68" y="34">openbao? · sigstore · slsa</text>
+</g>
+<g transform="translate(30, 1870)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">E6</text>
+    <text class="threat-label" x="68" y="18">Poison the build cache</text>
+<text class="mitigation-text" x="68" y="34">slsa</text>
+</g>
+<g transform="translate(30, 1920)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-gap" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box-gap" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">E7</text>
+    <text class="threat-label" x="68" y="18">Compromise build platform admin</text>
+<text class="no-coverage-text" x="68" y="34">(no current OSSF coverage)</text>
+</g>
+<g transform="translate(30, 1970)">
+    <text class="category-title" x="0" y="22">F. Artifact Publication</text>
+    <text class="category-count" x="280" y="22">(4 threats)</text>
+  </g>
+<g transform="translate(30, 2020)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">F1</text>
+    <text class="threat-label" x="68" y="18">Build with untrusted CI/CD</text>
+<text class="mitigation-text" x="68" y="34">slsa</text>
+</g>
+<g transform="translate(30, 2070)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">F2</text>
+    <text class="threat-label" x="68" y="18">Upload package without provenance</text>
+<text class="mitigation-text" x="68" y="34">sbomit · slsa</text>
+</g>
+<g transform="translate(30, 2120)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">F3</text>
+    <text class="threat-label" x="68" y="18">Tamper with artifact after CI/CD</text>
+<text class="mitigation-text" x="68" y="34">sigstore · slsa</text>
+</g>
+<g transform="translate(30, 2170)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">F4</text>
+    <text class="threat-label" x="68" y="18">Tamper with provenance</text>
+<text class="mitigation-text" x="68" y="34">sigstore · slsa</text>
+</g>
+<g transform="translate(30, 2220)">
+    <text class="category-title" x="0" y="22">G. Distribution Channel</text>
+    <text class="category-count" x="280" y="22">(6 threats)</text>
+  </g>
+<g transform="translate(30, 2270)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">G1</text>
+    <text class="threat-label" x="68" y="18">Build with untrusted CI/CD (distribution)</text>
+<text class="mitigation-text" x="68" y="34">securing-software-repositories?</text>
+</g>
+<g transform="translate(30, 2320)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-gap" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box-gap" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">G2</text>
+    <text class="threat-label" x="68" y="18">Issue VSA from untrusted intermediary</text>
+<text class="no-coverage-text" x="68" y="34">(no current OSSF coverage)</text>
+</g>
+<g transform="translate(30, 2370)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">G3</text>
+    <text class="threat-label" x="68" y="18">Upload package without provenance or VSA</text>
+<text class="mitigation-text" x="68" y="34">repository-service-for-tuf? · slsa</text>
+</g>
+<g transform="translate(30, 2420)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-gap" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box-gap" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">G4</text>
+    <text class="threat-label" x="68" y="18">Replace package and VSA with another</text>
+<text class="no-coverage-text" x="68" y="34">(no current OSSF coverage)</text>
+</g>
+<g transform="translate(30, 2470)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">G5</text>
+    <text class="threat-label" x="68" y="18">Tamper with artifact after upload</text>
+<text class="mitigation-text" x="68" y="34">repository-service-for-tuf · slsa</text>
+</g>
+<g transform="translate(30, 2520)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">G6</text>
+    <text class="threat-label" x="68" y="18">Tamper with provenance or VSA</text>
+<text class="mitigation-text" x="68" y="34">sigstore · slsa</text>
+</g>
+<g transform="translate(30, 2570)">
+    <text class="category-title" x="0" y="22">H. Package Selection</text>
+    <text class="category-count" x="250" y="22">(2 threats)</text>
+  </g>
+<g transform="translate(30, 2620)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">H1</text>
+    <text class="threat-label" x="68" y="18">Dependency confusion</text>
+<text class="mitigation-text" x="68" y="34">package-analysis · securing-software-repositories?</text>
+</g>
+<g transform="translate(30, 2670)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">H2</text>
+    <text class="threat-label" x="68" y="18">Typosquatting</text>
+<text class="mitigation-text" x="68" y="34">package-analysis</text>
+</g>
+<g transform="translate(30, 2720)">
+    <text class="category-title" x="0" y="22">I. Usage</text>
+    <text class="category-count" x="130" y="22">(1 threat)</text>
+  </g>
+<g transform="translate(30, 2770)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-gap" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box-gap" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">I1</text>
+    <text class="threat-label" x="68" y="18">Improper usage</text>
+<text class="no-coverage-text" x="68" y="34">(no current OSSF coverage)</text>
+</g>
+<g transform="translate(30, 2820)">
+    <text class="category-title" x="0" y="22">J. Dependencies</text>
+    <text class="category-count" x="200" y="22">(4 threats)</text>
+  </g>
+<g transform="translate(30, 2870)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">J1</text>
+    <text class="threat-label" x="68" y="18">Include vulnerable dependency</text>
+<text class="mitigation-text" x="68" y="34">guac · openvex · osv-schema · vulnerability-disclosures</text>
+</g>
+<g transform="translate(30, 2920)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">J2</text>
+    <text class="threat-label" x="68" y="18">Use compromised build tool</text>
+<text class="mitigation-text" x="68" y="34">guac? · slsa</text>
+</g>
+<g transform="translate(30, 2970)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">J3</text>
+    <text class="threat-label" x="68" y="18">Use compromised runtime dependency during build</text>
+<text class="mitigation-text" x="68" y="34">slsa</text>
+</g>
+<g transform="translate(30, 3020)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">J4</text>
+    <text class="threat-label" x="68" y="18">Use compromised dependency at runtime</text>
+<text class="mitigation-text" x="68" y="34">criticality-score? · guac · openvex · osv-schema</text>
+</g>
+<g transform="translate(30, 3070)">
+    <text class="category-title" x="0" y="22">K. Availability</text>
+    <text class="category-count" x="200" y="22">(4 threats)</text>
+  </g>
+<g transform="translate(30, 3120)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">K1</text>
+    <text class="threat-label" x="68" y="18">Delete the code</text>
+<text class="mitigation-text" x="68" y="34">gittuf?</text>
+</g>
+<g transform="translate(30, 3170)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-gap" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box-gap" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">K2</text>
+    <text class="threat-label" x="68" y="18">Dependency becomes unavailable</text>
+<text class="no-coverage-text" x="68" y="34">(no current OSSF coverage)</text>
+</g>
+<g transform="translate(30, 3220)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-row" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">K3</text>
+    <text class="threat-label" x="68" y="18">De-list artifact</text>
+<text class="mitigation-text" x="68" y="34">zarf?</text>
+</g>
+<g transform="translate(30, 3270)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-gap" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box-gap" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">K4</text>
+    <text class="threat-label" x="68" y="18">De-list provenance</text>
+<text class="no-coverage-text" x="68" y="34">(no current OSSF coverage)</text>
+</g>
+<g transform="translate(30, 3320)">
+    <text class="category-title" x="0" y="22">L. Verification</text>
+    <text class="category-count" x="200" y="22">(2 threats)</text>
+  </g>
+<g transform="translate(30, 3370)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-gap" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box-gap" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">L1</text>
+    <text class="threat-label" x="68" y="18">Tamper with recorded expectations</text>
+<text class="no-coverage-text" x="68" y="34">(no current OSSF coverage)</text>
+</g>
+<g transform="translate(30, 3420)">
+<rect x="0" y="0" width="1340" height="42" rx="4" class="row-gap" />
+    <rect x="6" y="6" width="50" height="30" rx="3" class="code-box-gap" />
+<text class="threat-code" x="31" y="26" text-anchor="middle">L2</text>
+    <text class="threat-label" x="68" y="18">Exploit cryptographic hash collisions</text>
+<text class="no-coverage-text" x="68" y="34">(no current OSSF coverage)</text>
+</g>
+
+  <text class="footer" x="30" y="3495">Source: https://slsa.dev/spec/v1.2/threats (retrieved 2026-06-08). Mitigation references resolve to records under data/projects/ and data/working-groups/.</text>
+</svg>
