@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="442" viewBox="0 0 1300 442" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <metadata>
+    <audiences>end-user community tac governing-board</audiences>
+    <generated_by>scripts/generators/pillars.py</generated_by>
+    <pillar_id>secure-consumption</pillar_id>
+    <persona_value>software-consumer</persona_value>
+  </metadata>
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #111827; }
+    .subtitle { font-size: 13px; fill: #4b5563; }
+    .legend { font-size: 11px; fill: #6b7280; font-style: italic; }
+    .column-header { font-size: 14px; font-weight: 700; fill: white; }
+    .column-bg { fill: #1f2937; }
+    .row-name { font-size: 12px; fill: #111827; }
+    .row-name-nr { font-size: 12px; fill: #6b7280; font-style: italic; }
+    .row-name-unknown { font-size: 12px; fill: #92400e; font-style: italic; }
+    .column-body { fill: #f9fafb; stroke: #e5e7eb; stroke-width: 1; }
+    .empty-cell { font-size: 11px; fill: #9ca3af; font-style: italic; }
+    .footer { font-size: 11px; fill: #6b7280; }
+  </style>
+
+  <text class="title" x="30" y="40">Secure Consumption</text>
+  <text class="subtitle" x="30" y="62">Pillar id: <tspan font-family="monospace">secure-consumption</tspan> · persona-axis value: <tspan font-family="monospace">software-consumer</tspan> · 20 distinct OSSF records on this pillar.</text>
+  <text class="subtitle" x="30" y="80">A record appears in a column iff its <tspan font-family="monospace">sdlc_stages</tspan> includes that stage AND its <tspan font-family="monospace">personas</tspan> includes <tspan font-family="monospace">software-consumer</tspan> (strict transpose; no curator overrides).</text>
+  <text class="legend" x="30" y="96">Italic record names are <tspan font-family="monospace">needs-review</tspan> on at least one matching axis classification. Records with <tspan font-family="monospace">upstream_status: unknown</tspan> render in amber italic.</text>
+
+  <g transform="translate(30, 110)">
+    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="95" y="26" text-anchor="middle">producer</text>
+    <rect x="0" y="40" width="190" height="60" rx="4" class="column-body" />
+<text class="row-name-nr" x="10" y="58">Best Practices Badge ?</text>
+<text class="row-name" x="10" y="80">Security Insights</text>
+</g>
+  <g transform="translate(240, 110)">
+    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="95" y="26" text-anchor="middle">source</text>
+    <rect x="0" y="40" width="190" height="82" rx="4" class="column-body" />
+<text class="row-name-nr" x="10" y="58">Best Practices Badge ?</text>
+<text class="row-name" x="10" y="80">OpenSSF Scorecard</text>
+<text class="row-name" x="10" y="102">Security Insights</text>
+</g>
+  <g transform="translate(450, 110)">
+    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="95" y="26" text-anchor="middle">build</text>
+    <rect x="0" y="40" width="190" height="214" rx="4" class="column-body" />
+<text class="row-name" x="10" y="58">AI/ML Security</text>
+<text class="row-name-nr" x="10" y="80">OpenBao ?</text>
+<text class="row-name" x="10" y="102">OpenSSF Model Signing</text>
+<text class="row-name" x="10" y="124">Protobom</text>
+<text class="row-name" x="10" y="146">SBOMit</text>
+<text class="row-name-nr" x="10" y="168">OpenSSF Scorecard ?</text>
+<text class="row-name" x="10" y="190">Sigstore</text>
+<text class="row-name" x="10" y="212">SLSA</text>
+<text class="row-name" x="10" y="234">Supply Chain Integrity</text>
+</g>
+  <g transform="translate(660, 110)">
+    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="95" y="26" text-anchor="middle">distribution</text>
+    <rect x="0" y="40" width="190" height="258" rx="4" class="column-body" />
+<text class="row-name-nr" x="10" y="58">AI/ML Security ?</text>
+<text class="row-name-nr" x="10" y="80">Bomctl ?</text>
+<text class="row-name" x="10" y="102">OpenSSF Model Signing</text>
+<text class="row-name" x="10" y="124">Package Analysis</text>
+<text class="row-name-nr" x="10" y="146">Protobom ?</text>
+<text class="row-name" x="10" y="168">Repository Service for TUF</text>
+<text class="row-name-nr" x="10" y="190">SBOMit ?</text>
+<text class="row-name" x="10" y="212">Sigstore</text>
+<text class="row-name-nr" x="10" y="234">SLSA ?</text>
+<text class="row-name" x="10" y="256">Supply Chain Integrity</text>
+<text class="row-name" x="10" y="278">Zarf</text>
+</g>
+  <g transform="translate(870, 110)">
+    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="95" y="26" text-anchor="middle">consumer</text>
+    <rect x="0" y="40" width="190" height="170" rx="4" class="column-body" />
+<text class="row-name-nr" x="10" y="58">AI/ML Security ?</text>
+<text class="row-name-nr" x="10" y="80">GUAC ?</text>
+<text class="row-name" x="10" y="102">OpenBao</text>
+<text class="row-name-nr" x="10" y="124">OpenVEX ?</text>
+<text class="row-name-nr" x="10" y="146">Sigstore ?</text>
+<text class="row-name-nr" x="10" y="168">Supply Chain Integrity ?</text>
+<text class="row-name" x="10" y="190">Zarf</text>
+</g>
+  <g transform="translate(1080, 110)">
+    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="95" y="26" text-anchor="middle">dependencies</text>
+    <rect x="0" y="40" width="190" height="170" rx="4" class="column-body" />
+<text class="row-name" x="10" y="58">Bomctl</text>
+<text class="row-name" x="10" y="80">Criticality Score</text>
+<text class="row-name" x="10" y="102">GUAC</text>
+<text class="row-name" x="10" y="124">OpenVEX</text>
+<text class="row-name" x="10" y="146">OSV Schema</text>
+<text class="row-name" x="10" y="168">Package Analysis</text>
+<text class="row-name" x="10" y="190">Vulnerability Disclosures</text>
+</g>
+
+  <text class="footer" x="30" y="422">Generated from data/projects/ and data/working-groups/ — see ../../specs/002-audience-doc-generation/data-model.md for the pillar membership rule.</text>
+</svg>

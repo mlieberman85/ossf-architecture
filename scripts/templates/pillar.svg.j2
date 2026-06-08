@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="{{ width }}" height="{{ total_height }}" viewBox="0 0 {{ width }} {{ total_height }}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <metadata>
+    <audiences>end-user community tac governing-board</audiences>
+    <generated_by>scripts/generators/pillars.py</generated_by>
+    <pillar_id>{{ pillar_id }}</pillar_id>
+    <persona_value>{{ persona_value }}</persona_value>
+  </metadata>
+  <style>
+    .title { font-size: 26px; font-weight: 700; fill: #111827; }
+    .subtitle { font-size: 13px; fill: #4b5563; }
+    .legend { font-size: 11px; fill: #6b7280; font-style: italic; }
+    .column-header { font-size: 14px; font-weight: 700; fill: white; }
+    .column-bg { fill: #1f2937; }
+    .row-name { font-size: 12px; fill: #111827; }
+    .row-name-nr { font-size: 12px; fill: #6b7280; font-style: italic; }
+    .row-name-unknown { font-size: 12px; fill: #92400e; font-style: italic; }
+    .column-body { fill: #f9fafb; stroke: #e5e7eb; stroke-width: 1; }
+    .empty-cell { font-size: 11px; fill: #9ca3af; font-style: italic; }
+    .footer { font-size: 11px; fill: #6b7280; }
+  </style>
+
+  <text class="title" x="{{ left_margin }}" y="40">{{ pillar_display }}</text>
+  <text class="subtitle" x="{{ left_margin }}" y="62">Pillar id: <tspan font-family="monospace">{{ pillar_id }}</tspan> · persona-axis value: <tspan font-family="monospace">{{ persona_value }}</tspan> · {{ record_count }} distinct OSSF record{% if record_count != 1 %}s{% endif %} on this pillar.</text>
+  <text class="subtitle" x="{{ left_margin }}" y="80">A record appears in a column iff its <tspan font-family="monospace">sdlc_stages</tspan> includes that stage AND its <tspan font-family="monospace">personas</tspan> includes <tspan font-family="monospace">{{ persona_value }}</tspan> (strict transpose; no curator overrides).</text>
+  <text class="legend" x="{{ left_margin }}" y="96">Italic record names are <tspan font-family="monospace">needs-review</tspan> on at least one matching axis classification. Records with <tspan font-family="monospace">upstream_status: unknown</tspan> render in amber italic.</text>
+
+  {% for col in columns -%}
+  {% set col_x = left_margin + loop.index0 * (column_width + column_padding) %}
+  <g transform="translate({{ col_x }}, {{ header_height }})">
+    <rect x="0" y="0" width="{{ column_width }}" height="{{ column_header_height }}" rx="4" class="column-bg" />
+    <text class="column-header" x="{{ column_width // 2 }}" y="26" text-anchor="middle">{{ col.stage }}</text>
+    {% set body_h = col.records|length * row_height + 16 %}
+    {% if body_h < 60 %}{% set body_h = 60 %}{% endif %}
+    <rect x="0" y="{{ column_header_height }}" width="{{ column_width }}" height="{{ body_h }}" rx="4" class="column-body" />
+    {% if col.records -%}
+      {% for r in col.records -%}
+      {% set rec_y = column_header_height + 18 + loop.index0 * row_height %}
+      {% if r.upstream_status == "unknown" -%}
+      <text class="row-name-unknown" x="10" y="{{ rec_y }}">{{ r.name }}{% if r.needs_review %} ?{% endif %}</text>
+      {% elif r.needs_review -%}
+      <text class="row-name-nr" x="10" y="{{ rec_y }}">{{ r.name }} ?</text>
+      {% else -%}
+      <text class="row-name" x="10" y="{{ rec_y }}">{{ r.name }}</text>
+      {% endif -%}
+      {% endfor -%}
+    {% else -%}
+      <text class="empty-cell" x="10" y="{{ column_header_height + 32 }}">(none)</text>
+    {% endif -%}
+  </g>
+  {% endfor %}
+
+  <text class="footer" x="{{ left_margin }}" y="{{ total_height - 20 }}">Generated from data/projects/ and data/working-groups/ — see ../../specs/002-audience-doc-generation/data-model.md for the pillar membership rule.</text>
+</svg>
