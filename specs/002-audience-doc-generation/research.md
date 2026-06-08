@@ -245,3 +245,37 @@ first child of `<svg>`:
   decouples the metadata from the asset. Rejected.
 - **HTML comments in Markdown / SVG**: less standard than front
   matter / `<metadata>`. Rejected.
+
+## Generation runtime (SC-004)
+
+Measured on a developer laptop (Apple Silicon, Python 3.14.5, Jinja2
+3.1, PyYAML 6.0.3) against the post-US3+US4 corpus (25 project records
++ 12 working-group records + 54 threat-mapping records, producing 7
+generated outputs):
+
+```
+make generate    # python scripts/generate.py --target all
+  user  0.09s  sys 0.01s  wall ~0.11s   (3 consecutive runs)
+```
+
+Three orders of magnitude under SC-004's 30-second budget. The full CI
+gate (`make validate && make verify-generated` chain) completes in
+~0.8s including JSON Schema validation across 91 records, cross-record
+lint, full regeneration, and the `git status` drift check.
+
+Output sizes:
+
+| File | Bytes | Notes |
+|---|---|---|
+| `docs/generated/overview.md` | ~5.1 KB | 25 project rows + 12 WG rows + introductory text |
+| `docs/generated/tac_summary.md` | ~9.3 KB | Maturity + axis coverage + 44-entry needs-review backlog |
+| `docs/generated/slsa_threats.svg` | ~25 KB | 54 threat rows × ~470 lines of SVG; 3510 px tall |
+| `docs/generated/pillars/secure-production.svg` | ~7.6 KB | 30 records across 6 SDLC columns |
+| `docs/generated/pillars/secure-consumption.svg` | ~6.3 KB | 20 records |
+| `docs/generated/pillars/stewardship.svg` | ~5.2 KB | 11 records (the deliberately sparse pillar) |
+| `docs/generated/pillars/secure-distribution.svg` | ~4.7 KB | 7 records |
+
+Generated SVGs are intentionally tall rather than wide; the SLSA
+threats SVG is 3510 px because 54 threat rows × ~50 px each grew the
+height beyond a typical viewport. This is acceptable for SVGs viewed in
+GitHub (which scrolls them) or for embedded display in audience docs.
