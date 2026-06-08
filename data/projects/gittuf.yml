@@ -1,0 +1,27 @@
+id: gittuf
+name: gittuf
+upstream_status: incubating
+summary: Applies TUF-style signing and metadata to Git repositories to protect repository contents from unauthorized or malicious changes.
+sdlc_stages:
+  - value: source
+    status: confirmed
+    sources:
+      - url: https://gittuf.dev/
+        description: Operates at the source-repository layer; secures Git refs and history.
+personas:
+  - value: software-producer
+    status: confirmed
+    sources:
+      - url: https://gittuf.dev/
+        description: Maintainers adopt gittuf to protect their repositories.
+stewarded_by: supply-chain-integrity
+stewarded_by_status: confirmed
+sources:
+  - url: https://openssf.org/projects/gittuf/
+    description: OSSF projects page entry; lists project as incubating.
+    retrieved: '2026-06-03'
+  - url: https://gittuf.dev/
+    description: Project home.
+  - url: https://github.com/ossf/tac
+    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+    retrieved: '2026-06-04'

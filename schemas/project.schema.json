@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OSSF Project record (v1)",
+  "description": "One catalogued OSSF project. One record per file under data/projects/.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "upstream_status",
+    "summary",
+    "sdlc_stages",
+    "personas",
+    "stewarded_by",
+    "stewarded_by_status",
+    "sources"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "uniqueItems": true
+    },
+    "upstream_status": {
+      "type": "string",
+      "enum": [
+        "sandbox",
+        "incubating",
+        "graduated",
+        "archived",
+        "unknown"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 280
+    },
+    "sdlc_stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.schema.json#/$defs/classified_sdlc_value" }
+    },
+    "personas": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.schema.json#/$defs/classified_persona_value" }
+    },
+    "stewarded_by": {
+      "anyOf": [
+        { "$ref": "common.schema.json#/$defs/identifier" },
+        { "type": "string", "const": "unknown" }
+      ]
+    },
+    "stewarded_by_status": {
+      "$ref": "common.schema.json#/$defs/classification_status"
+    },
+    "stewarded_by_note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.schema.json#/$defs/source_citation" }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "stewarded_by_status": { "const": "needs-review" } },
+        "required": ["stewarded_by_status"]
+      },
+      "then": { "required": ["stewarded_by_note"] }
+    }
+  ]
+}

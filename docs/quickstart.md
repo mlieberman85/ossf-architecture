@@ -1,0 +1,138 @@
+# Quickstart
+
+This is the contributor-facing entry point. It walks you from a clean
+checkout through your first valid record. For the bigger-picture
+context (why two axes? why machine-readable?), read the
+[`README.md`](../README.md) and
+[`.specify/memory/constitution.md`](../.specify/memory/constitution.md).
+
+For curator workflow, review expectations, and the `needs-review`
+flow, read [`CONTRIBUTING.md`](../CONTRIBUTING.md).
+
+## Prerequisites
+
+- Python 3.11+ on `$PATH`
+- `pip` available
+- A clone of this repository
+
+## One-time setup
+
+```bash
+# From the repo root
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+```
+
+That is the entire toolchain. There is no compile step, no language
+runtime other than Python, and no service to start.
+
+## Validate the whole corpus
+
+```bash
+make validate
+```
+
+Expected output on success (counts will grow as the corpus does):
+
+```
+[validate] projects: 25 record(s)
+ok -- validation done
+[validate] working-groups: 12 record(s)
+ok -- validation done
+[validate] exclusions: no records yet (skipping schema check)
+[validate] schema checks passed; running corpus lint...
+[lint] OK (25 project(s), 12 working-group(s), 0 exclusion(s))
+[validate] OK
+```
+
+Expected behaviour on failure: a precise JSON Pointer to the offending
+field in the offending file, and exit code 1. CI runs this same
+script.
+
+## Add a new project record
+
+1. Pick a stable identifier (`kebab-case`, e.g. `scorecard`).
+2. Copy an existing record as a starting point:
+   ```bash
+   cp data/projects/scorecard.yml data/projects/<your-id>.yml
+   ```
+3. Edit `id`, `name`, `upstream_status`, `summary`.
+4. Update the `sdlc_stages` and `personas` arrays. For each:
+   - `value` from the schema enum.
+   - `status: confirmed` if directly supported by upstream, with
+     `sources` pointing at the supporting page.
+   - `status: needs-review` if it's your inference, with a `note`
+     explaining the reasoning.
+5. Set `stewarded_by` to a working-group id from
+   `data/working-groups/` (e.g. `supply-chain-integrity`) or the
+   literal string `unknown`. Set `stewarded_by_status` accordingly;
+   add `stewarded_by_note` if `needs-review`.
+6. Add at least one record-level `sources` entry.
+7. Run `make validate`. Fix any errors. Open a PR.
+
+## Add a new working-group / committee record
+
+Same flow under `data/working-groups/`. The `type` field is one of
+`working-group`, `committee`, `sig`, or `other`.
+
+## List the review backlog
+
+```bash
+python scripts/lint_corpus.py --list-needs-review
+```
+
+One line per `needs-review` classification anywhere in the corpus, in
+the form `<file>:<json-pointer><TAB><note>`. Use this to find PRs
+worth opening (citing an upstream source to flip the entry to
+`confirmed`).
+
+## Refresh the source-doc snapshot
+
+```bash
+python scripts/fetch_source_doc.py
+```
+
+Pulls the published-text export of the OSSF Security Architecture
+notes Google Doc to `.cache/source-doc/projects-YYYY-MM-DD.txt`. The
+file is local-only (gitignored). The doc id is hard-coded; pass
+`--doc-id <id>` to override.
+
+## What the CI gate enforces
+
+- Every YAML under `data/{projects,working-groups,exclusions}/`
+  validates against its schema.
+- Cross-record invariants pass:
+  - `stewarded_by` referential integrity (every non-`unknown`
+    reference resolves to a working-group record).
+  - Identifier uniqueness across record types.
+  - SC-001 source-list coverage (project count + exclusion count
+    matches the pinned `SOURCE_DOC_ENUM_COUNT`).
+- The lint script exits zero.
+
+A PR cannot merge if any of these fail.
+
+## Troubleshooting
+
+**`check-jsonschema: command not found`** — your venv isn't active.
+Run `source .venv/bin/activate`, or invoke directly via
+`.venv/bin/check-jsonschema`.
+
+**`Failure resolving $ref within schema`** — almost always means a
+schema's `$id` has been changed to a URL that isn't locally
+resolvable. The runtime schemas in `schemas/` are intentionally
+`$id`-free so refs resolve from the file system; don't add `$id` URLs
+back without also fixing the validation invocation.
+
+**`SC-001 coverage: ... expected NN`** — the project + exclusion
+count drifted from `SOURCE_DOC_ENUM_COUNT` in `scripts/lint_corpus.py`.
+Either you added a project without an entry in the upstream source
+doc (write an `ExclusionRecord` instead, or bump the constant if the
+upstream doc grew), or you removed one (bump the constant down with
+a note in `curation-plan.md`).
+
+**`stewarded_by '...' does not match any working-group record`** —
+the project's `stewarded_by` value doesn't equal `unknown` and
+doesn't match any file under `data/working-groups/`. Either the WG
+id is mistyped, or the WG record doesn't exist yet (add it under
+`data/working-groups/<id>.yml`).

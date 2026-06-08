@@ -1,0 +1,27 @@
+id: gemara
+name: Gemara
+upstream_status: sandbox
+summary: Models categorical layers of automated governance activities, providing a framework for expressing security and compliance controls in a machine-readable way.
+sdlc_stages:
+  - value: producer
+    status: needs-review
+    note: Gemara's governance modeling touches developer/producer workflows; confirm formal stage scoping.
+  - value: source
+    status: needs-review
+    note: Governance controls often live at the source-repo level; confirm with upstream docs.
+personas:
+  - value: other
+    status: confirmed
+    sources:
+      - url: https://openssf.org/projects/gemara/
+        description: Project description positions it as governance modeling, which fits the `other` persona (governance, risk, compliance).
+  - value: software-producer
+    status: needs-review
+    note: Maintainers may use Gemara to express their controls; confirm with upstream documentation.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: No WG mapping found in the ossf/tac README at the 2026-06-04 retrieval; needs upstream confirmation.
+sources:
+  - url: https://openssf.org/projects/gemara/
+    description: OSSF projects page entry; lists project as sandbox.
+    retrieved: '2026-06-03'
