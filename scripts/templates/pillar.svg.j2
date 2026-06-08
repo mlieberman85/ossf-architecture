@@ -20,6 +20,12 @@
     .footer { font-size: 11px; fill: #6b7280; }
   </style>
 
+  <defs>
+    <clipPath id="col-clip-{{ pillar_id }}">
+      <rect x="0" y="0" width="{{ column_width - 12 }}" height="{{ total_height }}" />
+    </clipPath>
+  </defs>
+
   <text class="title" x="{{ left_margin }}" y="40">{{ pillar_display }}</text>
   <text class="subtitle" x="{{ left_margin }}" y="62">Pillar id: <tspan font-family="monospace">{{ pillar_id }}</tspan> · persona-axis value: <tspan font-family="monospace">{{ persona_value }}</tspan> · {{ record_count }} distinct OSSF record{% if record_count != 1 %}s{% endif %} on this pillar.</text>
   <text class="subtitle" x="{{ left_margin }}" y="80">A record appears in a column iff its <tspan font-family="monospace">sdlc_stages</tspan> includes that stage AND its <tspan font-family="monospace">personas</tspan> includes <tspan font-family="monospace">{{ persona_value }}</tspan> (strict transpose; no curator overrides).</text>
@@ -37,11 +43,11 @@
       {% for r in col.records -%}
       {% set rec_y = column_header_height + 18 + loop.index0 * row_height %}
       {% if r.upstream_status == "unknown" -%}
-      <text class="row-name-unknown" x="10" y="{{ rec_y }}">{{ r.name }}{% if r.needs_review %} ?{% endif %}</text>
+      <text class="row-name-unknown" x="10" y="{{ rec_y }}" clip-path="url(#col-clip-{{ pillar_id }})">{{ r.display }}{% if r.needs_review %} ?{% endif %}<title>{{ r.name }} ({{ r.id }}){% if r.needs_review %} — needs-review{% endif %}</title></text>
       {% elif r.needs_review -%}
-      <text class="row-name-nr" x="10" y="{{ rec_y }}">{{ r.name }} ?</text>
+      <text class="row-name-nr" x="10" y="{{ rec_y }}" clip-path="url(#col-clip-{{ pillar_id }})">{{ r.display }} ?<title>{{ r.name }} ({{ r.id }}) — needs-review</title></text>
       {% else -%}
-      <text class="row-name" x="10" y="{{ rec_y }}">{{ r.name }}</text>
+      <text class="row-name" x="10" y="{{ rec_y }}" clip-path="url(#col-clip-{{ pillar_id }})">{{ r.display }}<title>{{ r.name }} ({{ r.id }})</title></text>
       {% endif -%}
       {% endfor -%}
     {% else -%}

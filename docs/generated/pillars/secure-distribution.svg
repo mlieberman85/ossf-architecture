@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="310" viewBox="0 0 1300 310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="310" viewBox="0 0 1500 310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
   <metadata>
     <audiences>end-user community tac governing-board</audiences>
     <generated_by>scripts/generators/pillars.py</generated_by>
@@ -20,53 +20,59 @@
     .footer { font-size: 11px; fill: #6b7280; }
   </style>
 
+  <defs>
+    <clipPath id="col-clip-secure-distribution">
+      <rect x="0" y="0" width="211" height="310" />
+    </clipPath>
+  </defs>
+
   <text class="title" x="30" y="40">Secure Distribution</text>
   <text class="subtitle" x="30" y="62">Pillar id: <tspan font-family="monospace">secure-distribution</tspan> · persona-axis value: <tspan font-family="monospace">software-distributor</tspan> · 7 distinct OSSF records on this pillar.</text>
   <text class="subtitle" x="30" y="80">A record appears in a column iff its <tspan font-family="monospace">sdlc_stages</tspan> includes that stage AND its <tspan font-family="monospace">personas</tspan> includes <tspan font-family="monospace">software-distributor</tspan> (strict transpose; no curator overrides).</text>
   <text class="legend" x="30" y="96">Italic record names are <tspan font-family="monospace">needs-review</tspan> on at least one matching axis classification. Records with <tspan font-family="monospace">upstream_status: unknown</tspan> render in amber italic.</text>
 
   <g transform="translate(30, 110)">
-    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
-    <text class="column-header" x="95" y="26" text-anchor="middle">producer</text>
-    <rect x="0" y="40" width="190" height="60" rx="4" class="column-body" />
+    <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="111" y="26" text-anchor="middle">producer</text>
+    <rect x="0" y="40" width="223" height="60" rx="4" class="column-body" />
 <text class="empty-cell" x="10" y="72">(none)</text>
 </g>
-  <g transform="translate(240, 110)">
-    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
-    <text class="column-header" x="95" y="26" text-anchor="middle">source</text>
-    <rect x="0" y="40" width="190" height="60" rx="4" class="column-body" />
-<text class="row-name-nr" x="10" y="58">Securing Software Repositories ?</text>
+  <g transform="translate(273, 110)">
+    <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="111" y="26" text-anchor="middle">source</text>
+    <rect x="0" y="40" width="223" height="60" rx="4" class="column-body" />
+<text class="row-name-nr" x="10" y="58" clip-path="url(#col-clip-secure-distribution)">Securing Software Repositories ?<title>Securing Software Repositories (securing-software-repositories) — needs-review</title></text>
 </g>
-  <g transform="translate(450, 110)">
-    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
-    <text class="column-header" x="95" y="26" text-anchor="middle">build</text>
-    <rect x="0" y="40" width="190" height="60" rx="4" class="column-body" />
-<text class="row-name" x="10" y="58">Sigstore</text>
+  <g transform="translate(516, 110)">
+    <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="111" y="26" text-anchor="middle">build</text>
+    <rect x="0" y="40" width="223" height="60" rx="4" class="column-body" />
+<text class="row-name" x="10" y="58" clip-path="url(#col-clip-secure-distribution)">Sigstore<title>Sigstore (sigstore)</title></text>
 </g>
-  <g transform="translate(660, 110)">
-    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
-    <text class="column-header" x="95" y="26" text-anchor="middle">distribution</text>
-    <rect x="0" y="40" width="190" height="126" rx="4" class="column-body" />
-<text class="row-name" x="10" y="58">Package Analysis</text>
-<text class="row-name" x="10" y="80">Repository Service for TUF</text>
-<text class="row-name" x="10" y="102">Securing Software Repositories</text>
-<text class="row-name" x="10" y="124">Sigstore</text>
-<text class="row-name-nr" x="10" y="146">Zarf ?</text>
+  <g transform="translate(759, 110)">
+    <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="111" y="26" text-anchor="middle">distribution</text>
+    <rect x="0" y="40" width="223" height="126" rx="4" class="column-body" />
+<text class="row-name" x="10" y="58" clip-path="url(#col-clip-secure-distribution)">Package Analysis<title>Package Analysis (package-analysis)</title></text>
+<text class="row-name" x="10" y="80" clip-path="url(#col-clip-secure-distribution)">Repository Service for TUF<title>Repository Service for TUF (repository-service-for-tuf)</title></text>
+<text class="row-name" x="10" y="102" clip-path="url(#col-clip-secure-distribution)">Securing Software Repositories<title>Securing Software Repositories (securing-software-repositories)</title></text>
+<text class="row-name" x="10" y="124" clip-path="url(#col-clip-secure-distribution)">Sigstore<title>Sigstore (sigstore)</title></text>
+<text class="row-name-nr" x="10" y="146" clip-path="url(#col-clip-secure-distribution)">Zarf ?<title>Zarf (zarf) — needs-review</title></text>
 </g>
-  <g transform="translate(870, 110)">
-    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
-    <text class="column-header" x="95" y="26" text-anchor="middle">consumer</text>
-    <rect x="0" y="40" width="190" height="60" rx="4" class="column-body" />
-<text class="row-name-nr" x="10" y="58">Sigstore ?</text>
-<text class="row-name-nr" x="10" y="80">Zarf ?</text>
+  <g transform="translate(1002, 110)">
+    <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="111" y="26" text-anchor="middle">consumer</text>
+    <rect x="0" y="40" width="223" height="60" rx="4" class="column-body" />
+<text class="row-name-nr" x="10" y="58" clip-path="url(#col-clip-secure-distribution)">Sigstore ?<title>Sigstore (sigstore) — needs-review</title></text>
+<text class="row-name-nr" x="10" y="80" clip-path="url(#col-clip-secure-distribution)">Zarf ?<title>Zarf (zarf) — needs-review</title></text>
 </g>
-  <g transform="translate(1080, 110)">
-    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
-    <text class="column-header" x="95" y="26" text-anchor="middle">dependencies</text>
-    <rect x="0" y="40" width="190" height="82" rx="4" class="column-body" />
-<text class="row-name" x="10" y="58">OSV Schema</text>
-<text class="row-name" x="10" y="80">Package Analysis</text>
-<text class="row-name" x="10" y="102">Vulnerability Disclosures</text>
+  <g transform="translate(1245, 110)">
+    <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="111" y="26" text-anchor="middle">dependencies</text>
+    <rect x="0" y="40" width="223" height="82" rx="4" class="column-body" />
+<text class="row-name" x="10" y="58" clip-path="url(#col-clip-secure-distribution)">OSV Schema<title>OSV Schema (osv-schema)</title></text>
+<text class="row-name" x="10" y="80" clip-path="url(#col-clip-secure-distribution)">Package Analysis<title>Package Analysis (package-analysis)</title></text>
+<text class="row-name" x="10" y="102" clip-path="url(#col-clip-secure-distribution)">Vulnerability Disclosures<title>Vulnerability Disclosures (vulnerability-disclosures)</title></text>
 </g>
 
   <text class="footer" x="30" y="290">Generated from data/projects/ and data/working-groups/ — see ../../specs/002-audience-doc-generation/data-model.md for the pillar membership rule.</text>

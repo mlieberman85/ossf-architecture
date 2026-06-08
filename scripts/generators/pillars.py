@@ -31,13 +31,38 @@ SDLC_STAGE_ORDER = (
 )
 
 # Layout constants (px) — kept here so determinism lives in code.
-WIDTH = 1300
+WIDTH = 1500
 HEADER_HEIGHT = 110
 COLUMN_HEADER_HEIGHT = 40
 RECORD_ROW_HEIGHT = 22
 COLUMN_PADDING = 20
 LEFT_MARGIN = 30
 BOTTOM_MARGIN = 50
+
+# Pillar cells are narrow (~213 px usable). Names longer than ~30 chars
+# overflow visually unless shortened. We prefer the longest alias that
+# fits naturally; truncate only as a last resort (the <title> tooltip
+# in the SVG preserves the full name for hover discovery).
+MAX_DISPLAY_CHARS = 30
+
+
+def _short_display(record: dict[str, Any]) -> str:
+    """Pick the most informative display string that fits a pillar cell.
+
+    Strategy:
+    - Candidates = [name] + aliases.
+    - Prefer the longest candidate that is ≤ MAX_DISPLAY_CHARS (most
+      informative while still fitting).
+    - Otherwise truncate the shortest candidate with an ellipsis.
+    """
+    name = record.get("name", record.get("id", "?"))
+    aliases = list(record.get("aliases", []) or [])
+    candidates = [name] + aliases
+    fitting = [c for c in candidates if len(c) <= MAX_DISPLAY_CHARS]
+    if fitting:
+        return max(fitting, key=len)
+    shortest = min(candidates, key=len)
+    return shortest[: MAX_DISPLAY_CHARS - 1].rstrip() + "…"
 
 
 def _record_has_persona(record: dict[str, Any], persona_value: str) -> bool:
@@ -122,9 +147,11 @@ def _build_pillar(
                 continue
             nr = (_record_needs_review_on_persona(r, persona_value)
                   or _record_needs_review_on_stage(r, stage))
+            full_name = r.get("name", r["id"])
             cell_records.append({
                 "id": r["id"],
-                "name": r.get("name", r["id"]),
+                "name": full_name,
+                "display": _short_display(r),
                 "kind": r["_kind"],
                 "needs_review": nr,
                 "upstream_status": r.get("upstream_status"),

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="442" viewBox="0 0 1300 442" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="442" viewBox="0 0 1500 442" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
   <metadata>
     <audiences>end-user community tac governing-board</audiences>
     <generated_by>scripts/generators/pillars.py</generated_by>
@@ -20,79 +20,85 @@
     .footer { font-size: 11px; fill: #6b7280; }
   </style>
 
+  <defs>
+    <clipPath id="col-clip-secure-consumption">
+      <rect x="0" y="0" width="211" height="442" />
+    </clipPath>
+  </defs>
+
   <text class="title" x="30" y="40">Secure Consumption</text>
   <text class="subtitle" x="30" y="62">Pillar id: <tspan font-family="monospace">secure-consumption</tspan> · persona-axis value: <tspan font-family="monospace">software-consumer</tspan> · 20 distinct OSSF records on this pillar.</text>
   <text class="subtitle" x="30" y="80">A record appears in a column iff its <tspan font-family="monospace">sdlc_stages</tspan> includes that stage AND its <tspan font-family="monospace">personas</tspan> includes <tspan font-family="monospace">software-consumer</tspan> (strict transpose; no curator overrides).</text>
   <text class="legend" x="30" y="96">Italic record names are <tspan font-family="monospace">needs-review</tspan> on at least one matching axis classification. Records with <tspan font-family="monospace">upstream_status: unknown</tspan> render in amber italic.</text>
 
   <g transform="translate(30, 110)">
-    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
-    <text class="column-header" x="95" y="26" text-anchor="middle">producer</text>
-    <rect x="0" y="40" width="190" height="60" rx="4" class="column-body" />
-<text class="row-name-nr" x="10" y="58">Best Practices Badge ?</text>
-<text class="row-name" x="10" y="80">Security Insights</text>
+    <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="111" y="26" text-anchor="middle">producer</text>
+    <rect x="0" y="40" width="223" height="60" rx="4" class="column-body" />
+<text class="row-name-nr" x="10" y="58" clip-path="url(#col-clip-secure-consumption)">OpenSSF Best Practices Badge ?<title>Best Practices Badge (best-practices-badge) — needs-review</title></text>
+<text class="row-name" x="10" y="80" clip-path="url(#col-clip-secure-consumption)">Security Insights<title>Security Insights (security-insights)</title></text>
 </g>
-  <g transform="translate(240, 110)">
-    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
-    <text class="column-header" x="95" y="26" text-anchor="middle">source</text>
-    <rect x="0" y="40" width="190" height="82" rx="4" class="column-body" />
-<text class="row-name-nr" x="10" y="58">Best Practices Badge ?</text>
-<text class="row-name" x="10" y="80">OpenSSF Scorecard</text>
-<text class="row-name" x="10" y="102">Security Insights</text>
+  <g transform="translate(273, 110)">
+    <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="111" y="26" text-anchor="middle">source</text>
+    <rect x="0" y="40" width="223" height="82" rx="4" class="column-body" />
+<text class="row-name-nr" x="10" y="58" clip-path="url(#col-clip-secure-consumption)">OpenSSF Best Practices Badge ?<title>Best Practices Badge (best-practices-badge) — needs-review</title></text>
+<text class="row-name" x="10" y="80" clip-path="url(#col-clip-secure-consumption)">OpenSSF Scorecard<title>OpenSSF Scorecard (scorecard)</title></text>
+<text class="row-name" x="10" y="102" clip-path="url(#col-clip-secure-consumption)">Security Insights<title>Security Insights (security-insights)</title></text>
 </g>
-  <g transform="translate(450, 110)">
-    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
-    <text class="column-header" x="95" y="26" text-anchor="middle">build</text>
-    <rect x="0" y="40" width="190" height="214" rx="4" class="column-body" />
-<text class="row-name" x="10" y="58">AI/ML Security</text>
-<text class="row-name-nr" x="10" y="80">OpenBao ?</text>
-<text class="row-name" x="10" y="102">OpenSSF Model Signing</text>
-<text class="row-name" x="10" y="124">Protobom</text>
-<text class="row-name" x="10" y="146">SBOMit</text>
-<text class="row-name-nr" x="10" y="168">OpenSSF Scorecard ?</text>
-<text class="row-name" x="10" y="190">Sigstore</text>
-<text class="row-name" x="10" y="212">SLSA</text>
-<text class="row-name" x="10" y="234">Supply Chain Integrity</text>
+  <g transform="translate(516, 110)">
+    <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="111" y="26" text-anchor="middle">build</text>
+    <rect x="0" y="40" width="223" height="214" rx="4" class="column-body" />
+<text class="row-name" x="10" y="58" clip-path="url(#col-clip-secure-consumption)">AI/ML Security<title>AI/ML Security (ai-ml-security)</title></text>
+<text class="row-name-nr" x="10" y="80" clip-path="url(#col-clip-secure-consumption)">OpenBao ?<title>OpenBao (openbao) — needs-review</title></text>
+<text class="row-name" x="10" y="102" clip-path="url(#col-clip-secure-consumption)">OpenSSF Model Signing<title>OpenSSF Model Signing (openssf-model-signing)</title></text>
+<text class="row-name" x="10" y="124" clip-path="url(#col-clip-secure-consumption)">Protobom<title>Protobom (protobom)</title></text>
+<text class="row-name" x="10" y="146" clip-path="url(#col-clip-secure-consumption)">SBOMit<title>SBOMit (sbomit)</title></text>
+<text class="row-name-nr" x="10" y="168" clip-path="url(#col-clip-secure-consumption)">OpenSSF Scorecard ?<title>OpenSSF Scorecard (scorecard) — needs-review</title></text>
+<text class="row-name" x="10" y="190" clip-path="url(#col-clip-secure-consumption)">Sigstore<title>Sigstore (sigstore)</title></text>
+<text class="row-name" x="10" y="212" clip-path="url(#col-clip-secure-consumption)">SLSA<title>SLSA (slsa)</title></text>
+<text class="row-name" x="10" y="234" clip-path="url(#col-clip-secure-consumption)">Supply Chain Integrity<title>Supply Chain Integrity (supply-chain-integrity)</title></text>
 </g>
-  <g transform="translate(660, 110)">
-    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
-    <text class="column-header" x="95" y="26" text-anchor="middle">distribution</text>
-    <rect x="0" y="40" width="190" height="258" rx="4" class="column-body" />
-<text class="row-name-nr" x="10" y="58">AI/ML Security ?</text>
-<text class="row-name-nr" x="10" y="80">Bomctl ?</text>
-<text class="row-name" x="10" y="102">OpenSSF Model Signing</text>
-<text class="row-name" x="10" y="124">Package Analysis</text>
-<text class="row-name-nr" x="10" y="146">Protobom ?</text>
-<text class="row-name" x="10" y="168">Repository Service for TUF</text>
-<text class="row-name-nr" x="10" y="190">SBOMit ?</text>
-<text class="row-name" x="10" y="212">Sigstore</text>
-<text class="row-name-nr" x="10" y="234">SLSA ?</text>
-<text class="row-name" x="10" y="256">Supply Chain Integrity</text>
-<text class="row-name" x="10" y="278">Zarf</text>
+  <g transform="translate(759, 110)">
+    <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="111" y="26" text-anchor="middle">distribution</text>
+    <rect x="0" y="40" width="223" height="258" rx="4" class="column-body" />
+<text class="row-name-nr" x="10" y="58" clip-path="url(#col-clip-secure-consumption)">AI/ML Security ?<title>AI/ML Security (ai-ml-security) — needs-review</title></text>
+<text class="row-name-nr" x="10" y="80" clip-path="url(#col-clip-secure-consumption)">Bomctl ?<title>Bomctl (bomctl) — needs-review</title></text>
+<text class="row-name" x="10" y="102" clip-path="url(#col-clip-secure-consumption)">OpenSSF Model Signing<title>OpenSSF Model Signing (openssf-model-signing)</title></text>
+<text class="row-name" x="10" y="124" clip-path="url(#col-clip-secure-consumption)">Package Analysis<title>Package Analysis (package-analysis)</title></text>
+<text class="row-name-nr" x="10" y="146" clip-path="url(#col-clip-secure-consumption)">Protobom ?<title>Protobom (protobom) — needs-review</title></text>
+<text class="row-name" x="10" y="168" clip-path="url(#col-clip-secure-consumption)">Repository Service for TUF<title>Repository Service for TUF (repository-service-for-tuf)</title></text>
+<text class="row-name-nr" x="10" y="190" clip-path="url(#col-clip-secure-consumption)">SBOMit ?<title>SBOMit (sbomit) — needs-review</title></text>
+<text class="row-name" x="10" y="212" clip-path="url(#col-clip-secure-consumption)">Sigstore<title>Sigstore (sigstore)</title></text>
+<text class="row-name-nr" x="10" y="234" clip-path="url(#col-clip-secure-consumption)">SLSA ?<title>SLSA (slsa) — needs-review</title></text>
+<text class="row-name" x="10" y="256" clip-path="url(#col-clip-secure-consumption)">Supply Chain Integrity<title>Supply Chain Integrity (supply-chain-integrity)</title></text>
+<text class="row-name" x="10" y="278" clip-path="url(#col-clip-secure-consumption)">Zarf<title>Zarf (zarf)</title></text>
 </g>
-  <g transform="translate(870, 110)">
-    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
-    <text class="column-header" x="95" y="26" text-anchor="middle">consumer</text>
-    <rect x="0" y="40" width="190" height="170" rx="4" class="column-body" />
-<text class="row-name-nr" x="10" y="58">AI/ML Security ?</text>
-<text class="row-name-nr" x="10" y="80">GUAC ?</text>
-<text class="row-name" x="10" y="102">OpenBao</text>
-<text class="row-name-nr" x="10" y="124">OpenVEX ?</text>
-<text class="row-name-nr" x="10" y="146">Sigstore ?</text>
-<text class="row-name-nr" x="10" y="168">Supply Chain Integrity ?</text>
-<text class="row-name" x="10" y="190">Zarf</text>
+  <g transform="translate(1002, 110)">
+    <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="111" y="26" text-anchor="middle">consumer</text>
+    <rect x="0" y="40" width="223" height="170" rx="4" class="column-body" />
+<text class="row-name-nr" x="10" y="58" clip-path="url(#col-clip-secure-consumption)">AI/ML Security ?<title>AI/ML Security (ai-ml-security) — needs-review</title></text>
+<text class="row-name-nr" x="10" y="80" clip-path="url(#col-clip-secure-consumption)">GUAC ?<title>GUAC (guac) — needs-review</title></text>
+<text class="row-name" x="10" y="102" clip-path="url(#col-clip-secure-consumption)">OpenBao<title>OpenBao (openbao)</title></text>
+<text class="row-name-nr" x="10" y="124" clip-path="url(#col-clip-secure-consumption)">OpenVEX ?<title>OpenVEX (openvex) — needs-review</title></text>
+<text class="row-name-nr" x="10" y="146" clip-path="url(#col-clip-secure-consumption)">Sigstore ?<title>Sigstore (sigstore) — needs-review</title></text>
+<text class="row-name-nr" x="10" y="168" clip-path="url(#col-clip-secure-consumption)">Supply Chain Integrity ?<title>Supply Chain Integrity (supply-chain-integrity) — needs-review</title></text>
+<text class="row-name" x="10" y="190" clip-path="url(#col-clip-secure-consumption)">Zarf<title>Zarf (zarf)</title></text>
 </g>
-  <g transform="translate(1080, 110)">
-    <rect x="0" y="0" width="190" height="40" rx="4" class="column-bg" />
-    <text class="column-header" x="95" y="26" text-anchor="middle">dependencies</text>
-    <rect x="0" y="40" width="190" height="170" rx="4" class="column-body" />
-<text class="row-name" x="10" y="58">Bomctl</text>
-<text class="row-name" x="10" y="80">Criticality Score</text>
-<text class="row-name" x="10" y="102">GUAC</text>
-<text class="row-name" x="10" y="124">OpenVEX</text>
-<text class="row-name" x="10" y="146">OSV Schema</text>
-<text class="row-name" x="10" y="168">Package Analysis</text>
-<text class="row-name" x="10" y="190">Vulnerability Disclosures</text>
+  <g transform="translate(1245, 110)">
+    <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
+    <text class="column-header" x="111" y="26" text-anchor="middle">dependencies</text>
+    <rect x="0" y="40" width="223" height="170" rx="4" class="column-body" />
+<text class="row-name" x="10" y="58" clip-path="url(#col-clip-secure-consumption)">Bomctl<title>Bomctl (bomctl)</title></text>
+<text class="row-name" x="10" y="80" clip-path="url(#col-clip-secure-consumption)">Criticality Score<title>Criticality Score (criticality-score)</title></text>
+<text class="row-name" x="10" y="102" clip-path="url(#col-clip-secure-consumption)">GUAC<title>GUAC (guac)</title></text>
+<text class="row-name" x="10" y="124" clip-path="url(#col-clip-secure-consumption)">OpenVEX<title>OpenVEX (openvex)</title></text>
+<text class="row-name" x="10" y="146" clip-path="url(#col-clip-secure-consumption)">OSV Schema<title>OSV Schema (osv-schema)</title></text>
+<text class="row-name" x="10" y="168" clip-path="url(#col-clip-secure-consumption)">Package Analysis<title>Package Analysis (package-analysis)</title></text>
+<text class="row-name" x="10" y="190" clip-path="url(#col-clip-secure-consumption)">Vulnerability Disclosures<title>Vulnerability Disclosures (vulnerability-disclosures)</title></text>
 </g>
 
   <text class="footer" x="30" y="422">Generated from data/projects/ and data/working-groups/ — see ../../specs/002-audience-doc-generation/data-model.md for the pillar membership rule.</text>
