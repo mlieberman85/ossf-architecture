@@ -136,3 +136,34 @@ the project's `stewarded_by` value doesn't equal `unknown` and
 doesn't match any file under `data/working-groups/`. Either the WG
 id is mistyped, or the WG record doesn't exist yet (add it under
 `data/working-groups/<id>.yml`).
+
+## Generating outputs
+
+The repo includes a generator that turns the curated data into seven
+audience-targeted artefacts under [`docs/generated/`](./generated/):
+
+```bash
+make generate          # regenerates all seven outputs (~0.1 second)
+make verify-generated  # what CI runs; fails on any drift
+```
+
+The committed outputs are:
+
+| File | Audiences | Content |
+|---|---|---|
+| `docs/generated/overview.md` | end-user, community | OSSF tooling overview placing each project on both axes |
+| `docs/generated/tac_summary.md` | tac, governing-board | Maturity counts + axis coverage + needs-review backlog |
+| `docs/generated/slsa_threats.svg` | all four | SLSA v1.2 threats overlaid with OSSF coverage |
+| `docs/generated/pillars/secure-production.svg` | all four | `software-producer` persona transpose |
+| `docs/generated/pillars/secure-distribution.svg` | all four | `software-distributor` persona transpose |
+| `docs/generated/pillars/secure-consumption.svg` | all four | `software-consumer` persona transpose |
+| `docs/generated/pillars/stewardship.svg` | all four | `other` persona transpose |
+
+After any change to `data/`, `scripts/generators/`, or
+`scripts/templates/`, you MUST run `make generate` and commit the
+regenerated outputs in the same PR — `make verify-generated` (which
+CI runs) will fail otherwise.
+
+The full generator reference (including the threat-mapping flow, the
+audience-routing convention, and how to add a new generator) lives at
+[`specs/002-audience-doc-generation/quickstart.md`](../specs/002-audience-doc-generation/quickstart.md).
