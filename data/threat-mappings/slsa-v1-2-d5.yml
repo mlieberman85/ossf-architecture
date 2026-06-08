@@ -1,0 +1,17 @@
+id: slsa-v1-2-d5
+slsa_version: v1.2
+threat_code: D5
+label: Build from modified version after checkout
+description: Build from local modifications not in the official repository. Mitigated when the build platform
+  records the actual source repository in provenance.
+mitigations:
+- ref: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SLSA provenance bound by a trusted build platform records the actual sources used.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat D5.
+  retrieved: '2026-06-08'

@@ -1,0 +1,17 @@
+id: slsa-v1-2-b7
+slsa_version: v1.2
+threat_code: B7
+label: Replace tagged content with malicious content
+description: Reassign release tags to point at compromised code. SLSA Source L2+ mitigates by protecting
+  tags from being updated.
+mitigations:
+- ref: gittuf
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: gittuf signs and protects Git tags from unauthorized reassignment.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat B7.
+  retrieved: '2026-06-08'

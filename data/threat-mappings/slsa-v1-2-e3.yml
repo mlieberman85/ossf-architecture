@@ -1,0 +1,17 @@
+id: slsa-v1-2-e3
+slsa_version: v1.2
+threat_code: E3
+label: Compromise project owner
+description: Gain project-owner permissions to influence the build or provenance. SLSA Build L2+ ensures
+  the owner cannot influence the build process.
+mitigations:
+- ref: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SLSA Build L2+ isolates project-owner permissions from the build's execution environment.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat E3.
+  retrieved: '2026-06-08'

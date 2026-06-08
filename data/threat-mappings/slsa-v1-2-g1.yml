@@ -1,0 +1,15 @@
+id: slsa-v1-2-g1
+slsa_version: v1.2
+threat_code: G1
+label: Build with untrusted CI/CD (distribution)
+description: Registry contains an artifact built on a non-compliant platform. Mitigated by verifying the
+  builder or VSA matches expectations.
+mitigations:
+- ref: securing-software-repositories
+  status: needs-review
+  note: Securing Software Repositories WG owns guidance for registries to enforce SLSA-aligned builder
+    requirements; confirm specific recommendations.
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat G1.
+  retrieved: '2026-06-08'

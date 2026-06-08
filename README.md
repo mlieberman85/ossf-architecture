@@ -12,8 +12,8 @@ Every OSSF project, working group, and committee in scope is catalogued
 as a YAML record under [`data/`](data/), classified on both axes, and
 linked back to authoritative upstream sources. The records validate
 against versioned JSON Schemas in [`schemas/`](schemas/); the corpus is
-the source of truth from which downstream artefacts (diagrams, audience
-documents, gap analyses) will later be generated.
+the source of truth from which audience-targeted artefacts under
+[`docs/generated/`](docs/generated/) are produced deterministically.
 
 ## Why two axes?
 
@@ -43,9 +43,20 @@ ok -- validation done
 [validate] working-groups: 12 record(s)
 ok -- validation done
 [validate] exclusions: no records yet (skipping schema check)
+[validate] threat-mappings: 54 record(s)
+ok -- validation done
 [validate] schema checks passed; running corpus lint...
-[lint] OK (25 project(s), 12 working-group(s), 0 exclusion(s))
+[lint] OK (25 project(s), 12 working-group(s), 0 exclusion(s), 54 threat-mapping(s))
 [validate] OK
+```
+
+To regenerate the audience-targeted outputs from the data (Markdown
+overview, TAC/Board summary, SLSA threats diagram, four pillar
+diagrams):
+
+```bash
+make generate          # 7 outputs, ~0.1 second
+make verify-generated  # what CI runs; asserts committed outputs match a fresh regen
 ```
 
 Full setup details, troubleshooting, and how to add records live in
@@ -60,10 +71,20 @@ data/
   projects/         # One YAML record per OSSF project
   working-groups/   # One YAML record per WG / committee / SIG
   exclusions/       # Source-list entries deliberately not catalogued
+  threat-mappings/  # One YAML record per SLSA v1.2 supply-chain threat
 
 schemas/            # JSON Schemas; the contract for data/
-scripts/            # validate.sh, lint_corpus.py, fetch_source_doc.py
-.github/workflows/  # CI gate (runs `make validate` on every PR)
+scripts/            # validate.sh, lint_corpus.py, fetch_source_doc.py,
+                    #   generate.py + generators/ + templates/
+.github/workflows/  # CI gate (runs `make validate` + `make verify-generated` on every PR)
+
+docs/
+  quickstart.md     # Human-authored contributor entry point
+  generated/        # Audience-targeted outputs (regenerable from data/)
+    overview.md         # End-user + community OSSF tooling overview
+    tac_summary.md      # TAC + Governing-Board coverage and review-debt summary
+    slsa_threats.svg    # SLSA v1.2 threats overlaid with OSSF coverage
+    pillars/            # Four persona-axis pillar diagrams
 
 specs/              # Spec Kit feature workflow (spec/plan/tasks/research)
 .specify/           # Spec Kit configuration and templates
@@ -80,6 +101,13 @@ specs/              # Spec Kit feature workflow (spec/plan/tasks/research)
 - **84%** of project records carry a confirmed stewarding WG; the
   remaining 16% are explicitly `unknown` with notes citing the
   ossf/tac README retrieval as evidence of absence.
+- **54 threat-mapping records** spanning the SLSA v1.2 supply-chain
+  threats taxonomy: 37 with at least one OSSF mitigation, 17 with
+  `mitigations: []` (first-class gap representation).
+- **7 generated outputs** under [`docs/generated/`](docs/generated/):
+  one end-user/community Markdown overview, one TAC/Board Markdown
+  summary, one SLSA-aligned threats SVG, and four pillar SVGs (Secure
+  Production / Distribution / Consumption / Stewardship).
 
 To see what still needs human review:
 
@@ -89,14 +117,13 @@ python scripts/lint_corpus.py --list-needs-review
 
 ## What this repo deliberately doesn't do yet
 
-- Generate documents or diagrams for end users, the community, the
-  TAC, or the Governing Board (a later feature).
 - Synchronise automatically with upstream OSSF sources (the seed is
   point-in-time).
-- Catalogue OSSF deliverables (e.g. SLSA spec, Concise Guide) as
-  records; they appear only as source citations on other records.
+- Catalogue OSSF deliverables (e.g. Concise Guide) as records; they
+  appear only as source citations on other records.
 - Catalogue SIGs (sub-units within working groups) — deferred to a
   follow-up feature.
+- Generate HTML or raster output formats; v1 ships Markdown + SVG only.
 
 ## Contributing
 

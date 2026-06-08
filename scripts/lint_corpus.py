@@ -31,12 +31,25 @@ DATA_DIR = REPO_ROOT / "data"
 PROJECTS_DIR = DATA_DIR / "projects"
 WORKING_GROUPS_DIR = DATA_DIR / "working-groups"
 EXCLUSIONS_DIR = DATA_DIR / "exclusions"
+THREAT_MAPPINGS_DIR = DATA_DIR / "threat-mappings"
 
 # SC-001 coverage: project count + exclusion count MUST equal the source-doc
 # enumeration. The count below is pinned to the 2026-06-03 snapshot recorded
 # in specs/001-initial-data-corpus/curation-plan.md (23 listed + 2 in LF
 # formation per the source doc). Bump when the snapshot is refreshed.
 SOURCE_DOC_ENUM_COUNT = 25
+
+# SC-007 coverage for feature 002: threat-mapping count MUST equal the
+# pinned SLSA v1.2 threat count. The count below is pinned to the
+# 2026-06-08 snapshot of https://slsa.dev/spec/v1.2/threats: 1 producer
+# threat (A1) + 16 source-control threats (B1-B16) + 2 source-platform
+# (C1-C2) + 5 build-input (D1-D5) + 7 build-process (E1-E7) + 4
+# publication (F1-F4) + 6 distribution (G1-G6) + 2 package-selection
+# (H1-H2) + 1 usage (I1) + 4 dependency (J1-J4) + 4 availability (K1-K4)
+# + 2 verification (L1-L2) = 54 threats. Bump only when re-pinning to a
+# newer SLSA version (would also require adding new records or
+# adjusting the schema's slsa_version enum).
+SLSA_V1_2_THREAT_COUNT: int | None = 54
 
 
 @dataclass
@@ -105,6 +118,38 @@ def _check_stewarded_by_referential_integrity(
     return errors
 
 
+def _check_threat_mapping_invariants(
+    threat_mappings: Iterable[Record],
+    projects: Iterable[Record],
+    working_groups: Iterable[Record],
+) -> list[str]:
+    """Enforce: mitigations[*].ref resolves to a project or WG record; no 'unknown'."""
+    valid_refs = {
+        r.data.get("id") for r in projects if r.data.get("id")
+    } | {
+        r.data.get("id") for r in working_groups if r.data.get("id")
+    }
+    errors: list[str] = []
+    for tm in threat_mappings:
+        mitigations = tm.data.get("mitigations") or []
+        for i, mit in enumerate(mitigations):
+            if not isinstance(mit, dict):
+                continue
+            ref = mit.get("ref")
+            if ref == "unknown":
+                errors.append(
+                    f"{tm.path}/mitigations/{i}: 'unknown' is not a valid mitigation ref "
+                    f"(gaps live in an empty mitigations[] array, not in a sentinel ref)"
+                )
+                continue
+            if ref not in valid_refs:
+                errors.append(
+                    f"{tm.path}/mitigations/{i}: ref '{ref}' does not match any "
+                    f"project or working-group record"
+                )
+    return errors
+
+
 def _iter_needs_review(records: Iterable[Record]) -> Iterable[tuple[Path, str, str]]:
     """Yield (path, json-pointer, note) for every needs-review classification."""
     for rec in records:
@@ -136,7 +181,8 @@ def main() -> int:
     projects = _load_records(PROJECTS_DIR, "project")
     working_groups = _load_records(WORKING_GROUPS_DIR, "working-group")
     exclusions = _load_records(EXCLUSIONS_DIR, "exclusion")
-    all_records = projects + working_groups + exclusions
+    threat_mappings = _load_records(THREAT_MAPPINGS_DIR, "threat-mapping")
+    all_records = projects + working_groups + exclusions + threat_mappings
 
     if args.list_needs_review:
         any_found = False
@@ -151,6 +197,7 @@ def main() -> int:
     errors: list[str] = []
     errors += _check_id_uniqueness_across_types(all_records)
     errors += _check_stewarded_by_referential_integrity(projects, working_groups)
+    errors += _check_threat_mapping_invariants(threat_mappings, projects, working_groups)
 
     actual_coverage = len(projects) + len(exclusions)
     if actual_coverage != SOURCE_DOC_ENUM_COUNT:
@@ -158,6 +205,13 @@ def main() -> int:
             f"SC-001 coverage: {len(projects)} project(s) + "
             f"{len(exclusions)} exclusion(s) = {actual_coverage}, "
             f"expected {SOURCE_DOC_ENUM_COUNT} per the source-doc snapshot"
+        )
+
+    if SLSA_V1_2_THREAT_COUNT is not None and \
+            len(threat_mappings) != SLSA_V1_2_THREAT_COUNT:
+        errors.append(
+            f"SC-007 coverage: {len(threat_mappings)} threat-mapping(s), "
+            f"expected {SLSA_V1_2_THREAT_COUNT} per the pinned SLSA v1.2 taxonomy"
         )
 
     if errors:
@@ -173,7 +227,8 @@ def main() -> int:
     print(
         f"[lint] OK ({len(projects)} project(s), "
         f"{len(working_groups)} working-group(s), "
-        f"{len(exclusions)} exclusion(s))"
+        f"{len(exclusions)} exclusion(s), "
+        f"{len(threat_mappings)} threat-mapping(s))"
     )
     return 0
 

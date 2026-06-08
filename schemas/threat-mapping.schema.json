@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OSSF→SLSA Threat Mapping record (v1)",
+  "description": "One catalogued SLSA threat with the OSSF projects and working groups that mitigate it. One record per file under data/threat-mappings/. Records exist for every threat in the pinned SLSA version, including those with no current OSSF mitigation (mitigations: []).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "slsa_version",
+    "threat_code",
+    "label",
+    "description",
+    "mitigations",
+    "sources"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "slsa_version": {
+      "type": "string",
+      "enum": ["v1.2"],
+      "description": "Pinned SLSA threats-taxonomy version. v1 of this feature pins to v1.2; future SLSA versions require a deliberate curator-driven re-pin."
+    },
+    "threat_code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10,
+      "pattern": "^[A-Z][0-9]*$",
+      "description": "The threat letter+number from the SLSA spec, e.g. 'A1', 'B3', 'C', 'D'. SLSA uses letter-only codes for some categories; the pattern admits both."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "mitigations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/mitigation_ref" },
+      "minItems": 0,
+      "uniqueItems": true,
+      "description": "OSSF records (project or working-group ids) that address this threat. Empty array indicates zero current OSSF coverage — a first-class fact, not implicit absence. The literal 'unknown' is NOT permitted as a ref here."
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.schema.json#/$defs/source_citation" },
+      "description": "At minimum the SLSA spec URL anchoring this threat code; other sources may justify specific mitigations."
+    }
+  },
+  "$defs": {
+    "mitigation_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "status"],
+      "properties": {
+        "ref": {
+          "$ref": "common.schema.json#/$defs/identifier",
+          "description": "An existing id from data/projects/ or data/working-groups/. Referential integrity is checked by scripts/lint_corpus.py."
+        },
+        "status": {
+          "$ref": "common.schema.json#/$defs/classification_status"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/source_citation" }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "status": { "const": "needs-review" } },
+            "required": ["status"]
+          },
+          "then": { "required": ["note"] }
+        }
+      ]
+    }
+  }
+}

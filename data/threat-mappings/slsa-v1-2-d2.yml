@@ -1,0 +1,18 @@
+id: slsa-v1-2-d2
+slsa_version: v1.2
+threat_code: D2
+label: Build from unofficial branch or tag
+description: Checkout experimental or unprotected branches for release. Mitigated by verifying source
+  revision reachability.
+mitigations:
+- ref: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SLSA provenance records the resolved source revision; verifiers can require it match
+      expected branches.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat D2.
+  retrieved: '2026-06-08'

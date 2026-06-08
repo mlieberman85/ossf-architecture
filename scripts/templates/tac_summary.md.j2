@@ -1,0 +1,121 @@
+---
+audiences: [tac, governing-board]
+generated_by: scripts/generators/tac_summary.py
+---
+
+# OSSF Architecture: Coverage and Review-Debt Summary
+
+This page is **generated** from the YAML records under `data/`. Do not
+edit it by hand — change the upstream record and run `make generate`.
+
+Audiences:
+
+- **Technical Advisory Council** — for periodic ecosystem reviews and
+  steering decisions about WG scope, project lifecycle, and resourcing.
+- **Governing Board** — for strategic visibility into where the
+  foundation has coverage versus where gaps remain.
+
+Corpus snapshot: **{{ project_count }} project records**,
+**{{ working_group_count }} working-group / committee records**.
+
+## Maturity-level counts
+
+| upstream_status | count |
+|---|---:|
+{% for label, n in maturity_counts -%}
+| `{{ label }}` | {{ n }} |
+{% endfor %}
+
+## SDLC-axis coverage
+
+Number of records (projects + working groups) carrying each SDLC value.
+Multi-stage records contribute to every stage they include.
+
+| SDLC stage | record count |
+|---|---:|
+{% for value, n in sdlc_coverage -%}
+| `{{ value }}` | {{ n }} |
+{% endfor %}
+
+## Persona-axis coverage
+
+Number of records carrying each persona value. Multi-persona records
+contribute to every persona they include.
+
+| Persona | record count |
+|---|---:|
+{% for value, n in persona_coverage -%}
+| `{{ value }}` | {{ n }} |
+{% endfor %}
+
+## Review-debt backlog
+
+The full set of `needs-review` classifications across the corpus
+({{ needs_review_total }} entries). Each row shows the file and JSON
+pointer where the classification lives, the inferred value, and the
+curator's note explaining the inference. A reviewer with a credible
+upstream citation can open the file, flip `status` to `confirmed`, and
+remove the note.
+
+### SDLC-axis entries (`sdlc_stages`)
+
+{% if needs_review_by_axis['sdlc_stages'] -%}
+| File and pointer | Value | Curator note |
+|---|---|---|
+{% for row in needs_review_by_axis['sdlc_stages'] | sort(attribute='file_pointer') -%}
+| `{{ row.file_pointer }}` | `{{ row.value }}` *(needs-review)* | {{ row.note }} |
+{% endfor %}
+{% else -%}
+*(no needs-review entries on the SDLC axis)*
+{% endif %}
+
+### Persona-axis entries (`personas`)
+
+{% if needs_review_by_axis['personas'] -%}
+| File and pointer | Value | Curator note |
+|---|---|---|
+{% for row in needs_review_by_axis['personas'] | sort(attribute='file_pointer') -%}
+| `{{ row.file_pointer }}` | `{{ row.value }}` *(needs-review)* | {{ row.note }} |
+{% endfor %}
+{% else -%}
+*(no needs-review entries on the persona axis)*
+{% endif %}
+
+### Stewardship entries (`stewarded_by`)
+
+{% if needs_review_by_axis['stewarded_by'] -%}
+| File and pointer | stewarded_by value | Curator note |
+|---|---|---|
+{% for row in needs_review_by_axis['stewarded_by'] | sort(attribute='file_pointer') -%}
+| `{{ row.file_pointer }}` | `{{ row.value }}` *(needs-review)* | {{ row.note }} |
+{% endfor %}
+{% else -%}
+*(no needs-review entries on stewardship)*
+{% endif %}
+
+## Unknown-stewardship list
+
+Projects whose stewarding working group cannot be determined from the
+ossf/tac README at the most recent retrieval. These warrant explicit
+follow-up: either an upstream PR to record the stewardship, or a record
+update once the relationship is established.
+
+{% if unknown_stewardship -%}
+| Project | File | Curator note |
+|---|---|---|
+{% for row in unknown_stewardship | sort(attribute='id') -%}
+| **{{ row.name }}** (`{{ row.id }}`) | `{{ row.file }}` | {{ row.note }} |
+{% endfor %}
+{% else -%}
+*(no projects with unknown stewardship)*
+{% endif %}
+
+## Where to go next
+
+- For the public-facing tooling overview, see
+  [`docs/generated/overview.md`](./overview.md).
+- For the underlying records, see
+  [`data/projects/`](../../data/projects/) and
+  [`data/working-groups/`](../../data/working-groups/).
+- For the project's principles and amendment procedure, see the
+  [project constitution](../../.specify/memory/constitution.md).

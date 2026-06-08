@@ -1,0 +1,27 @@
+id: slsa-v1-2-b1
+slsa_version: v1.2
+threat_code: B1
+label: Submit change without review
+description: Malicious code pushed directly to the source repository, bypassing approval processes. SLSA
+  Source L4 mitigates by requiring two-party approval before acceptance.
+mitigations:
+- ref: scorecard
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: Scorecard's Branch-Protection and Code-Review checks detect repositories that allow unreviewed
+      changes.
+    retrieved: '2026-06-08'
+- ref: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SLSA Source L4 explicitly requires two-party approval, directly mitigating B1.
+    retrieved: '2026-06-08'
+- ref: osps-baseline
+  status: needs-review
+  note: OSPS Baseline includes review-related criteria; confirm whether they fully cover B1.
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat B1.
+  retrieved: '2026-06-08'

@@ -1,0 +1,20 @@
+id: slsa-v1-2-j2
+slsa_version: v1.2
+threat_code: J2
+label: Use compromised build tool
+description: Leverage a compromised compiler, utility, or OS package. Mitigated by recursively applying
+  SLSA verification to build tooling.
+mitigations:
+- ref: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SLSA recursion (verifying provenance of build tools themselves) directly addresses J2.
+    retrieved: '2026-06-08'
+- ref: guac
+  status: needs-review
+  note: GUAC can model build-tool provenance for analysis; confirm specific build-tool-tracking features.
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat J2.
+  retrieved: '2026-06-08'

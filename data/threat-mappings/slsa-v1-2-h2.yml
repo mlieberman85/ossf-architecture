@@ -1,0 +1,17 @@
+id: slsa-v1-2-h2
+slsa_version: v1.2
+threat_code: H2
+label: Typosquatting
+description: Register a similar-looking package name to trick user installation. Not currently addressed
+  directly by SLSA.
+mitigations:
+- ref: package-analysis
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: Package Analysis's static and dynamic analysis flags suspicious lookalike packages.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat H2.
+  retrieved: '2026-06-08'

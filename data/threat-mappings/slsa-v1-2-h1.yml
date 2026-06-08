@@ -1,0 +1,21 @@
+id: slsa-v1-2-h1
+slsa_version: v1.2
+threat_code: H1
+label: Dependency confusion
+description: Register a shadowing name in a public registry, misdirecting victim lookups. Mitigated by
+  verifying internal package provenance against expectations.
+mitigations:
+- ref: package-analysis
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: Package Analysis detects malicious behavior in newly-published packages, including dependency-confusion
+      vectors.
+    retrieved: '2026-06-08'
+- ref: securing-software-repositories
+  status: needs-review
+  note: Securing Software Repositories WG owns guidance against this attack class; confirm specific recommendations.
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat H1.
+  retrieved: '2026-06-08'

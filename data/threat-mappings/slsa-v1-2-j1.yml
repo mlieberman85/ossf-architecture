@@ -1,0 +1,38 @@
+id: slsa-v1-2-j1
+slsa_version: v1.2
+threat_code: J1
+label: Include vulnerable dependency
+description: Statically bundle compromised library or base image in build output. Future SLSA Dependency
+  track will address this; today, mitigated via vulnerability databases and SBOMs.
+mitigations:
+- ref: osv-schema
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: OSV Schema is the canonical structured-vulnerability format used to identify vulnerable
+      dependencies.
+    retrieved: '2026-06-08'
+- ref: openvex
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: OpenVEX communicates whether a known vulnerable dependency is actually exploitable in
+      this artifact.
+    retrieved: '2026-06-08'
+- ref: guac
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: GUAC aggregates dependency + vulnerability + SBOM data into a graph for assessing this
+      risk.
+    retrieved: '2026-06-08'
+- ref: vulnerability-disclosures
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: Vulnerability Disclosures WG stewards the upstream advisory ecosystem this depends on.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat J1.
+  retrieved: '2026-06-08'

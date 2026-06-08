@@ -1,0 +1,33 @@
+id: slsa-v1-2-j4
+slsa_version: v1.2
+threat_code: J4
+label: Use compromised dependency at runtime
+description: Load a malicious artifact when the software executes. Not explicitly modeled by SLSA; each
+  dependency is treated separately.
+mitigations:
+- ref: osv-schema
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: OSV Schema enables continuous monitoring of runtime dependencies for newly disclosed
+      compromise.
+    retrieved: '2026-06-08'
+- ref: openvex
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: OpenVEX expresses whether a runtime dependency vulnerability is exploitable in this product.
+    retrieved: '2026-06-08'
+- ref: guac
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: GUAC's graph view supports impact-analysis when a runtime dependency is compromised.
+    retrieved: '2026-06-08'
+- ref: criticality-score
+  status: needs-review
+  note: Criticality Score helps prioritize which runtime dependencies warrant the most monitoring.
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat J4.
+  retrieved: '2026-06-08'

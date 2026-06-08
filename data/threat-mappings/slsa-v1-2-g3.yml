@@ -1,0 +1,20 @@
+id: slsa-v1-2-g3
+slsa_version: v1.2
+threat_code: G3
+label: Upload package without provenance or VSA
+description: Package replaced without attestation in the registry. SLSA Build L1 requires provenance or
+  a VSA before acceptance.
+mitigations:
+- ref: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SLSA Build L1 requires provenance for any artifact accepted into a registry.
+    retrieved: '2026-06-08'
+- ref: repository-service-for-tuf
+  status: needs-review
+  note: RSTUF can enforce attestation requirements at the repository layer; confirm exact policy hooks.
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat G3.
+  retrieved: '2026-06-08'

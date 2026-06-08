@@ -1,0 +1,11 @@
+id: slsa-v1-2-l2
+slsa_version: v1.2
+threat_code: L2
+label: Exploit cryptographic hash collisions
+description: Leverage digest-algorithm weakness to substitute artifacts. Mitigated by using collision-resistant
+  algorithms (SHA-256).
+mitigations: []
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat L2.
+  retrieved: '2026-06-08'

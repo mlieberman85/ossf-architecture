@@ -1,0 +1,23 @@
+id: slsa-v1-2-b6
+slsa_version: v1.2
+threat_code: B6
+label: Alter change history
+description: Force-push or rewrite commits to hide malicious activity. SLSA Source L2+ mitigates by preventing
+  branch history alteration.
+mitigations:
+- ref: gittuf
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: gittuf cryptographically signs Git refs and prevents unauthorized history rewrites.
+    retrieved: '2026-06-08'
+- ref: scorecard
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: Scorecard's Branch-Protection check verifies protection against force-pushes.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat B6.
+  retrieved: '2026-06-08'

@@ -1,0 +1,11 @@
+id: slsa-v1-2-b14
+slsa_version: v1.2
+threat_code: B14
+label: Trick reviewer into approving bad code
+description: Construct deceptive changes ("bugdoor") that pass human review. Not currently addressed by
+  SLSA.
+mitigations: []
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat B14.
+  retrieved: '2026-06-08'

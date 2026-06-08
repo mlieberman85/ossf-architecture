@@ -1,0 +1,62 @@
+---
+audiences: [end-user, community]
+generated_by: scripts/generators/overview.py
+---
+
+# OSSF Tooling Overview
+
+This page is **generated** from the YAML records under `data/`. Do not
+edit it by hand — change the upstream record and run `make generate`.
+
+It is the single entry point for two audiences:
+
+- **End users** — anyone evaluating what the OpenSSF offers and where each
+  tool fits in the supply-chain lifecycle.
+- **Community contributors** — anyone deciding which OSSF project to
+  follow, contribute to, or integrate.
+
+Each row places a project on both architecture axes
+(see the [project constitution](../../.specify/memory/constitution.md)):
+
+- **SDLC** — one or more of: `producer`, `source`, `build`,
+  `distribution`, `consumer`, `dependencies`.
+- **Personas** — one or more of: `software-producer`,
+  `software-distributor`, `software-consumer`, `other` (governance,
+  policy, advocacy).
+
+Entries marked with ⚠ are flagged `needs-review` in the source data —
+the curator's classification has not been independently confirmed
+against the upstream documentation.
+
+## OSSF Projects
+
+| Project | Status | SDLC Stages | Personas | Stewarded By |
+|---|---|---|---|---|
+{% for project in projects -%}
+| **{{ project.name }}** | `{{ project.upstream_status }}` | {{ render_axis(project.sdlc_stages) }} | {{ render_axis(project.personas) }} | {{ render_stewarded_by(project) }} |
+{% endfor %}
+
+## OSSF Working Groups, Committees, and SIGs
+
+Working groups and committees provide the organisational structure that
+stewards the projects above. Each entry includes its own SDLC and
+persona placements (a working group may itself span multiple stages and
+personas — for example, the Best Practices WG steers source-stage tools
+and targets the producer persona).
+
+| Group | Type | SDLC Stages | Personas |
+|---|---|---|---|
+{% for wg in working_groups -%}
+| **{{ wg.name }}** | `{{ wg.type }}` | {{ render_axis(wg.sdlc_stages) }} | {{ render_axis(wg.personas) }} |
+{% endfor %}
+
+## Where to go next
+
+- For governance roll-ups (maturity counts, coverage gaps, the
+  needs-review backlog), see
+  [`docs/generated/tac_summary.md`](./tac_summary.md).
+- For curator workflow (how to add or correct an entry), see
+  [`CONTRIBUTING.md`](../../CONTRIBUTING.md).
+- For the data behind any row, open the corresponding file under
+  [`data/projects/`](../../data/projects/) or
+  [`data/working-groups/`](../../data/working-groups/).

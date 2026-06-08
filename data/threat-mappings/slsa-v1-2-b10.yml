@@ -1,0 +1,11 @@
+id: slsa-v1-2-b10
+slsa_version: v1.2
+threat_code: B10
+label: Submit unreviewable change
+description: Craft changes appearing benign to reviewers but containing hidden malice. SLSA Source L4
+  requires review systems present intelligible representations.
+mitigations: []
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat B10.
+  retrieved: '2026-06-08'

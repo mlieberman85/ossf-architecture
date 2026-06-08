@@ -1,0 +1,17 @@
+id: slsa-v1-2-d1
+slsa_version: v1.2
+threat_code: D1
+label: Build from unofficial fork of code
+description: Build using the expected process but from an unauthorized repository copy. Mitigated by verifying
+  provenance source location matches expectations.
+mitigations:
+- ref: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.2/threats
+    description: SLSA provenance records the source repository; verifiers check it against expected values.
+    retrieved: '2026-06-08'
+sources:
+- url: https://slsa.dev/spec/v1.2/threats
+  description: SLSA v1.2 supply-chain threats taxonomy; canonical enumeration of threat D1.
+  retrieved: '2026-06-08'

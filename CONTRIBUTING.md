@@ -22,8 +22,16 @@ make validate   # should exit 0 on a clean checkout
 under [`data/`](data/) plus a cross-record lint
 ([`scripts/lint_corpus.py`](scripts/lint_corpus.py)) that enforces
 invariants JSON Schema cannot express. The same command runs in CI on
-every PR — there is no separate test suite, so passing locally is
-necessary and sufficient.
+every PR.
+
+`make verify-generated` regenerates the seven audience-targeted
+artefacts under [`docs/generated/`](docs/generated/) and asserts that
+the committed outputs match a fresh regeneration byte-for-byte. CI
+runs both targets; for the gate to pass, your PR MUST include the
+regenerated outputs alongside any data or generator changes (see
+"Generating outputs" below).
+
+There is no separate test suite — the determinism gate IS the test.
 
 ## Adding a new project record
 
@@ -100,6 +108,64 @@ under `data/exclusions/<id>.yml` with the verbatim excerpt, the source
 URL, the rationale, and the date of the decision. Don't silently drop
 entries — exclusions exist so future curators can audit the call.
 
+## Generating outputs
+
+Every change that touches `data/` or `scripts/generators/` (or
+`scripts/templates/`) MUST regenerate the affected outputs under
+`docs/generated/` in the same PR. The CI determinism gate will fail
+otherwise.
+
+```bash
+make generate          # regenerate all seven outputs (~0.1 second)
+make verify-generated  # what CI runs; fails on any drift
+```
+
+If `make verify-generated` flags drift you didn't expect, it usually
+means one of:
+
+- You forgot `make generate` after a data edit. Run it and commit the
+  regenerated `docs/generated/` files.
+- A generator or template changed and the committed outputs are stale.
+  Same fix.
+- Your working tree wasn't clean when you ran `verify-generated` (the
+  target uses `git status --porcelain`, which considers untracked
+  files in `docs/generated/` to be drift). Commit or stash first.
+
+### Adding a new threat-mapping mitigation
+
+When you find an upstream citation that an OSSF project or working
+group addresses a SLSA v1.2 threat we currently mark as a gap:
+
+1. Open `data/threat-mappings/slsa-v1-2-<code>.yml`.
+2. Append to the `mitigations` array:
+   ```yaml
+   - ref: <project-or-working-group-id>
+     status: confirmed
+     sources:
+       - url: <URL substantiating the mitigation>
+         description: <short description>
+   ```
+3. `make validate` — lint checks `ref` resolves to an existing record.
+4. `make generate` — the SLSA diagram picks up the new mitigation.
+5. `make verify-generated` — confirms the regenerated SVG matches.
+6. Commit both the data edit and the regenerated SVG.
+
+### Adding a record that changes pillar membership
+
+Editing a project or working group's `personas` array changes which
+pillar diagram(s) the record appears on. After the edit:
+
+```bash
+make generate          # regenerates the four pillar SVGs
+make verify-generated  # confirms the diff
+```
+
+The pillar membership rule is a strict transpose of the persona axis
+(per the Session 2026-06-08 clarification on feature 002): a record
+appears on a pillar if and only if its `personas` array includes the
+pillar's corresponding persona-axis value. There are no curator
+overrides or keyword heuristics.
+
 ## What goes in a PR description
 
 - One-sentence summary of what the PR changes (which records, which
@@ -125,13 +191,13 @@ Reviewers should:
 
 - Auto-synchronising with upstream OSSF sources. The corpus is
   point-in-time; a future feature will define refresh cadence.
-- Generating audience-facing documents (end users, community, TAC,
-  Governing Board). The data layer enables this; emission is a
-  separate feature.
-- Cataloguing OSSF deliverables (e.g. SLSA spec) as records — they
+- Cataloguing OSSF deliverables (e.g. Concise Guide) as records — they
   appear only as source citations on other records.
-- Cataloguing SIGs as records in v1 (their architectural value at
-  this layer is captured by their parent working group).
+- Cataloguing SIGs as records (their architectural value at this
+  layer is captured by their parent working group).
+- HTML and raster (PNG/JPEG) output formats — Markdown and SVG only.
+- Threat models other than SLSA v1.2 (e.g., NIST SSDF, OWASP). Adding
+  another taxonomy would require its own record type and schema.
 
 ## Constitution amendments
 
