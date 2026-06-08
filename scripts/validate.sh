@@ -39,6 +39,7 @@ fi
 _validate_dir "data/projects" "schemas/project.schema.json" "projects"
 _validate_dir "data/working-groups" "schemas/working-group.schema.json" "working-groups"
 _validate_dir "data/exclusions" "schemas/exclusion.schema.json" "exclusions"
+_validate_dir "data/threat-mappings" "schemas/threat-mapping.schema.json" "threat-mappings"
 
 echo "[validate] schema checks passed; running corpus lint..."
 python3 scripts/lint_corpus.py

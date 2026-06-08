@@ -18,3 +18,5 @@ jobs:
         run: pip install -r requirements-dev.txt
       - name: Run corpus validation gate
         run: make validate
+      - name: Verify generated outputs are up to date
+        run: make verify-generated
