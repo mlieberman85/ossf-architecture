@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="420" viewBox="0 0 1500 420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="376" viewBox="0 0 1500 376" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
   <metadata>
     <audiences>end-user community tac governing-board</audiences>
     <generated_by>scripts/generators/pillars.py</generated_by>
@@ -22,7 +22,7 @@
 
   <defs>
     <clipPath id="col-clip-stewardship">
-      <rect x="0" y="0" width="211" height="420" />
+      <rect x="0" y="0" width="211" height="376" />
     </clipPath>
   </defs>
 
@@ -34,17 +34,15 @@
   <g transform="translate(30, 110)">
     <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
     <text class="column-header" x="111" y="26" text-anchor="middle">producer</text>
-    <rect x="0" y="40" width="223" height="236" rx="4" class="column-body" />
+    <rect x="0" y="40" width="223" height="192" rx="4" class="column-body" />
 <text class="row-name-nr" x="10" y="58" clip-path="url(#col-clip-stewardship)">BEAR (Belonging, Empowerment,… ?<title>BEAR (Belonging, Empowerment, Allyship, and Representation) (bear) — needs-review</title></text>
-<text class="row-name-nr" x="10" y="80" clip-path="url(#col-clip-stewardship)">Gemara ?<title>Gemara (gemara) — needs-review</title></text>
-<text class="row-name-nr" x="10" y="102" clip-path="url(#col-clip-stewardship)">Global Cyber Policy ?<title>Global Cyber Policy (global-cyber-policy) — needs-review</title></text>
-<text class="row-name-nr" x="10" y="124" clip-path="url(#col-clip-stewardship)">OpenSSF Governing Board ?<title>OpenSSF Governing Board (governing-board) — needs-review</title></text>
-<text class="row-name-nr" x="10" y="146" clip-path="url(#col-clip-stewardship)">Minder ?<title>Minder (minder) — needs-review</title></text>
-<text class="row-name" x="10" y="168" clip-path="url(#col-clip-stewardship)">ORBIT WG<title>ORBIT (Open Resources for Baselines, Interoperability, and Tooling) (orbit)</title></text>
-<text class="row-name-nr" x="10" y="190" clip-path="url(#col-clip-stewardship)">OSPS Baseline ?<title>OSPS Baseline (osps-baseline) — needs-review</title></text>
-<text class="row-name-unknown" x="10" y="212" clip-path="url(#col-clip-stewardship)">Secure Agentic Framework ?<title>Secure Agentic Framework (secure-agentic-framework) — needs-review</title></text>
-<text class="row-name-nr" x="10" y="234" clip-path="url(#col-clip-stewardship)">Securing Critical Projects ?<title>Securing Critical Projects (securing-critical-projects-wg) — needs-review</title></text>
-<text class="row-name-nr" x="10" y="256" clip-path="url(#col-clip-stewardship)">OpenSSF TAC ?<title>OpenSSF Technical Advisory Council (tac) — needs-review</title></text>
+<text class="row-name-nr" x="10" y="80" clip-path="url(#col-clip-stewardship)">Global Cyber Policy ?<title>Global Cyber Policy (global-cyber-policy) — needs-review</title></text>
+<text class="row-name-nr" x="10" y="102" clip-path="url(#col-clip-stewardship)">OpenSSF Governing Board ?<title>OpenSSF Governing Board (governing-board) — needs-review</title></text>
+<text class="row-name" x="10" y="124" clip-path="url(#col-clip-stewardship)">ORBIT WG<title>ORBIT (Open Resources for Baselines, Interoperability, and Tooling) (orbit)</title></text>
+<text class="row-name-nr" x="10" y="146" clip-path="url(#col-clip-stewardship)">OSPS Baseline ?<title>OSPS Baseline (osps-baseline) — needs-review</title></text>
+<text class="row-name-unknown" x="10" y="168" clip-path="url(#col-clip-stewardship)">Secure Agentic Framework ?<title>Secure Agentic Framework (secure-agentic-framework) — needs-review</title></text>
+<text class="row-name-nr" x="10" y="190" clip-path="url(#col-clip-stewardship)">Securing Critical Projects ?<title>Securing Critical Projects (securing-critical-projects-wg) — needs-review</title></text>
+<text class="row-name-nr" x="10" y="212" clip-path="url(#col-clip-stewardship)">OpenSSF TAC ?<title>OpenSSF Technical Advisory Council (tac) — needs-review</title></text>
 </g>
   <g transform="translate(273, 110)">
     <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
@@ -80,5 +78,5 @@
 <text class="row-name-nr" x="10" y="58" clip-path="url(#col-clip-stewardship)">Criticality Score ?<title>Criticality Score (criticality-score) — needs-review</title></text>
 </g>
 
-  <text class="footer" x="30" y="400">Generated from data/projects/ and data/working-groups/ — see ../../specs/002-audience-doc-generation/data-model.md for the pillar membership rule.</text>
+  <text class="footer" x="30" y="356">Generated from data/projects/ and data/working-groups/ — see ../../specs/002-audience-doc-generation/data-model.md for the pillar membership rule.</text>
 </svg>

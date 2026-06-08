@@ -1,33 +1,31 @@
 id: minder
 name: Minder
 upstream_status: sandbox
-summary: Manages security posture for projects through declarative checks and policies, automating remediation across an organization's repositories.
+summary: Manages security posture for projects through declarative checks and policies, automating remediation
+  across an organization's repositories.
 sdlc_stages:
-  - value: source
-    status: confirmed
-    sources:
-      - url: https://github.com/mindersec/minder
-        description: Minder enforces policies against source repositories and their configurations.
-  - value: producer
-    status: needs-review
-    note: Minder's policy enforcement reaches into developer workflows; confirm with upstream docs.
+- value: source
+  status: confirmed
+  sources:
+  - url: https://github.com/mindersec/minder
+    description: Minder enforces policies against source repositories and their configurations.
 personas:
-  - value: software-producer
-    status: confirmed
-    sources:
-      - url: https://github.com/mindersec/minder
-        description: Maintainers/security teams deploy Minder for posture management.
-  - value: other
-    status: needs-review
-    note: Compliance teams reportedly use Minder; confirm formal persona scope.
+- value: software-producer
+  status: confirmed
+  sources:
+  - url: https://github.com/mindersec/minder
+    description: Maintainers/security teams deploy Minder for posture management.
+- value: other
+  status: needs-review
+  note: Compliance teams reportedly use Minder; confirm formal persona scope.
 stewarded_by: orbit
 stewarded_by_status: confirmed
 sources:
-  - url: https://openssf.org/projects/minder/
-    description: OSSF projects page entry; lists project as sandbox.
-    retrieved: '2026-06-03'
-  - url: https://github.com/mindersec/minder
-    description: Project repository.
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
-    retrieved: '2026-06-04'
+- url: https://openssf.org/projects/minder/
+  description: OSSF projects page entry; lists project as sandbox.
+  retrieved: '2026-06-03'
+- url: https://github.com/mindersec/minder
+  description: Project repository.
+- url: https://github.com/ossf/tac
+  description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+  retrieved: '2026-06-04'

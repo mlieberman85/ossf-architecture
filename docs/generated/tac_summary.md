@@ -35,7 +35,7 @@ Multi-stage records contribute to every stage they include.
 
 | SDLC stage | record count |
 |---|---:|
-| `producer` | 14 |
+| `producer` | 10 |
 | `source` | 14 |
 | `build` | 11 |
 | `distribution` | 12 |
@@ -57,7 +57,7 @@ contribute to every persona they include.
 ## Review-debt backlog
 
 The full set of `needs-review` classifications across the corpus
-(44 entries). Each row shows the file and JSON
+(41 entries). Each row shows the file and JSON
 pointer where the classification lives, the inferred value, and the
 curator's note explaining the inference. A reviewer with a credible
 upstream citation can open the file, flip `status` to `confirmed`, and
@@ -70,13 +70,10 @@ remove the note.
 | `data/projects/bomctl.yml/sdlc_stages/0` | `distribution` *(needs-review)* | Bomctl operates on SBOMs that ship alongside distributed artifacts; tag pending upstream scoping clarification. |
 | `data/projects/fuzz-introspector.yml/sdlc_stages/1` | `build` *(needs-review)* | Fuzzing happens in CI/build pipelines; confirm whether the project formally scopes the build stage. |
 | `data/projects/fuzzingbrain.yml/sdlc_stages/0` | `source` *(needs-review)* | Provisional; "fuzzing" projects historically span source and build stages. Awaiting public docs to refine. |
-| `data/projects/gemara.yml/sdlc_stages/0` | `producer` *(needs-review)* | Gemara's governance modeling touches developer/producer workflows; confirm formal stage scoping. |
-| `data/projects/gemara.yml/sdlc_stages/1` | `source` *(needs-review)* | Governance controls often live at the source-repo level; confirm with upstream docs. |
+| `data/projects/gemara.yml/sdlc_stages/0` | `source` *(needs-review)* | Governance controls often live at the source-repo level; confirm with upstream docs. |
 | `data/projects/guac.yml/sdlc_stages/1` | `consumer` *(needs-review)* | Consumers query GUAC for supply-chain insights at evaluation time; confirm formal stage scoping with upstream docs. |
-| `data/projects/minder.yml/sdlc_stages/1` | `producer` *(needs-review)* | Minder's policy enforcement reaches into developer workflows; confirm with upstream docs. |
 | `data/projects/openbao.yml/sdlc_stages/0` | `build` *(needs-review)* | Build pipelines consume secrets from OpenBao at build time; confirm whether the project formally scopes the build stage. |
 | `data/projects/openvex.yml/sdlc_stages/1` | `consumer` *(needs-review)* | Consumers ingest VEX documents during evaluation; confirm formal stage scoping. |
-| `data/projects/oss-crs.yml/sdlc_stages/1` | `producer` *(needs-review)* | The framework targets developer/producer workflows; confirm formal stage scoping with upstream docs. |
 | `data/projects/protobom.yml/sdlc_stages/1` | `distribution` *(needs-review)* | SBOMs travel with artifacts through distribution; confirm whether the project formally scopes the distribution stage. |
 | `data/projects/sbomit.yml/sdlc_stages/1` | `distribution` *(needs-review)* | Attested SBOMs travel with artifacts; confirm distribution-stage scope. |
 | `data/projects/scorecard.yml/sdlc_stages/1` | `build` *(needs-review)* | Some checks (signed releases, packaging) touch the build/release stage; confirm whether to also tag `build`. |

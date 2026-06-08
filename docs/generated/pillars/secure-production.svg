@@ -34,18 +34,14 @@
   <g transform="translate(30, 110)">
     <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
     <text class="column-header" x="111" y="26" text-anchor="middle">producer</text>
-    <rect x="0" y="40" width="223" height="258" rx="4" class="column-body" />
+    <rect x="0" y="40" width="223" height="170" rx="4" class="column-body" />
 <text class="row-name-nr" x="10" y="58" clip-path="url(#col-clip-secure-production)">BEAR (Belonging, Empowerment,… ?<title>BEAR (Belonging, Empowerment, Allyship, and Representation) (bear) — needs-review</title></text>
 <text class="row-name" x="10" y="80" clip-path="url(#col-clip-secure-production)">OpenSSF Best Practices Badge<title>Best Practices Badge (best-practices-badge)</title></text>
 <text class="row-name" x="10" y="102" clip-path="url(#col-clip-secure-production)">Best Practices WG<title>Best Practices for Open Source Developers (best-practices-wg)</title></text>
-<text class="row-name-nr" x="10" y="124" clip-path="url(#col-clip-secure-production)">Gemara ?<title>Gemara (gemara) — needs-review</title></text>
-<text class="row-name-nr" x="10" y="146" clip-path="url(#col-clip-secure-production)">Minder ?<title>Minder (minder) — needs-review</title></text>
-<text class="row-name" x="10" y="168" clip-path="url(#col-clip-secure-production)">ORBIT WG<title>ORBIT (Open Resources for Baselines, Interoperability, and Tooling) (orbit)</title></text>
-<text class="row-name" x="10" y="190" clip-path="url(#col-clip-secure-production)">OSPS Baseline<title>OSPS Baseline (osps-baseline)</title></text>
-<text class="row-name-nr" x="10" y="212" clip-path="url(#col-clip-secure-production)">OSS-CRS ?<title>OSS-CRS (oss-crs) — needs-review</title></text>
-<text class="row-name-unknown" x="10" y="234" clip-path="url(#col-clip-secure-production)">Secure Agentic Framework ?<title>Secure Agentic Framework (secure-agentic-framework) — needs-review</title></text>
-<text class="row-name-nr" x="10" y="256" clip-path="url(#col-clip-secure-production)">Securing Critical Projects ?<title>Securing Critical Projects (securing-critical-projects-wg) — needs-review</title></text>
-<text class="row-name" x="10" y="278" clip-path="url(#col-clip-secure-production)">Security Insights<title>Security Insights (security-insights)</title></text>
+<text class="row-name" x="10" y="124" clip-path="url(#col-clip-secure-production)">ORBIT WG<title>ORBIT (Open Resources for Baselines, Interoperability, and Tooling) (orbit)</title></text>
+<text class="row-name" x="10" y="146" clip-path="url(#col-clip-secure-production)">OSPS Baseline<title>OSPS Baseline (osps-baseline)</title></text>
+<text class="row-name-unknown" x="10" y="168" clip-path="url(#col-clip-secure-production)">Secure Agentic Framework ?<title>Secure Agentic Framework (secure-agentic-framework) — needs-review</title></text>
+<text class="row-name-nr" x="10" y="190" clip-path="url(#col-clip-secure-production)">Securing Critical Projects ?<title>Securing Critical Projects (securing-critical-projects-wg) — needs-review</title></text>
 </g>
   <g transform="translate(273, 110)">
     <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />

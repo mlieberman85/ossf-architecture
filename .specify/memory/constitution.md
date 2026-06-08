@@ -1,38 +1,51 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version change: (template, unratified) → 1.0.0
-Bump rationale: Initial ratification. All template placeholders replaced with
-concrete, project-specific principles and governance; first canonical version.
+Version change: 1.0.0 → 1.1.0
+Bump rationale: MINOR — materially expanded Principle II (Two-Axis
+Classification) with canonical value definitions for every SDLC axis value.
+The expansion crisps up what each stage covers (the **system** at that
+stage plus the **project's instance in that system**) and explicitly
+flags that purely governance/policy records currently use `producer`
+as a shoehorn, with a `governance` value noted as a future-amendment
+candidate. No principle removed, no enum value added or removed, no
+governance rule changed. Triggered by a curator-side analysis (2026-06-08)
+that surfaced "producer = catchall" drift in the corpus.
 
-Modified principles (template slot → final name):
-- [PRINCIPLE_1_NAME] → I. Machine-Readable Source of Truth
-- [PRINCIPLE_2_NAME] → II. Two-Axis Classification (NON-NEGOTIABLE)
-- [PRINCIPLE_3_NAME] → III. Schema-Validated, Versioned Data
-- [PRINCIPLE_4_NAME] → IV. Audience-Driven Output Generation
-- [PRINCIPLE_5_NAME] → V. Reproducible Generation & Attributable Sources
+Modified principles:
+- II. Two-Axis Classification (NON-NEGOTIABLE): added per-value SDLC
+  definitions; persona axis untouched.
 
-Added sections:
-- Data & Schema Standards (was [SECTION_2_NAME])
-- Contribution & Review Workflow (was [SECTION_3_NAME])
-- Governance (filled)
-
+Added sections: none.
 Removed sections: none.
 
 Templates requiring updates:
-- ✅ .specify/templates/plan-template.md — reviewed; Constitution Check gate
-  remains generic and references this file. No edits required; future plans
-  will reference principles I–V by name.
-- ✅ .specify/templates/spec-template.md — reviewed; no constitution-coupled
-  content needs modification at v1.0.0.
-- ✅ .specify/templates/tasks-template.md — reviewed; principle-driven task
-  categories (schema validation, generator runs, audience outputs) are
-  expressible within the existing structure without template edits.
-- ✅ .specify/templates/checklist-template.md — no edits required at v1.0.0.
-- ⚠ README.md / docs/quickstart.md — not yet present in the repository;
-  when authored, they MUST reference this constitution and the two axes.
+- ✅ .specify/templates/plan-template.md — no edits required; references
+  the constitution generically.
+- ✅ .specify/templates/spec-template.md — no edits required.
+- ✅ .specify/templates/tasks-template.md — no edits required.
+- ✅ .specify/templates/checklist-template.md — no edits required.
+- ⚠ specs/001-initial-data-corpus/data-model.md — has SDLC stage
+  descriptions that pre-date the constitution canonical definitions;
+  a brief note added pointing readers at the constitution as the
+  authoritative source.
 
-Follow-up TODOs: none deferred. No bracket tokens remain.
+Data follow-ups in this same change set:
+- 4 project records lose `producer` from their `sdlc_stages` because
+  the refined `producer` definition (engineer + workstation) does not
+  fit them: security-insights, minder, oss-crs, gemara. All four
+  retain `source` (and any other applicable stages).
+
+Previous SYNC IMPACT REPORT (v1.0.0):
+- Initial ratification. All template placeholders replaced with
+  concrete, project-specific principles and governance; first
+  canonical version. Principles I–V named and bodies authored;
+  Data & Schema Standards, Contribution & Review Workflow, and
+  Governance sections filled.
+
+Follow-up TODOs: a dedicated SDLC value for governance / cross-cutting
+records (TAC, Governing Board, BEAR, Global Cyber Policy) is flagged as
+a future amendment but not adopted in v1.1.0.
 -->
 
 # OSSF Architecture Constitution
@@ -57,8 +70,44 @@ source.
 Every catalogued OSSF effort MUST be classified along both axes:
 
 1. **SDLC axis**: one or more of `producer`, `source`, `build`, `distribution`,
-   `consumer`, `dependencies` (the recursive loop). Multi-stage placement is
-   permitted but MUST be explicit, not implied.
+   `consumer`, `dependencies`. Each value covers both the **system** at that
+   lifecycle stage and the **project's instance in that system**. Multi-stage
+   placement is permitted but MUST be explicit, not implied. The canonical
+   value definitions are:
+
+   - `producer` — the engineer and their workstation, plus the project as it
+     exists in the engineer's development environment. Includes developer
+     identity, dev-tool and IDE security, local secrets hygiene, training,
+     and the project-level practices a maintainer adopts on their own
+     environment. Records here MUST address something the engineer does or
+     installs directly; project-level governance that lives in the repo
+     belongs under `source` instead.
+   - `source` — the source repository and the SCM platform that hosts it
+     (e.g., GitHub, GitLab). Includes branch protection, code review,
+     repo-level signing, repository hygiene, and platform-level security
+     features. Project metadata files that ship in the repo (e.g., a
+     Security Insights file) sit here, not under `producer`.
+   - `build` — the CI/CD infrastructure and the project's build configuration
+     running on it. Includes build provenance, isolation, attestation, and
+     the signing of build outputs.
+   - `distribution` — the artifact registry and the project's published
+     artifacts in that registry, plus distribution-level policy. Includes
+     registry security, package integrity, and release channels.
+   - `consumer` — the end-user environment and the project as it runs for
+     downstream users. Includes installation, verification at use, and
+     runtime consumption.
+   - `dependencies` — the recursive loop: every consumer is the producer of
+     another supply chain. Reserved for records whose *central concern* is
+     supply-chain dependency relationships (vulnerability data, SBOM
+     analysis, dependency verification, dependency-update tooling). Records
+     that touch dependencies only tangentially MUST NOT be tagged here.
+
+   Records that don't fit any of these stages (purely governance or policy
+   work — e.g., the TAC, the Governing Board, the Global Cyber Policy WG)
+   currently take `producer` as the least-bad fit. Adding a dedicated
+   `governance` or `meta` SDLC value is a future-amendment candidate but
+   has not yet been adopted.
+
 2. **Persona axis**: one or more of `software-producer`,
    `software-distributor`, `software-consumer`, `other` (governance, risk,
    compliance, advocacy, policy).
@@ -168,4 +217,4 @@ description and accepted by a maintainer; unjustified deviations block merge.
 Periodic audits of the data and generated outputs against this constitution
 SHOULD be performed at least quarterly.
 
-**Version**: 1.0.0 | **Ratified**: 2026-06-03 | **Last Amended**: 2026-06-03
+**Version**: 1.1.0 | **Ratified**: 2026-06-03 | **Last Amended**: 2026-06-08

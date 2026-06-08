@@ -8,24 +8,26 @@ shape and intent. Field-name conventions: lowercase `snake_case`.
 
 ### `sdlc_stage` (enum)
 
-One of:
+**The canonical definitions live in
+[`.specify/memory/constitution.md`](../../.specify/memory/constitution.md)
+under Principle II (Two-Axis Classification).** Updated in constitution
+v1.1.0 to be the *system + project's instance in that system* at each
+stage. Brief recap (see the constitution for the authoritative version):
 
-- `producer` — work performed before code enters a source repo (developer
-  workstation tooling, identity, training, threat modelling)
-- `source` — the source repository and the practices around it (branch
-  protection, code review, secret scanning, repository hygiene)
-- `build` — build systems, compilation, transformation pipelines, SLSA
-  provenance generation
-- `distribution` — packaging, signing, registries, release distribution
-- `consumer` — installation, verification, and runtime consumption by
-  downstream users (manufacturers, end users)
-- `dependencies` — the recursive loop: every consumer is the producer of
-  another supply chain. **Curator rule**: apply this value only to records
-  whose *central concern* is supply-chain dependency management
-  (vulnerability data, dependency analysis, dependency verification,
-  dependency update tooling). Records that merely touch dependencies in
-  passing MUST NOT be tagged `dependencies`; this preserves the axis's
-  filtering signal.
+- `producer` — the engineer and their workstation, plus the project as
+  it exists in the engineer's development environment. Project-level
+  governance that lives in the repo belongs under `source` instead.
+- `source` — the source repository and the SCM platform that hosts it.
+  Repo-borne project metadata (e.g., a Security Insights file) sits here.
+- `build` — the CI/CD infrastructure and the project's build
+  configuration running on it.
+- `distribution` — the artifact registry and the project's published
+  artifacts in that registry, plus distribution-level policy.
+- `consumer` — the end-user environment and the project as it runs
+  for downstream users.
+- `dependencies` — the recursive loop. **Curator rule**: apply only to
+  records whose *central concern* is supply-chain dependency
+  management; tangential involvement does not qualify.
 
 ### `persona` (enum)
 

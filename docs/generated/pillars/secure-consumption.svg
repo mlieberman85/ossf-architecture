@@ -36,7 +36,6 @@
     <text class="column-header" x="111" y="26" text-anchor="middle">producer</text>
     <rect x="0" y="40" width="223" height="60" rx="4" class="column-body" />
 <text class="row-name-nr" x="10" y="58" clip-path="url(#col-clip-secure-consumption)">OpenSSF Best Practices Badge ?<title>Best Practices Badge (best-practices-badge) — needs-review</title></text>
-<text class="row-name" x="10" y="80" clip-path="url(#col-clip-secure-consumption)">Security Insights<title>Security Insights (security-insights)</title></text>
 </g>
   <g transform="translate(273, 110)">
     <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />

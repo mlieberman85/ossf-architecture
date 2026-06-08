@@ -37,15 +37,15 @@ against the upstream documentation.
 | **Criticality Score** | `sandbox` | dependencies | other ⚠, software-consumer | Vulnerability Disclosures |
 | **Fuzz Introspector** | `sandbox` | build ⚠, source | software-producer | Security Tooling |
 | **FuzzingBrain** | `unknown` | source ⚠ | software-producer ⚠ | unknown ⚠ |
-| **Gemara** | `sandbox` | producer ⚠, source ⚠ | other, software-producer ⚠ | unknown ⚠ |
+| **Gemara** | `sandbox` | source ⚠ | other, software-producer ⚠ | unknown ⚠ |
 | **gittuf** | `incubating` | source | software-producer | Supply Chain Integrity |
 | **GUAC** | `incubating` | consumer ⚠, dependencies | software-consumer, software-producer ⚠ | Supply Chain Integrity |
-| **Minder** | `sandbox` | producer ⚠, source | other ⚠, software-producer | ORBIT (Open Resources for Baselines, Interoperability, and Tooling) |
+| **Minder** | `sandbox` | source | other ⚠, software-producer | ORBIT (Open Resources for Baselines, Interoperability, and Tooling) |
 | **OpenBao** | `sandbox` | build ⚠, consumer | software-consumer, software-producer | unknown ⚠ |
 | **OpenSSF Model Signing** | `sandbox` | build, distribution | software-consumer, software-producer | AI/ML Security |
 | **OpenVEX** | `sandbox` | consumer ⚠, dependencies | software-consumer, software-producer | Vulnerability Disclosures |
 | **OSPS Baseline** | `incubating` | producer, source | other ⚠, software-producer | ORBIT (Open Resources for Baselines, Interoperability, and Tooling) |
-| **OSS-CRS** | `sandbox` | producer ⚠, source | software-producer | unknown ⚠ |
+| **OSS-CRS** | `sandbox` | source | software-producer | unknown ⚠ |
 | **OSV Schema** | `sandbox` | dependencies | software-consumer, software-distributor, software-producer ⚠ | Vulnerability Disclosures |
 | **Package Analysis** | `sandbox` | dependencies, distribution | software-consumer, software-distributor | Securing Software Repositories |
 | **Protobom** | `sandbox` | build, distribution ⚠ | software-consumer, software-producer | Security Tooling |
@@ -53,7 +53,7 @@ against the upstream documentation.
 | **SBOMit** | `sandbox` | build, distribution ⚠ | software-consumer, software-producer | Security Tooling |
 | **OpenSSF Scorecard** | `incubating` | build ⚠, source | software-consumer, software-producer | Best Practices for Open Source Developers |
 | **Secure Agentic Framework** | `unknown` | producer ⚠ | other ⚠, software-producer ⚠ | AI/ML Security |
-| **Security Insights** | `sandbox` | producer, source | software-consumer, software-producer | ORBIT (Open Resources for Baselines, Interoperability, and Tooling) |
+| **Security Insights** | `sandbox` | source | software-consumer, software-producer | ORBIT (Open Resources for Baselines, Interoperability, and Tooling) |
 | **Sigstore** | `graduated` | build, consumer ⚠, distribution | software-consumer, software-distributor, software-producer | OpenSSF Technical Advisory Council |
 | **SLSA** | `graduated` | build, distribution ⚠ | software-consumer, software-producer | Supply Chain Integrity |
 | **Zarf** | `sandbox` | consumer, distribution | software-consumer, software-distributor ⚠ | Supply Chain Integrity |
