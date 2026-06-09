@@ -23,7 +23,7 @@ import sys
 
 from generators import jinja_environment, load_all, write_outputs
 
-TARGETS = ("overview", "tac-summary", "slsa-threats", "pillars", "all")
+TARGETS = ("overview", "tac-summary", "slsa-threats", "pillars", "site", "all")
 
 
 def main() -> int:
@@ -74,6 +74,14 @@ def main() -> int:
             outputs.extend(pillars.render(records, env))
         except ImportError:
             print("[generate] pillars generator not yet implemented; skipping",
+                  file=sys.stderr)
+
+    if "site" in selected:
+        try:
+            from generators import site
+            outputs.extend(site.render(records, env))
+        except ImportError:
+            print("[generate] site generator not yet implemented; skipping",
                   file=sys.stderr)
 
     if not outputs:
