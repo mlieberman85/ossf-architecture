@@ -1,37 +1,63 @@
 id: slsa
 name: SLSA
 aliases:
-  - Supply-chain Levels for Software Artifacts
+- Supply-chain Levels for Software Artifacts
 upstream_status: graduated
-summary: A security framework with a checklist of standards and controls to prevent tampering and improve integrity of software artifacts across any supply chain.
+summary: A security framework with a checklist of standards and controls to prevent tampering and improve
+  integrity of software artifacts across any supply chain.
 sdlc_stages:
-  - value: build
-    status: confirmed
-    sources:
-      - url: https://slsa.dev/
-        description: SLSA's central concern is build integrity and provenance.
-  - value: distribution
-    status: needs-review
-    note: SLSA provenance flows through distribution channels; confirm whether the framework formally scopes distribution-stage controls.
+- value: build
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/
+    description: SLSA's central concern is build integrity and provenance.
+- value: distribution
+  status: needs-review
+  note: SLSA provenance flows through distribution channels; confirm whether the framework formally scopes
+    distribution-stage controls.
 personas:
-  - value: software-producer
-    status: confirmed
-    sources:
-      - url: https://slsa.dev/
-        description: Producers adopt SLSA levels for their build pipelines.
-  - value: software-consumer
-    status: confirmed
-    sources:
-      - url: https://slsa.dev/
-        description: Consumers verify SLSA provenance to gauge supply-chain assurance.
+- value: software-producer
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/
+    description: Producers adopt SLSA levels for their build pipelines.
+- value: software-consumer
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/
+    description: Consumers verify SLSA provenance to gauge supply-chain assurance.
 stewarded_by: supply-chain-integrity
 stewarded_by_status: confirmed
 sources:
-  - url: https://openssf.org/projects/slsa/
-    description: OSSF projects page entry; lists project as graduated.
-    retrieved: '2026-06-03'
-  - url: https://slsa.dev/
-    description: Project home and specification.
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
-    retrieved: '2026-06-04'
+- url: https://openssf.org/projects/slsa/
+  description: OSSF projects page entry; lists project as graduated.
+  retrieved: '2026-06-03'
+- url: https://slsa.dev/
+  description: Project home and specification.
+- url: https://github.com/ossf/tac
+  description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: build
+  persona: software-consumer
+  synopsis: Consumers verify SLSA provenance against expectations (expected source, expected builder,
+    expected parameters) to detect tampering between the build and the artefact they install.
+  status: confirmed
+- sdlc_stage: build
+  persona: software-producer
+  synopsis: Build levels L1–L3 mandate that producers generate signed build provenance (typically in-toto
+    attestations) capturing the source, build platform, and build inputs that produced each artefact.
+  status: confirmed
+- sdlc_stage: distribution
+  persona: software-consumer
+  synopsis: Consumers fetch the provenance alongside the artefact from the distribution channel and chain
+    it back to the build.
+  status: needs-review
+  note: Distribution-stage role for consumers is implicit; confirm framing with upstream.
+- sdlc_stage: distribution
+  persona: software-producer
+  synopsis: Producers ensure provenance travels with the artefact through their distribution channels
+    (registries, mirrors) so the consumer-side verification step can find it.
+  status: needs-review
+  note: Distribution-stage role is implicit in SLSA Build L1+ but not framed as a separate producer obligation
+    by the spec.

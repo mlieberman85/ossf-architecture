@@ -25,3 +25,17 @@ sources:
 - url: https://openssf.org/projects/gemara/
   description: OSSF projects page entry; lists project as sandbox.
   retrieved: '2026-06-03'
+cell_synopses:
+- sdlc_stage: source
+  persona: other
+  synopsis: Gemara models the categorical governance controls a project commits to in its repository (e.g.,
+    release policy, dependency policy, vulnerability disclosure) so reviewers and auditors can compare
+    across projects on the same axes.
+  status: needs-review
+  note: Gemara's framing as repo-anchored governance modelling is recent; confirm scope with the project.
+- sdlc_stage: source
+  persona: software-producer
+  synopsis: Producers use Gemara to express their project's governance commitments in machine-readable
+    form alongside the source they control.
+  status: needs-review
+  note: Producer-side adoption is the design intent but documentation is sparse; confirm with upstream.

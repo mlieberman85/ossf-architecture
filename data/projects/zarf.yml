@@ -1,35 +1,62 @@
 id: zarf
 name: Zarf
 upstream_status: sandbox
-summary: Enables continuous software delivery onto air-gapped, disconnected, or otherwise constrained systems by bundling applications and their dependencies into portable packages.
+summary: Enables continuous software delivery onto air-gapped, disconnected, or otherwise constrained
+  systems by bundling applications and their dependencies into portable packages.
 sdlc_stages:
-  - value: distribution
-    status: confirmed
-    sources:
-      - url: https://zarf.dev/
-        description: Zarf packages and distributes software bundles for disconnected delivery.
-  - value: consumer
-    status: confirmed
-    sources:
-      - url: https://zarf.dev/
-        description: Operators consume Zarf packages on the target (disconnected) environment.
+- value: distribution
+  status: confirmed
+  sources:
+  - url: https://zarf.dev/
+    description: Zarf packages and distributes software bundles for disconnected delivery.
+- value: consumer
+  status: confirmed
+  sources:
+  - url: https://zarf.dev/
+    description: Operators consume Zarf packages on the target (disconnected) environment.
 personas:
-  - value: software-consumer
-    status: confirmed
-    sources:
-      - url: https://zarf.dev/
-        description: Aimed at operators / end-users deploying into constrained environments.
-  - value: software-distributor
-    status: needs-review
-    note: Zarf reshapes the distribution model; confirm whether to classify the project as a distributor itself or a tool used by distributors.
+- value: software-consumer
+  status: confirmed
+  sources:
+  - url: https://zarf.dev/
+    description: Aimed at operators / end-users deploying into constrained environments.
+- value: software-distributor
+  status: needs-review
+  note: Zarf reshapes the distribution model; confirm whether to classify the project as a distributor
+    itself or a tool used by distributors.
 stewarded_by: supply-chain-integrity
 stewarded_by_status: confirmed
 sources:
-  - url: https://openssf.org/projects/zarf/
-    description: OSSF projects page entry; lists project as sandbox.
-    retrieved: '2026-06-03'
-  - url: https://zarf.dev/
-    description: Project home.
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
-    retrieved: '2026-06-04'
+- url: https://openssf.org/projects/zarf/
+  description: OSSF projects page entry; lists project as sandbox.
+  retrieved: '2026-06-03'
+- url: https://zarf.dev/
+  description: Project home.
+- url: https://github.com/ossf/tac
+  description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: consumer
+  persona: software-consumer
+  synopsis: Operators in air-gapped or constrained environments deploy Zarf bundles into their local cluster,
+    completing the supply chain without ever fetching from the public network.
+  status: confirmed
+- sdlc_stage: consumer
+  persona: software-distributor
+  synopsis: Some distributors operate Zarf as a packaging/repackaging layer between upstream and their
+    downstream consumers.
+  status: needs-review
+  note: Distributor-side adoption pattern; confirm scope.
+- sdlc_stage: distribution
+  persona: software-consumer
+  synopsis: Consumers receive Zarf bundles and use them to seed their own local registry, decoupling the
+    consumer from continuous upstream connectivity.
+  status: needs-review
+  note: Consumer-side use is the dominant scenario; flagged needs-review because the distribution-stage
+    tagging is fluid.
+- sdlc_stage: distribution
+  persona: software-distributor
+  synopsis: Bundles applications, their dependencies, and registry content into a single portable package
+    that can be delivered to air-gapped or disconnected environments. Reshapes the distribution channel
+    around the bundle.
+  status: confirmed

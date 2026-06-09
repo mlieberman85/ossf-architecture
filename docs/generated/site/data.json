@@ -1,0 +1,2975 @@
+{
+  "manifest": {
+    "audiences": [
+      "end-user",
+      "community",
+      "tac",
+      "governing-board"
+    ],
+    "generated_by": "scripts/generators/site.py",
+    "schema_set": "v1.1"
+  },
+  "personas": [
+    {
+      "display": "Producer",
+      "value": "software-producer"
+    },
+    {
+      "display": "Distributor",
+      "value": "software-distributor"
+    },
+    {
+      "display": "Consumer",
+      "value": "software-consumer"
+    },
+    {
+      "display": "Other",
+      "value": "other"
+    }
+  ],
+  "records": [
+    {
+      "cell_synopses": [
+        {
+          "note": "Consumer-as-producer pattern; confirm scope.",
+          "persona": "software-consumer",
+          "sdlc_stage": "build",
+          "status": "needs-review",
+          "synopsis": "Some ML consumers run derivative builds; the WG's tooling carries forward to them."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "build",
+          "status": "confirmed",
+          "synopsis": "Coordinates standards and tooling — model signing, attestations, supply-chain hygiene — that ML producers run at training/packaging time."
+        },
+        {
+          "note": "Consumer-runtime focus partially documented; confirm scope.",
+          "persona": "software-consumer",
+          "sdlc_stage": "consumer",
+          "status": "needs-review",
+          "synopsis": "Consumers apply WG runtime-security guidance when deploying ML systems."
+        },
+        {
+          "note": "Consumer-runtime focus partially documented; confirm scope.",
+          "persona": "software-producer",
+          "sdlc_stage": "consumer",
+          "status": "needs-review",
+          "synopsis": "Producers re-evaluate model-runtime security (e.g., prompt injection, adversarial inputs) per WG guidance."
+        },
+        {
+          "note": "Same caveat as distribution × producer.",
+          "persona": "software-consumer",
+          "sdlc_stage": "distribution",
+          "status": "needs-review",
+          "synopsis": "Consumers verify ML signatures and provenance at fetch time using WG-coordinated tooling."
+        },
+        {
+          "note": "Distribution-stage WG focus is implicit in the AI/ML supply chain story; confirm explicit framing.",
+          "persona": "software-producer",
+          "sdlc_stage": "distribution",
+          "status": "needs-review",
+          "synopsis": "Coordinates how signed ML artefacts move through model hubs and registries, mirroring the supply-chain stories on the non-ML side."
+        }
+      ],
+      "id": "ai-ml-security",
+      "kind": "working-group",
+      "name": "AI/ML Security",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Targets ML/AI producers.",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "sources": [
+            {
+              "description": "Targets ML/AI consumers (verifiers).",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Scope statement covers signing and verification of ML model artifacts (build/release).",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "build"
+        },
+        {
+          "note": "AI-model distribution practices overlap with general distribution; confirm explicit WG scoping.",
+          "status": "needs-review",
+          "value": "distribution"
+        },
+        {
+          "note": "AI-consumer verification flows are within scope; confirm explicit WG framing.",
+          "status": "needs-review",
+          "value": "consumer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "Working group landing page lists AI/ML Security as an active WG.",
+          "retrieved": "2026-06-04",
+          "url": "https://openssf.org/community/openssf-working-groups/"
+        },
+        {
+          "description": "ossf/tac README enumerates AI/ML Security WG and its stewarded projects.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "summary": "Addresses security considerations for artificial intelligence and machine learning systems (\"security for AI\") and the use of AI to improve security of other products (\"AI for security\").",
+      "type": "working-group"
+    },
+    {
+      "cell_synopses": [
+        {
+          "persona": "other",
+          "sdlc_stage": "producer",
+          "status": "confirmed",
+          "synopsis": "BEAR's work shapes the producer community itself — who feels welcome to participate, how mentorship operates, how representation is improved — rather than any specific technical control."
+        },
+        {
+          "note": "Indirect framing; confirm whether this should be tagged as software-producer at all.",
+          "persona": "software-producer",
+          "sdlc_stage": "producer",
+          "status": "needs-review",
+          "synopsis": "Producers benefit downstream from a broader, more sustainable contributor community."
+        }
+      ],
+      "id": "bear",
+      "kind": "working-group",
+      "name": "BEAR (Belonging, Empowerment, Allyship, and Representation)",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "BEAR's scope is community/governance/representation, fitting the `other` persona (governance, advocacy).",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "other"
+        },
+        {
+          "note": "BEAR's work shapes the producer community indirectly via DEI initiatives; confirm scope.",
+          "status": "needs-review",
+          "value": "software-producer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "BEAR primarily targets community and workforce development rather than a specific SDLC stage; confirm whether `producer` is the appropriate placement or if a broader classification is needed.",
+          "status": "needs-review",
+          "value": "producer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "Working group landing page lists BEAR as an active WG.",
+          "retrieved": "2026-06-04",
+          "url": "https://openssf.org/community/openssf-working-groups/"
+        },
+        {
+          "description": "ossf/tac README enumerates BEAR as an active WG.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "summary": "Focuses on increasing representation and strengthening the effectiveness of the cybersecurity workforce through belonging, empowerment, allyship, and representation initiatives.",
+      "type": "working-group"
+    },
+    {
+      "aliases": [
+        "OpenSSF Best Practices Badge",
+        "CII Best Practices Badge"
+      ],
+      "cell_synopses": [
+        {
+          "note": "Consumer use is documented anecdotally rather than as a stated programme goal; confirm with upstream.",
+          "persona": "software-consumer",
+          "sdlc_stage": "producer",
+          "status": "needs-review",
+          "synopsis": "Downstream consumers can read the badge to gauge a project's producer-side hygiene before adoption."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "producer",
+          "status": "confirmed",
+          "synopsis": "Defines a self-assessment programme that maintainers complete on behalf of their own project, encoding what the foundation expects responsible OSS producers to do."
+        },
+        {
+          "note": "Consumer-side use of source-layer criteria isn't a stated programme goal; confirm with upstream.",
+          "persona": "software-consumer",
+          "sdlc_stage": "source",
+          "status": "needs-review",
+          "synopsis": "Consumers use the badge as a screening signal alongside other source-layer metadata."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "source",
+          "status": "confirmed",
+          "synopsis": "Most badge criteria operate at the source-repository layer: branch protection, code review, vulnerability reporting, and CI on commit. The badge effectively codifies source-stage producer hygiene."
+        }
+      ],
+      "id": "best-practices-badge",
+      "kind": "project",
+      "name": "Best Practices Badge",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Maintainers complete the badge self-assessment for their own project.",
+              "url": "https://www.bestpractices.dev/en"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "note": "Consumers reportedly use the badge as a heuristic when evaluating dependencies; confirm with upstream documentation.",
+          "status": "needs-review",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Project home; badge criteria target repository hygiene and source-level practices.",
+              "url": "https://www.bestpractices.dev/en"
+            }
+          ],
+          "status": "confirmed",
+          "value": "source"
+        },
+        {
+          "sources": [
+            {
+              "description": "Targets project maintainers (producers) with self-assessment criteria.",
+              "url": "https://www.bestpractices.dev/en"
+            }
+          ],
+          "status": "confirmed",
+          "value": "producer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as graduated.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/best-practices-badge/"
+        },
+        {
+          "description": "Project repository.",
+          "url": "https://github.com/coreinfrastructure/best-practices-badge"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "best-practices-wg",
+      "stewarded_by_status": "confirmed",
+      "summary": "Awards badges to FLOSS projects that follow a set of security and quality best practices; serves as a self-assessment and signal for downstream users.",
+      "upstream_status": "graduated"
+    },
+    {
+      "aliases": [
+        "Best Practices WG"
+      ],
+      "cell_synopses": [
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "producer",
+          "status": "confirmed",
+          "synopsis": "Educates the producer audience directly: developer training, the Concise Guide, course material, conference workshops."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "source",
+          "status": "confirmed",
+          "synopsis": "Stewards source-layer best-practice work (Scorecard, Best Practices Badge, education materials) targeting open source maintainers and the repos they manage."
+        }
+      ],
+      "id": "best-practices-wg",
+      "kind": "working-group",
+      "name": "Best Practices for Open Source Developers",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Aimed at open source developers/maintainers.",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Best practices are primarily targeted at source-repository hygiene and developer workflow.",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "source"
+        },
+        {
+          "sources": [
+            {
+              "description": "Scope explicitly targets producers (developers).",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "producer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "Working group landing page lists Best Practices as an active WG.",
+          "retrieved": "2026-06-04",
+          "url": "https://openssf.org/community/openssf-working-groups/"
+        },
+        {
+          "description": "ossf/tac README enumerates this WG and its stewarded projects (Scorecard, Best Practices Badge).",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "summary": "Helps drive open source security education and develops best practices for open source developers.",
+      "type": "working-group"
+    },
+    {
+      "cell_synopses": [
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "dependencies",
+          "status": "confirmed",
+          "synopsis": "Consumers feed SBOMs from multiple producers into bomctl to merge, deduplicate, and query the dependency graph of what they've installed."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "dependencies",
+          "status": "confirmed",
+          "synopsis": "bomctl's central concern is the SBOM-as-dependency-graph: producers use it to construct, sign, and consolidate the per-component data their downstream consumers need to perform dependency analysis."
+        },
+        {
+          "note": "Same caveat as producer; the distribution stage tag is needs-review on the record.",
+          "persona": "software-consumer",
+          "sdlc_stage": "distribution",
+          "status": "needs-review",
+          "synopsis": "Distributors and consumers can use bomctl to extract or transform SBOMs they received via a registry."
+        },
+        {
+          "note": "Distribution-stage producer use case; bomctl is currently distribution-tagged needs-review on the record itself.",
+          "persona": "software-producer",
+          "sdlc_stage": "distribution",
+          "status": "needs-review",
+          "synopsis": "Producers use bomctl to manipulate SBOMs (e.g., translate between formats, sign, attach) at release time so the distributed artefact carries the SBOM the consumer expects."
+        }
+      ],
+      "id": "bomctl",
+      "kind": "project",
+      "name": "Bomctl",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Producers use bomctl to manipulate SBOMs they ship.",
+              "url": "https://github.com/bomctl/bomctl"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "sources": [
+            {
+              "description": "Consumers use bomctl to analyze SBOMs they receive.",
+              "url": "https://github.com/bomctl/bomctl"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "Bomctl operates on SBOMs that ship alongside distributed artifacts; tag pending upstream scoping clarification.",
+          "status": "needs-review",
+          "value": "distribution"
+        },
+        {
+          "sources": [
+            {
+              "description": "Central concern is SBOM manipulation, which is fundamentally about dependency data.",
+              "url": "https://github.com/bomctl/bomctl"
+            }
+          ],
+          "status": "confirmed",
+          "value": "dependencies"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as sandbox.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/bomctl/"
+        },
+        {
+          "description": "Project repository.",
+          "url": "https://github.com/bomctl/bomctl"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "security-tooling",
+      "stewarded_by_status": "confirmed",
+      "summary": "Bridges the gap between SBOM generation tools and SBOM analysis/consumption tools, providing format-aware SBOM manipulation.",
+      "upstream_status": "sandbox"
+    },
+    {
+      "cell_synopses": [
+        {
+          "note": "Funder / policy framing is documented in Alpha-Omega material; confirm direct upstream statement.",
+          "persona": "other",
+          "sdlc_stage": "dependencies",
+          "status": "needs-review",
+          "synopsis": "Funders and policy bodies use criticality scores to direct support to projects whose compromise would have outsized impact."
+        },
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "dependencies",
+          "status": "confirmed",
+          "synopsis": "Identifies the most critical OSS dependencies in an ecosystem (by influence and downstream reach) so consumers can prioritise auditing, monitoring, and Alpha-Omega-style investment."
+        }
+      ],
+      "id": "criticality-score",
+      "kind": "project",
+      "name": "Criticality Score",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Consumers and ecosystem stewards use scores to prioritize attention.",
+              "url": "https://github.com/ossf/criticality_score"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        },
+        {
+          "note": "Funders and policy orgs reportedly use criticality scores to direct support; confirm with upstream documentation.",
+          "status": "needs-review",
+          "value": "other"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Central concern is identifying critical dependencies in the ecosystem.",
+              "url": "https://github.com/ossf/criticality_score"
+            }
+          ],
+          "status": "confirmed",
+          "value": "dependencies"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as sandbox.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/criticality-score/"
+        },
+        {
+          "description": "Project repository.",
+          "url": "https://github.com/ossf/criticality_score"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "vulnerability-disclosures",
+      "stewarded_by_status": "confirmed",
+      "summary": "Computes a criticality score for open source projects based on signals such as contributor count, dependents, and update cadence to identify projects that warrant prioritized attention.",
+      "upstream_status": "sandbox"
+    },
+    {
+      "cell_synopses": [
+        {
+          "note": "The build-stage placement is a deployment-pattern observation, not a stated upstream scope; confirm.",
+          "persona": "software-producer",
+          "sdlc_stage": "build",
+          "status": "needs-review",
+          "synopsis": "Fuzz Introspector typically runs inside the producer's CI/build pipeline alongside the fuzzer itself, where its reports are generated."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "source",
+          "status": "confirmed",
+          "synopsis": "Analyses the source code of fuzz harnesses (and the code they exercise) to expose untouched reachability, helping producers improve harness coverage rather than running fuzzers blind."
+        }
+      ],
+      "id": "fuzz-introspector",
+      "kind": "project",
+      "name": "Fuzz Introspector",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Producers running fuzzers benefit from the introspection.",
+              "url": "https://github.com/ossf/fuzz-introspector"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Operates on source code and fuzzer harnesses to improve coverage.",
+              "url": "https://github.com/ossf/fuzz-introspector"
+            }
+          ],
+          "status": "confirmed",
+          "value": "source"
+        },
+        {
+          "note": "Fuzzing happens in CI/build pipelines; confirm whether the project formally scopes the build stage.",
+          "status": "needs-review",
+          "value": "build"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as sandbox.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/fuzz-introspector/"
+        },
+        {
+          "description": "Project repository.",
+          "url": "https://github.com/ossf/fuzz-introspector"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "security-tooling",
+      "stewarded_by_status": "confirmed",
+      "summary": "Improves the fuzzing experience for projects by providing visibility into fuzzer coverage and reachability.",
+      "upstream_status": "sandbox"
+    },
+    {
+      "cell_synopses": [
+        {
+          "note": "Formation-stage project; upstream documentation not yet available.",
+          "persona": "software-producer",
+          "sdlc_stage": "source",
+          "status": "needs-review",
+          "synopsis": "Provisional: fuzzing-related projects historically operate on producer-controlled source repositories. Awaiting public docs to confirm the exact source-stage role."
+        }
+      ],
+      "id": "fuzzingbrain",
+      "kind": "project",
+      "name": "FuzzingBrain",
+      "personas": [
+        {
+          "note": "Provisional; fuzzing tools typically target producers (maintainers running fuzzers). Awaiting public docs.",
+          "status": "needs-review",
+          "value": "software-producer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "Provisional; \"fuzzing\" projects historically span source and build stages. Awaiting public docs to refine.",
+          "status": "needs-review",
+          "value": "source"
+        }
+      ],
+      "sources": [
+        {
+          "description": "Architecture meeting notes (2026-06-02) record TAC approval and ongoing LF legal formation.",
+          "retrieved": "2026-06-03",
+          "url": "https://docs.google.com/document/d/1OxjsWHO2v8SfzG4KkqyJEAy8yn1GA1yjgN7QCm6q85Q/edit"
+        }
+      ],
+      "stewarded_by": "unknown",
+      "stewarded_by_note": "Project still in LF formation; stewarding WG not yet assigned in ossf/tac README at the 2026-06-04 retrieval.",
+      "stewarded_by_status": "needs-review",
+      "summary": "An OSSF project approved by the TAC and currently in LF legal formation; public documentation is not yet available, so scope and classification are provisional.",
+      "upstream_status": "unknown"
+    },
+    {
+      "cell_synopses": [
+        {
+          "note": "Gemara's framing as repo-anchored governance modelling is recent; confirm scope with the project.",
+          "persona": "other",
+          "sdlc_stage": "source",
+          "status": "needs-review",
+          "synopsis": "Gemara models the categorical governance controls a project commits to in its repository (e.g., release policy, dependency policy, vulnerability disclosure) so reviewers and auditors can compare across projects on the same axes."
+        },
+        {
+          "note": "Producer-side adoption is the design intent but documentation is sparse; confirm with upstream.",
+          "persona": "software-producer",
+          "sdlc_stage": "source",
+          "status": "needs-review",
+          "synopsis": "Producers use Gemara to express their project's governance commitments in machine-readable form alongside the source they control."
+        }
+      ],
+      "id": "gemara",
+      "kind": "project",
+      "name": "Gemara",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Project description positions it as governance modeling, which fits the `other` persona (governance, risk, compliance).",
+              "url": "https://openssf.org/projects/gemara/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "other"
+        },
+        {
+          "note": "Maintainers may use Gemara to express their controls; confirm with upstream documentation.",
+          "status": "needs-review",
+          "value": "software-producer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "Governance controls often live at the source-repo level; confirm with upstream docs.",
+          "status": "needs-review",
+          "value": "source"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as sandbox.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/gemara/"
+        }
+      ],
+      "stewarded_by": "unknown",
+      "stewarded_by_note": "No WG mapping found in the ossf/tac README at the 2026-06-04 retrieval; needs upstream confirmation.",
+      "stewarded_by_status": "needs-review",
+      "summary": "Models categorical layers of automated governance activities, providing a framework for expressing security and compliance controls in a machine-readable way.",
+      "upstream_status": "sandbox"
+    },
+    {
+      "cell_synopses": [
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "source",
+          "status": "confirmed",
+          "synopsis": "Applies TUF-style signed metadata to a Git repository: refs, tags, and the policy that determines who can write what. Producers gain cryptographic attestation that the code they committed is the code being built, mitigating source-forge compromise."
+        }
+      ],
+      "id": "gittuf",
+      "kind": "project",
+      "name": "gittuf",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Maintainers adopt gittuf to protect their repositories.",
+              "url": "https://gittuf.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Operates at the source-repository layer; secures Git refs and history.",
+              "url": "https://gittuf.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "source"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as incubating.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/gittuf/"
+        },
+        {
+          "description": "Project home.",
+          "url": "https://gittuf.dev/"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "supply-chain-integrity",
+      "stewarded_by_status": "confirmed",
+      "summary": "Applies TUF-style signing and metadata to Git repositories to protect repository contents from unauthorized or malicious changes.",
+      "upstream_status": "incubating"
+    },
+    {
+      "cell_synopses": [
+        {
+          "note": "SDLC-stage tagging is a shoehorn per the constitution v1.1.0 note on governance records; confirm whether persona/stage placement should evolve.",
+          "persona": "other",
+          "sdlc_stage": "producer",
+          "status": "needs-review",
+          "synopsis": "Tracks legislative and regulatory developments that shape the constraints open source producers operate under (NIS2, CRA, similar regimes)."
+        }
+      ],
+      "id": "global-cyber-policy",
+      "kind": "working-group",
+      "name": "Global Cyber Policy",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Policy/regulatory scope clearly fits the `other` persona (governance, policy).",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "other"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "Policy work indirectly shapes producer-side practices; confirm whether the WG self-identifies with a primary SDLC stage.",
+          "status": "needs-review",
+          "value": "producer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "Working group landing page lists Global Cyber Policy as an active WG.",
+          "retrieved": "2026-06-04",
+          "url": "https://openssf.org/community/openssf-working-groups/"
+        },
+        {
+          "description": "ossf/tac README enumerates Global Cyber Policy as an active WG.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "summary": "Provides a multi-discipline approach to international regulation and legislation and the application of cybersecurity frameworks.",
+      "type": "working-group"
+    },
+    {
+      "aliases": [
+        "Governing Board",
+        "GB"
+      ],
+      "cell_synopses": [
+        {
+          "persona": "other",
+          "sdlc_stage": "producer",
+          "status": "confirmed",
+          "synopsis": "Strategic and resourcing oversight for the OpenSSF: priorities, funding, member engagement, public posture. Sets the scope within which the technical work happens."
+        }
+      ],
+      "id": "governing-board",
+      "kind": "working-group",
+      "name": "OpenSSF Governing Board",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Governing Board's role is governance and strategic oversight, fitting the `other` persona.",
+              "url": "https://openssf.org/about/board/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "other"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "Governance shapes producer-side priorities indirectly; confirm whether a broader SDLC placement is appropriate for a Board.",
+          "status": "needs-review",
+          "value": "producer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OpenSSF Governing Board landing page; describes role and membership.",
+          "retrieved": "2026-06-04",
+          "url": "https://openssf.org/about/board/"
+        }
+      ],
+      "summary": "Provides strategic and resourcing oversight for the OpenSSF; sets priorities, allocates funding, and represents member-organisation interests.",
+      "type": "committee"
+    },
+    {
+      "aliases": [
+        "Graph for Understanding Artifact Composition"
+      ],
+      "cell_synopses": [
+        {
+          "note": "The consumer-runtime tag overlaps with the dependencies-stage tag; both currently apply but the framing differs.",
+          "persona": "software-consumer",
+          "sdlc_stage": "consumer",
+          "status": "needs-review",
+          "synopsis": "Consumers query GUAC at evaluation time (or as a periodic job) to triage their dependency graph against the latest vulnerability data."
+        },
+        {
+          "note": "Loosely fits the consumer stage; confirm whether this is a separate cell from dependencies × producer.",
+          "persona": "software-producer",
+          "sdlc_stage": "consumer",
+          "status": "needs-review",
+          "synopsis": "Producers running their own GUAC instance also query it at evaluation time for their own outbound risk."
+        },
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "dependencies",
+          "status": "confirmed",
+          "synopsis": "GUAC ingests SBOMs, vulnerabilities, provenance, and other supply-chain metadata into a unified graph so consumers can ask 'what depends on this?' and 'what is exploitable for me?' without stitching the data themselves."
+        },
+        {
+          "note": "Producer use case is documented but less central than consumer-side analysis; confirm with upstream.",
+          "persona": "software-producer",
+          "sdlc_stage": "dependencies",
+          "status": "needs-review",
+          "synopsis": "Producers can ingest their own SBOMs into a GUAC instance for outbound impact analysis on disclosures."
+        }
+      ],
+      "id": "guac",
+      "kind": "project",
+      "name": "GUAC",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Primarily aimed at consumers/manufacturers evaluating their dependency graph.",
+              "url": "https://guac.sh/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        },
+        {
+          "note": "Producers may also publish/consume their own metadata via GUAC; confirm with upstream guidance.",
+          "status": "needs-review",
+          "value": "software-producer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "GUAC's central concern is making sense of dependency and provenance graphs across the supply chain.",
+              "url": "https://guac.sh/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "dependencies"
+        },
+        {
+          "note": "Consumers query GUAC for supply-chain insights at evaluation time; confirm formal stage scoping with upstream docs.",
+          "status": "needs-review",
+          "value": "consumer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as incubating.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/guac/"
+        },
+        {
+          "description": "Project home.",
+          "url": "https://guac.sh/"
+        },
+        {
+          "description": "Project repository.",
+          "url": "https://github.com/guacsec/guac"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "supply-chain-integrity",
+      "stewarded_by_status": "confirmed",
+      "summary": "Aggregates software security metadata (SBOMs, provenance, vulnerabilities) into a graph database to provide directed, actionable insights about the supply chain.",
+      "upstream_status": "incubating"
+    },
+    {
+      "cell_synopses": [
+        {
+          "note": "Compliance-team framing is documented in marketing material; confirm specific upstream framing.",
+          "persona": "other",
+          "sdlc_stage": "source",
+          "status": "needs-review",
+          "synopsis": "Compliance and security teams use Minder to express their corporate posture as enforceable policy on the source layer."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "source",
+          "status": "confirmed",
+          "synopsis": "Continuously enforces policy across a producer's source repositories — branch protection, dependency review, secret scanning, vulnerability response — so the producer's policy is the actual policy on every repo, not just the intended one."
+        }
+      ],
+      "id": "minder",
+      "kind": "project",
+      "name": "Minder",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Maintainers/security teams deploy Minder for posture management.",
+              "url": "https://github.com/mindersec/minder"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "note": "Compliance teams reportedly use Minder; confirm formal persona scope.",
+          "status": "needs-review",
+          "value": "other"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Minder enforces policies against source repositories and their configurations.",
+              "url": "https://github.com/mindersec/minder"
+            }
+          ],
+          "status": "confirmed",
+          "value": "source"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as sandbox.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/minder/"
+        },
+        {
+          "description": "Project repository.",
+          "url": "https://github.com/mindersec/minder"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "orbit",
+      "stewarded_by_status": "confirmed",
+      "summary": "Manages security posture for projects through declarative checks and policies, automating remediation across an organization's repositories.",
+      "upstream_status": "sandbox"
+    },
+    {
+      "cell_synopses": [
+        {
+          "note": "Less common than producer-side build use; confirm whether to tag.",
+          "persona": "software-consumer",
+          "sdlc_stage": "build",
+          "status": "needs-review",
+          "synopsis": "A few consumer-operated build platforms also consume OpenBao for the build secrets they ingest."
+        },
+        {
+          "note": "Build-stage role is the dominant deployment pattern but isn't framed as OpenBao's central concern by upstream.",
+          "persona": "software-producer",
+          "sdlc_stage": "build",
+          "status": "needs-review",
+          "synopsis": "Producers' build pipelines fetch credentials, signing keys, and short-lived tokens from OpenBao at build time so secret material never lives in the build environment longer than the job needs it."
+        },
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "consumer",
+          "status": "confirmed",
+          "synopsis": "Application operators (downstream consumers of the OpenBao image) deploy it to manage their own runtime secrets, key rotation, and certificate issuance."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "consumer",
+          "status": "confirmed",
+          "synopsis": "Producers run OpenBao to manage the secrets their applications consume at runtime, replacing static configuration with short-lived, audited credential leases."
+        }
+      ],
+      "id": "openbao",
+      "kind": "project",
+      "name": "OpenBao",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Producers run OpenBao to manage their own secrets.",
+              "url": "https://openbao.org/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "sources": [
+            {
+              "description": "Operators/end-users consume OpenBao at runtime.",
+              "url": "https://openbao.org/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "Build pipelines consume secrets from OpenBao at build time; confirm whether the project formally scopes the build stage.",
+          "status": "needs-review",
+          "value": "build"
+        },
+        {
+          "sources": [
+            {
+              "description": "OpenBao is deployed and consumed at runtime to provide secrets to applications and operators.",
+              "url": "https://openbao.org/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "consumer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as sandbox.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/openbao/"
+        },
+        {
+          "description": "Project home.",
+          "url": "https://openbao.org/"
+        }
+      ],
+      "stewarded_by": "unknown",
+      "stewarded_by_note": "No WG mapping found in the ossf/tac README at the 2026-06-04 retrieval; needs upstream confirmation.",
+      "stewarded_by_status": "needs-review",
+      "summary": "Open source fork of HashiCorp Vault that manages, stores, and distributes sensitive data such as secrets, certificates, and encryption keys.",
+      "upstream_status": "sandbox"
+    },
+    {
+      "aliases": [
+        "OMS",
+        "Model Signing"
+      ],
+      "cell_synopses": [
+        {
+          "note": "Consumer-as-producer pattern is real for ML but not the documented central use case; confirm.",
+          "persona": "software-consumer",
+          "sdlc_stage": "build",
+          "status": "needs-review",
+          "synopsis": "ML consumers who build derived models (fine-tuning, distillation) themselves take on the producer role and re-sign the derivative — a build-stage flow on the consumer side."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "build",
+          "status": "confirmed",
+          "synopsis": "ML producers run the model-signing CLI/library as part of their model-publication pipeline, producing a signed manifest over the model artefacts and binding it to a Sigstore identity."
+        },
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "distribution",
+          "status": "confirmed",
+          "synopsis": "Consumers verify model signatures before loading, defending against tampered weights from compromised mirrors or model hubs."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "distribution",
+          "status": "confirmed",
+          "synopsis": "Signed model manifests travel with the model through Hugging Face, registries, and other ML distribution channels, so the signature is available wherever the model is fetched."
+        }
+      ],
+      "id": "openssf-model-signing",
+      "kind": "project",
+      "name": "OpenSSF Model Signing",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "ML producers sign models they release.",
+              "url": "https://github.com/sigstore/model-transparency"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "sources": [
+            {
+              "description": "ML consumers verify models before use.",
+              "url": "https://github.com/sigstore/model-transparency"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Signs ML model artifacts as part of model build/release pipelines.",
+              "url": "https://github.com/sigstore/model-transparency"
+            }
+          ],
+          "status": "confirmed",
+          "value": "build"
+        },
+        {
+          "sources": [
+            {
+              "description": "Signatures travel with the model through distribution to consumers.",
+              "url": "https://github.com/sigstore/model-transparency"
+            }
+          ],
+          "status": "confirmed",
+          "value": "distribution"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as sandbox.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/model-signing/"
+        },
+        {
+          "description": "Project repository (under sigstore org).",
+          "url": "https://github.com/sigstore/model-transparency"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "ai-ml-security",
+      "stewarded_by_status": "confirmed",
+      "summary": "Provides a library and CLI for signing and verifying machine-learning models, extending supply-chain integrity practices to AI artifacts.",
+      "upstream_status": "sandbox"
+    },
+    {
+      "cell_synopses": [
+        {
+          "note": "Same caveat as producer × consumer cell; confirm framing.",
+          "persona": "software-consumer",
+          "sdlc_stage": "consumer",
+          "status": "needs-review",
+          "synopsis": "Consumers re-evaluate VEX statements at runtime when their deployment environment changes (e.g., a newly enabled feature flag re-introduces a vector)."
+        },
+        {
+          "note": "Consumer-runtime placement is a flow observation; confirm whether to tag as a separate cell.",
+          "persona": "software-producer",
+          "sdlc_stage": "consumer",
+          "status": "needs-review",
+          "synopsis": "Producers update VEX statements as their consumer-runtime understanding evolves (e.g., new mitigations, environment-dependent exploitability)."
+        },
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "dependencies",
+          "status": "confirmed",
+          "synopsis": "Consumers ingest VEX statements from upstream producers when triaging vulnerabilities in the dependency graph, filtering 'not_affected' findings without losing the audit trail."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "dependencies",
+          "status": "confirmed",
+          "synopsis": "Producers issue VEX documents asserting whether a known CVE in one of their dependencies is exploitable in their product, so consumers can suppress non-applicable noise instead of patching reactively."
+        }
+      ],
+      "id": "openvex",
+      "kind": "project",
+      "name": "OpenVEX",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Producers issue VEX documents to communicate the exploitability of vulnerabilities in their products.",
+              "url": "https://openvex.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "sources": [
+            {
+              "description": "Consumers ingest VEX documents to suppress non-exploitable findings.",
+              "url": "https://openvex.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Central concern is communicating vulnerability impact across dependencies.",
+              "url": "https://openvex.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "dependencies"
+        },
+        {
+          "note": "Consumers ingest VEX documents during evaluation; confirm formal stage scoping.",
+          "status": "needs-review",
+          "value": "consumer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as sandbox.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/openvex/"
+        },
+        {
+          "description": "Project home.",
+          "url": "https://openvex.dev/"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "vulnerability-disclosures",
+      "stewarded_by_status": "confirmed",
+      "summary": "A simplified, minimal, and open implementation of the Vulnerability Exploitability eXchange (VEX) specification for communicating vulnerability impact.",
+      "upstream_status": "sandbox"
+    },
+    {
+      "aliases": [
+        "ORBIT WG"
+      ],
+      "cell_synopses": [
+        {
+          "persona": "other",
+          "sdlc_stage": "producer",
+          "status": "confirmed",
+          "synopsis": "Auditors and compliance teams reach back to producer-stage practices when grading a project against the Baseline."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "producer",
+          "status": "confirmed",
+          "synopsis": "Producer-stage guidance (development practices, contributor hygiene, supported toolchain) sits alongside the source-layer criteria."
+        },
+        {
+          "persona": "other",
+          "sdlc_stage": "source",
+          "status": "confirmed",
+          "synopsis": "Compliance/risk reviewers use ORBIT-coordinated material to map repository evidence to international frameworks and regulations."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "source",
+          "status": "confirmed",
+          "synopsis": "Stewards the OSPS Baseline and the source-layer evidence-gathering tooling producers run to demonstrate conformance."
+        }
+      ],
+      "id": "orbit",
+      "kind": "working-group",
+      "name": "ORBIT (Open Resources for Baselines, Interoperability, and Tooling)",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Aimed at producers implementing the baseline.",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "sources": [
+            {
+              "description": "Compliance/risk reviewers consume baseline outputs (`other` persona — GRC).",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "other"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Baselines target source-repository and project hygiene.",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "source"
+        },
+        {
+          "sources": [
+            {
+              "description": "Targets producers (maintainers) adopting the baseline.",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "producer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "Working group landing page lists ORBIT as an active WG.",
+          "retrieved": "2026-06-04",
+          "url": "https://openssf.org/community/openssf-working-groups/"
+        },
+        {
+          "description": "ossf/tac README enumerates ORBIT and its stewarded projects (Minder, OSPS Baseline, Security Insights Spec).",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "summary": "Focuses on the OSPS Baseline catalogue and the supporting tools to implement and assess based on international best practices and regulations.",
+      "type": "working-group"
+    },
+    {
+      "aliases": [
+        "Open Source Project Security Baseline"
+      ],
+      "cell_synopses": [
+        {
+          "note": "Compliance/audit use pattern is documented in ORBIT material; confirm specific framing.",
+          "persona": "other",
+          "sdlc_stage": "producer",
+          "status": "needs-review",
+          "synopsis": "Compliance and governance reviewers use the Baseline as an audit checklist when scoring producer-side practices."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "producer",
+          "status": "confirmed",
+          "synopsis": "Defines the minimum set of practices an OSS project's maintainers MUST adopt on their development environment and project setup (account hygiene, signing, secret handling, supported toolchain). Acts as the producer-stage 'floor'."
+        },
+        {
+          "note": "Same caveat as producer × other; confirm with the ORBIT WG.",
+          "persona": "other",
+          "sdlc_stage": "source",
+          "status": "needs-review",
+          "synopsis": "Compliance and governance reviewers map repo-level evidence to specific Baseline criteria when grading a project."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "source",
+          "status": "confirmed",
+          "synopsis": "Baseline requirements that anchor at the repository — branch protection, signed commits, vulnerability disclosure metadata, contribution policies — live here and are graded by ORBIT-aligned tooling."
+        }
+      ],
+      "id": "osps-baseline",
+      "kind": "project",
+      "name": "OSPS Baseline",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Maintainers adopt the baseline as a self-assessment and roadmap.",
+              "url": "https://baseline.openssf.org/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "note": "Compliance/risk reviewers may treat the baseline as a checklist; confirm formal persona scope.",
+          "status": "needs-review",
+          "value": "other"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Baseline requirements primarily target source-repository hygiene and project governance.",
+              "url": "https://baseline.openssf.org/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "source"
+        },
+        {
+          "sources": [
+            {
+              "description": "Targets maintainers and producers; sets the floor for what a project should do.",
+              "url": "https://baseline.openssf.org/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "producer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as incubating.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/osps-baseline/"
+        },
+        {
+          "description": "Project home.",
+          "url": "https://baseline.openssf.org/"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "orbit",
+      "stewarded_by_status": "confirmed",
+      "summary": "A set of minimum security requirements for open source projects, aligned with international frameworks and standards.",
+      "upstream_status": "incubating"
+    },
+    {
+      "aliases": [
+        "Open Source Cyber Reasoning System"
+      ],
+      "cell_synopses": [
+        {
+          "note": "Sandbox-stage project; framing is in flux as the framework matures.",
+          "persona": "software-producer",
+          "sdlc_stage": "source",
+          "status": "needs-review",
+          "synopsis": "OSS-CRS uses LLM-based reasoning to find and propose fixes for bugs in open source code, operating directly on the producer's source repository."
+        }
+      ],
+      "id": "oss-crs",
+      "kind": "project",
+      "name": "OSS-CRS",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Producers use OSS-CRS to find and fix issues in their own code.",
+              "url": "https://openssf.org/projects/oss-crs/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Acts on source code to find and fix bugs.",
+              "url": "https://openssf.org/projects/oss-crs/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "source"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as sandbox.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/oss-crs/"
+        }
+      ],
+      "stewarded_by": "unknown",
+      "stewarded_by_note": "No WG mapping found in the ossf/tac README at the 2026-06-04 retrieval; needs upstream confirmation.",
+      "stewarded_by_status": "needs-review",
+      "summary": "A framework for LLM-based bug-finding and bug-fixing systems applied to open source software, exploring autonomous vulnerability discovery and remediation.",
+      "upstream_status": "sandbox"
+    },
+    {
+      "cell_synopses": [
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "dependencies",
+          "status": "confirmed",
+          "synopsis": "Standardises the format of vulnerability data so consumers can ingest advisories from multiple databases (OSV.dev, GHSA, distro feeds) into a single deduplicated view over their dependencies."
+        },
+        {
+          "persona": "software-distributor",
+          "sdlc_stage": "dependencies",
+          "status": "confirmed",
+          "synopsis": "Package registries (npm, PyPI, distros) publish vulnerability information in OSV format so downstream consumers can consume it without per-source adapters."
+        },
+        {
+          "note": "Producer-side publishing is a real flow; confirm specific upstream framing.",
+          "persona": "software-producer",
+          "sdlc_stage": "dependencies",
+          "status": "needs-review",
+          "synopsis": "Producers publish OSV records (often via their security advisory in the source repo) so downstream consumers see a vulnerability in a standard shape."
+        }
+      ],
+      "id": "osv-schema",
+      "kind": "project",
+      "name": "OSV Schema",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Consumers use OSV data to triage vulnerabilities in their dependencies.",
+              "url": "https://ossf.github.io/osv-schema/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        },
+        {
+          "sources": [
+            {
+              "description": "Distributors (registries) publish OSV data about packages they host.",
+              "url": "https://ossf.github.io/osv-schema/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-distributor"
+        },
+        {
+          "note": "Producers may publish OSV records for vulnerabilities in their software; confirm formal persona scope.",
+          "status": "needs-review",
+          "value": "software-producer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Central concern is structured vulnerability data about dependencies.",
+              "url": "https://ossf.github.io/osv-schema/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "dependencies"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as sandbox.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/osv-schema/"
+        },
+        {
+          "description": "Schema specification.",
+          "url": "https://ossf.github.io/osv-schema/"
+        },
+        {
+          "description": "Project repository.",
+          "url": "https://github.com/ossf/osv-schema"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "vulnerability-disclosures",
+      "stewarded_by_status": "confirmed",
+      "summary": "A standardized, language-agnostic data format for describing vulnerabilities in open source software, designed for better vulnerability triage.",
+      "upstream_status": "sandbox"
+    },
+    {
+      "cell_synopses": [
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "dependencies",
+          "status": "confirmed",
+          "synopsis": "Consumers see fewer compromised dependencies in their graphs because Package Analysis flags malicious behaviour at upstream registries."
+        },
+        {
+          "persona": "software-distributor",
+          "sdlc_stage": "dependencies",
+          "status": "confirmed",
+          "synopsis": "Targets dependency-confusion and typosquat attacks at the distribution layer — vectors that exploit the dependency-resolution flow rather than the package itself."
+        },
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "distribution",
+          "status": "confirmed",
+          "synopsis": "Consumers benefit indirectly: a registry that runs Package Analysis catches malicious packages before they reach the consumer's install step."
+        },
+        {
+          "persona": "software-distributor",
+          "sdlc_stage": "distribution",
+          "status": "confirmed",
+          "synopsis": "Runs static and dynamic analysis on packages newly published to a registry, so the registry can detect malicious behaviour (network exfiltration, credential theft, backdoors) before consumers download them."
+        }
+      ],
+      "id": "package-analysis",
+      "kind": "project",
+      "name": "Package Analysis",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Registries integrate Package Analysis to detect bad packages they host.",
+              "url": "https://github.com/ossf/package-analysis"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-distributor"
+        },
+        {
+          "sources": [
+            {
+              "description": "Consumers benefit from upstream detection of malicious packages.",
+              "url": "https://github.com/ossf/package-analysis"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Analyzes packages at the distribution layer (registries).",
+              "url": "https://github.com/ossf/package-analysis"
+            }
+          ],
+          "status": "confirmed",
+          "value": "distribution"
+        },
+        {
+          "sources": [
+            {
+              "description": "Central concern is identifying malicious dependencies before they reach consumers.",
+              "url": "https://github.com/ossf/package-analysis"
+            }
+          ],
+          "status": "confirmed",
+          "value": "dependencies"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as sandbox.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/package-analysis/"
+        },
+        {
+          "description": "Project repository.",
+          "url": "https://github.com/ossf/package-analysis"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "securing-software-repositories",
+      "stewarded_by_status": "confirmed",
+      "summary": "Dynamically and statically analyzes packages from open source package registries to detect malicious behavior such as credential exfiltration and backdoors.",
+      "upstream_status": "sandbox"
+    },
+    {
+      "cell_synopses": [
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "build",
+          "status": "confirmed",
+          "synopsis": "Consumers that build derived artefacts (final binaries, container images) emit their own SBOMs at build time via the same library."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "build",
+          "status": "confirmed",
+          "synopsis": "Producers generate SBOMs via Protobom-backed tools as part of the build, getting format-agnostic SBOM emission (CycloneDX, SPDX) from one library."
+        },
+        {
+          "note": "Same caveat as the producer × distribution cell.",
+          "persona": "software-consumer",
+          "sdlc_stage": "distribution",
+          "status": "needs-review",
+          "synopsis": "Distributors and consumers read those SBOMs via Protobom on receipt, decoupling the consumer's tooling from the producer's chosen format."
+        },
+        {
+          "note": "Distribution-stage tag is a flow observation, not Protobom's stated central scope.",
+          "persona": "software-producer",
+          "sdlc_stage": "distribution",
+          "status": "needs-review",
+          "synopsis": "Producers' build-time SBOMs are attached to the artefact and travel through distribution channels."
+        }
+      ],
+      "id": "protobom",
+      "kind": "project",
+      "name": "Protobom",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Producers use Protobom-backed tools to emit SBOMs.",
+              "url": "https://github.com/protobom/protobom"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "sources": [
+            {
+              "description": "Consumers use Protobom-backed tools to parse SBOMs they receive.",
+              "url": "https://github.com/protobom/protobom"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "SBOMs are produced at build time; Protobom is the format-handling library tools use.",
+              "url": "https://github.com/protobom/protobom"
+            }
+          ],
+          "status": "confirmed",
+          "value": "build"
+        },
+        {
+          "note": "SBOMs travel with artifacts through distribution; confirm whether the project formally scopes the distribution stage.",
+          "status": "needs-review",
+          "value": "distribution"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as sandbox.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/protobom/"
+        },
+        {
+          "description": "Project repository.",
+          "url": "https://github.com/protobom/protobom"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "security-tooling",
+      "stewarded_by_status": "confirmed",
+      "summary": "A format-neutral data representation and I/O library for SBOMs (CycloneDX, SPDX), enabling tools to read, manipulate, and emit SBOMs without coupling to a specific format.",
+      "upstream_status": "sandbox"
+    },
+    {
+      "aliases": [
+        "RSTUF"
+      ],
+      "cell_synopses": [
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "distribution",
+          "status": "confirmed",
+          "synopsis": "Consumers' TUF clients verify RSTUF metadata before accepting an artefact, defending against compromised registries and downgrade attacks."
+        },
+        {
+          "persona": "software-distributor",
+          "sdlc_stage": "distribution",
+          "status": "confirmed",
+          "synopsis": "Registries and mirrors run RSTUF to add TUF-style signed metadata over the artefacts they serve, so downstream clients can detect tampering between the registry and themselves."
+        }
+      ],
+      "id": "repository-service-for-tuf",
+      "kind": "project",
+      "name": "Repository Service for TUF",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Distributors run RSTUF to protect what they serve.",
+              "url": "https://repository-service-tuf.readthedocs.io/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-distributor"
+        },
+        {
+          "sources": [
+            {
+              "description": "Consumers benefit via tamper-resistant downloads.",
+              "url": "https://repository-service-tuf.readthedocs.io/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "RSTUF sits at the distribution layer, protecting artifact transit between repo and client.",
+              "url": "https://repository-service-tuf.readthedocs.io/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "distribution"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as incubating.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/repository-service-for-tuf/"
+        },
+        {
+          "description": "Project documentation.",
+          "url": "https://repository-service-tuf.readthedocs.io/"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "securing-software-repositories",
+      "stewarded_by_status": "confirmed",
+      "summary": "A service implementation of The Update Framework (TUF) that secures content downloads from tampering between a repository and its clients.",
+      "upstream_status": "incubating"
+    },
+    {
+      "cell_synopses": [
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "build",
+          "status": "confirmed",
+          "synopsis": "Consumers building their own artefacts on top of SBOMit-using producers inherit the same attestation flow."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "build",
+          "status": "confirmed",
+          "synopsis": "Producers integrate SBOMit into the build pipeline to attest the components observed at build time (per the in-toto attestation model), tying the SBOM cryptographically to what the build actually consumed."
+        },
+        {
+          "note": "Same caveat as producer × distribution.",
+          "persona": "software-consumer",
+          "sdlc_stage": "distribution",
+          "status": "needs-review",
+          "synopsis": "Consumers receive the attested SBOM via the distribution channel and verify it before trusting the dependency list."
+        },
+        {
+          "note": "Distribution-stage tag is a flow observation; framing depends on whether the attestation is detached or inline.",
+          "persona": "software-producer",
+          "sdlc_stage": "distribution",
+          "status": "needs-review",
+          "synopsis": "Producers' attested SBOMs ride with the artefact through distribution channels, so consumers receive both the SBOM and the attestation that ties it to the build."
+        }
+      ],
+      "id": "sbomit",
+      "kind": "project",
+      "name": "SBOMit",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Producers integrate SBOMit into their build to emit attested SBOMs.",
+              "url": "https://github.com/SBOMit/sbomit"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "sources": [
+            {
+              "description": "Consumers gain higher-assurance SBOMs to verify.",
+              "url": "https://github.com/SBOMit/sbomit"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Central concern is build-time attestation tying SBOM contents to observed build behavior.",
+              "url": "https://github.com/SBOMit/sbomit"
+            }
+          ],
+          "status": "confirmed",
+          "value": "build"
+        },
+        {
+          "note": "Attested SBOMs travel with artifacts; confirm distribution-stage scope.",
+          "status": "needs-review",
+          "value": "distribution"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as sandbox.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/sbomit/"
+        },
+        {
+          "description": "Project repository.",
+          "url": "https://github.com/SBOMit/sbomit"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "security-tooling",
+      "stewarded_by_status": "confirmed",
+      "summary": "A format-independent component-attestation method that ties SBOM contents to verifiable build-time observations, improving SBOM trustworthiness.",
+      "upstream_status": "sandbox"
+    },
+    {
+      "aliases": [
+        "Scorecard"
+      ],
+      "cell_synopses": [
+        {
+          "note": "Scorecard's build-stage coverage is partial within its overall check set; framing depends on which checks the consumer cares about.",
+          "persona": "software-consumer",
+          "sdlc_stage": "build",
+          "status": "needs-review",
+          "synopsis": "Consumers reading a Scorecard report see build-stage signals (signed releases, packaging) alongside source-stage signals."
+        },
+        {
+          "note": "Scorecard's build-stage coverage is partial; framing depends on which checks the producer cares about.",
+          "persona": "software-producer",
+          "sdlc_stage": "build",
+          "status": "needs-review",
+          "synopsis": "A subset of checks (Signed-Releases, Packaging, Token-Permissions, CI-Tests) reaches into the build/release stage, so a producer who runs Scorecard sees flags on build-stage hygiene too."
+        },
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "source",
+          "status": "confirmed",
+          "synopsis": "Consumers use Scorecard scores as a fast screening signal when evaluating a third-party dependency: a low score on Code-Review or Branch-Protection means the producer hasn't hardened the supply-chain entry."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "source",
+          "status": "confirmed",
+          "synopsis": "Runs automated checks against a project's source repository — branch protection, code review, dependency-update, vulnerability scanning, etc. — and assigns each a per-check score so the producer can spot gaps."
+        }
+      ],
+      "id": "scorecard",
+      "kind": "project",
+      "name": "OpenSSF Scorecard",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Aimed at project maintainers to assess and improve their own posture.",
+              "url": "https://scorecard.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "sources": [
+            {
+              "description": "Consumers use scores to assess dependencies.",
+              "url": "https://scorecard.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Most checks target the source repository (branch protection, code review, tooling hygiene).",
+              "url": "https://scorecard.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "source"
+        },
+        {
+          "note": "Some checks (signed releases, packaging) touch the build/release stage; confirm whether to also tag `build`.",
+          "status": "needs-review",
+          "value": "build"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as incubating.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/scorecard/"
+        },
+        {
+          "description": "Project home.",
+          "url": "https://scorecard.dev/"
+        },
+        {
+          "description": "Project repository.",
+          "url": "https://github.com/ossf/scorecard"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "best-practices-wg",
+      "stewarded_by_status": "confirmed",
+      "summary": "Evaluates open source projects for security risks by running automated checks against the source repository and assigning each a score.",
+      "upstream_status": "incubating"
+    },
+    {
+      "cell_synopses": [
+        {
+          "note": "Formation-stage project; upstream documentation not yet available.",
+          "persona": "other",
+          "sdlc_stage": "producer",
+          "status": "needs-review",
+          "synopsis": "Provisional: AI safety and governance teams may use the framework as a policy/audit surface."
+        },
+        {
+          "note": "Formation-stage project; upstream documentation not yet available.",
+          "persona": "software-producer",
+          "sdlc_stage": "producer",
+          "status": "needs-review",
+          "synopsis": "Provisional: agentic-AI security tooling typically targets producers integrating AI agents into developer workflows. Awaiting public docs to refine."
+        }
+      ],
+      "id": "secure-agentic-framework",
+      "kind": "project",
+      "name": "Secure Agentic Framework",
+      "personas": [
+        {
+          "note": "Provisional; agentic-AI security tooling typically targets producers. Awaiting public docs.",
+          "status": "needs-review",
+          "value": "software-producer"
+        },
+        {
+          "note": "Governance/policy aspects may apply if the framework addresses AI safety; awaiting public docs.",
+          "status": "needs-review",
+          "value": "other"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "Provisional; \"agentic framework\" naming suggests developer/producer tooling (likely AI-assisted). Awaiting public docs.",
+          "status": "needs-review",
+          "value": "producer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "Architecture meeting notes (2026-06-02) record TAC approval and ongoing LF legal formation.",
+          "retrieved": "2026-06-03",
+          "url": "https://docs.google.com/document/d/1OxjsWHO2v8SfzG4KkqyJEAy8yn1GA1yjgN7QCm6q85Q/edit"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "ai-ml-security",
+      "stewarded_by_status": "confirmed",
+      "summary": "An OSSF project approved by the TAC and currently in LF legal formation; public documentation is not yet available, so scope and classification are provisional.",
+      "upstream_status": "unknown"
+    },
+    {
+      "cell_synopses": [
+        {
+          "note": "Archived WG; placement is historical context.",
+          "persona": "other",
+          "sdlc_stage": "producer",
+          "status": "needs-review",
+          "synopsis": "Worked with funders and policy bodies (Alpha-Omega, governments) to direct support toward critical-project producers."
+        },
+        {
+          "note": "Archived WG; placement is historical context.",
+          "persona": "software-producer",
+          "sdlc_stage": "producer",
+          "status": "needs-review",
+          "synopsis": "Historically supported producer-side hardening for the most critical OSS dependencies — funding, audits, maintainer support. Now archived; concerns absorbed by other WGs."
+        }
+      ],
+      "id": "securing-critical-projects-wg",
+      "kind": "working-group",
+      "name": "Securing Critical Projects",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "ossf/tac README lists this WG as archived; its scope was producer-side critical project support.",
+              "url": "https://github.com/ossf/tac"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "note": "Funding/policy aspects may have been in scope (e.g., Alpha-Omega coordination); confirm with historical charter.",
+          "status": "needs-review",
+          "value": "other"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "Historical scope spanned producer-side support for critical projects; confirm if the archived WG had a more specific stage focus before sunset.",
+          "status": "needs-review",
+          "value": "producer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "ossf/tac README enumerates Securing Critical Projects as an archived WG.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "summary": "Worked on identifying and supporting OSS projects critical to broad ecosystem security. Now archived; its concerns are absorbed by other working groups.",
+      "type": "working-group"
+    },
+    {
+      "cell_synopses": [
+        {
+          "persona": "software-distributor",
+          "sdlc_stage": "distribution",
+          "status": "confirmed",
+          "synopsis": "Directly works with registry operators (npm, PyPI, RubyGems, distros) on the controls they implement: 2FA, signing acceptance, dependency-confusion defences."
+        },
+        {
+          "note": "Producer-side benefit is indirect; framing is downstream of the WG's distributor focus.",
+          "persona": "software-producer",
+          "sdlc_stage": "distribution",
+          "status": "needs-review",
+          "synopsis": "Producers benefit from registry-side controls: their published packages live in a more defended distribution channel."
+        },
+        {
+          "persona": "software-distributor",
+          "sdlc_stage": "source",
+          "status": "confirmed",
+          "synopsis": "Source-forge operators (GitHub, GitLab, Codeberg) participate in the WG when source-side repository security is the locus."
+        },
+        {
+          "note": "Producer-side benefit is downstream of the source-forge focus.",
+          "persona": "software-producer",
+          "sdlc_stage": "source",
+          "status": "needs-review",
+          "synopsis": "Producers see source-forge improvements (e.g., signed commits, ref protection) emerge from WG-led work."
+        }
+      ],
+      "id": "securing-software-repositories",
+      "kind": "working-group",
+      "name": "Securing Software Repositories",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Primarily targets package and source repositories (distributors).",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-distributor"
+        },
+        {
+          "note": "Producers benefit indirectly via more-secure registries hosting their packages; confirm formal persona scope.",
+          "status": "needs-review",
+          "value": "software-producer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "WG scope explicitly targets software repositories (the distribution layer).",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "distribution"
+        },
+        {
+          "note": "Source repositories also fall under this WG's remit per the OSSF page; confirm explicit stage scoping.",
+          "status": "needs-review",
+          "value": "source"
+        }
+      ],
+      "sources": [
+        {
+          "description": "Working group landing page lists Securing Software Repositories as an active WG.",
+          "retrieved": "2026-06-04",
+          "url": "https://openssf.org/community/openssf-working-groups/"
+        },
+        {
+          "description": "ossf/tac README enumerates this WG and its stewarded projects (Package Analysis, Repository Service for TUF, Malicious Packages).",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "summary": "Aligns on the tools and technologies to strengthen and secure software repositories (package registries and source repositories).",
+      "type": "working-group"
+    },
+    {
+      "cell_synopses": [
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "source",
+          "status": "confirmed",
+          "synopsis": "Consumers (and downstream tooling like Scorecard) read Security Insights to evaluate a producer's security posture without manually scanning the repo for clues."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "source",
+          "status": "confirmed",
+          "synopsis": "Producers publish a `SECURITY-INSIGHTS.yml` file in their source repository declaring contact points, response SLAs, signing policy, and dependency-management practices in a machine-readable form."
+        }
+      ],
+      "id": "security-insights",
+      "kind": "project",
+      "name": "Security Insights",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Maintainers publish Security Insights data about their own project.",
+              "url": "https://github.com/ossf/security-insights-spec"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "sources": [
+            {
+              "description": "Consumers/auditors read Security Insights to evaluate dependencies.",
+              "url": "https://github.com/ossf/security-insights-spec"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "The Security Insights file lives in the source repository and describes the project's security posture.",
+              "url": "https://github.com/ossf/security-insights-spec"
+            }
+          ],
+          "status": "confirmed",
+          "value": "source"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as sandbox.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/security-insights/"
+        },
+        {
+          "description": "Specification repository.",
+          "url": "https://github.com/ossf/security-insights-spec"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "orbit",
+      "stewarded_by_status": "confirmed",
+      "summary": "A machine-processable schema and specification for declaring security-relevant information about an open source project (contacts, policies, signing, dependencies).",
+      "upstream_status": "sandbox"
+    },
+    {
+      "cell_synopses": [
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "build",
+          "status": "confirmed",
+          "synopsis": "Build-stage security tooling — fuzzing, SBOM generation, attestation flows, build-time SBOM (SBOMit, Protobom) — sits under this WG's umbrella."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "source",
+          "status": "confirmed",
+          "synopsis": "Coordinates source-layer security tooling targeted at OSS producers: GUAC, Scorecard, Bomctl, Protobom, fuzzing, SBOM tooling. Records under this WG generally appear in the source or build column."
+        }
+      ],
+      "id": "security-tooling",
+      "kind": "working-group",
+      "name": "Security Tooling",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Tools targeted at open source developers (producers).",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "Security tooling spans multiple SDLC stages; many of its projects (Bomctl, Protobom, SBOMit, Fuzz Introspector) sit closer to build than source. Confirm primary stage scoping with WG charter.",
+          "status": "needs-review",
+          "value": "source"
+        },
+        {
+          "sources": [
+            {
+              "description": "Stewarded projects (SBOMit, Protobom, Bomctl, Fuzz Introspector) cluster around build-time SBOM and fuzzing tooling.",
+              "url": "https://github.com/ossf/tac"
+            }
+          ],
+          "status": "confirmed",
+          "value": "build"
+        }
+      ],
+      "sources": [
+        {
+          "description": "Working group landing page lists Security Tooling as an active WG.",
+          "retrieved": "2026-06-04",
+          "url": "https://openssf.org/community/openssf-working-groups/"
+        },
+        {
+          "description": "ossf/tac README enumerates this WG and its stewarded projects.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "summary": "Provides the best security tools for open source developers and makes them universally accessible.",
+      "type": "working-group"
+    },
+    {
+      "cell_synopses": [
+        {
+          "note": "Not the central consumer-facing pattern; confirm if this should be tagged at all.",
+          "persona": "software-consumer",
+          "sdlc_stage": "build",
+          "status": "needs-review",
+          "synopsis": "Some consumers run reproducer builds to cross-check Sigstore-signed artefacts; this is a niche flow."
+        },
+        {
+          "note": "Distributor-side adoption pattern; confirm whether registries operate Sigstore in their own build path.",
+          "persona": "software-distributor",
+          "sdlc_stage": "build",
+          "status": "needs-review",
+          "synopsis": "Distributors with their own CI may operate Sigstore infrastructure to sign artefacts they republish."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "build",
+          "status": "confirmed",
+          "synopsis": "Cosign and Fulcio let producers sign artefacts at build time with short-lived, identity-bound certificates, replacing the long-lived signing keys traditional CI/CD pipelines need to manage."
+        },
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "consumer",
+          "status": "confirmed",
+          "synopsis": "Cosign verify (or any Sigstore-compatible verifier) lets consumers prove an artefact's identity at install time without trusting the registry alone."
+        },
+        {
+          "note": "Distributor-side verification pattern; confirm scope.",
+          "persona": "software-distributor",
+          "sdlc_stage": "consumer",
+          "status": "needs-review",
+          "synopsis": "Some distributors verify signatures as part of admission control before serving downloads."
+        },
+        {
+          "note": "Tangential to producer focus; confirm whether to tag.",
+          "persona": "software-producer",
+          "sdlc_stage": "consumer",
+          "status": "needs-review",
+          "synopsis": "Producers occasionally verify their own published artefacts during release rehearsal."
+        },
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "distribution",
+          "status": "confirmed",
+          "synopsis": "Consumers receive Sigstore signatures alongside the artefact and can verify them before extraction or install."
+        },
+        {
+          "persona": "software-distributor",
+          "sdlc_stage": "distribution",
+          "status": "confirmed",
+          "synopsis": "Registries (npm, PyPI, container registries) verify Sigstore signatures and surface them to consumers, integrating signed-provenance flows into the distribution layer itself."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "distribution",
+          "status": "confirmed",
+          "synopsis": "Producers' Sigstore signatures (and Rekor inclusion proofs) ride with their artefacts through registries, so the signed claim survives intermediate hops in the distribution chain."
+        }
+      ],
+      "id": "sigstore",
+      "kind": "project",
+      "name": "Sigstore",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Producers use cosign/fulcio/rekor to sign their releases.",
+              "url": "https://www.sigstore.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "sources": [
+            {
+              "description": "Distributors (registries, package managers) integrate verification.",
+              "url": "https://www.sigstore.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-distributor"
+        },
+        {
+          "sources": [
+            {
+              "description": "Consumers verify artifacts at install/use time.",
+              "url": "https://www.sigstore.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Signs build outputs (artifacts) as part of the build/release pipeline.",
+              "url": "https://www.sigstore.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "build"
+        },
+        {
+          "sources": [
+            {
+              "description": "Signatures travel with the artifact through distribution channels.",
+              "url": "https://www.sigstore.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "distribution"
+        },
+        {
+          "note": "Sigstore's verification flows are exercised by consumers at install time; confirm with upstream verification docs.",
+          "status": "needs-review",
+          "value": "consumer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as graduated.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/sigstore/"
+        },
+        {
+          "description": "Project home.",
+          "url": "https://www.sigstore.dev/"
+        },
+        {
+          "description": "GitHub organization.",
+          "url": "https://github.com/sigstore"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "tac",
+      "stewarded_by_status": "confirmed",
+      "summary": "A standard and toolchain for signing, verifying, and protecting software artifacts using keyless signing backed by transparency logs.",
+      "upstream_status": "graduated"
+    },
+    {
+      "aliases": [
+        "Supply-chain Levels for Software Artifacts"
+      ],
+      "cell_synopses": [
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "build",
+          "status": "confirmed",
+          "synopsis": "Consumers verify SLSA provenance against expectations (expected source, expected builder, expected parameters) to detect tampering between the build and the artefact they install."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "build",
+          "status": "confirmed",
+          "synopsis": "Build levels L1–L3 mandate that producers generate signed build provenance (typically in-toto attestations) capturing the source, build platform, and build inputs that produced each artefact."
+        },
+        {
+          "note": "Distribution-stage role for consumers is implicit; confirm framing with upstream.",
+          "persona": "software-consumer",
+          "sdlc_stage": "distribution",
+          "status": "needs-review",
+          "synopsis": "Consumers fetch the provenance alongside the artefact from the distribution channel and chain it back to the build."
+        },
+        {
+          "note": "Distribution-stage role is implicit in SLSA Build L1+ but not framed as a separate producer obligation by the spec.",
+          "persona": "software-producer",
+          "sdlc_stage": "distribution",
+          "status": "needs-review",
+          "synopsis": "Producers ensure provenance travels with the artefact through their distribution channels (registries, mirrors) so the consumer-side verification step can find it."
+        }
+      ],
+      "id": "slsa",
+      "kind": "project",
+      "name": "SLSA",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Producers adopt SLSA levels for their build pipelines.",
+              "url": "https://slsa.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "sources": [
+            {
+              "description": "Consumers verify SLSA provenance to gauge supply-chain assurance.",
+              "url": "https://slsa.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "SLSA's central concern is build integrity and provenance.",
+              "url": "https://slsa.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "build"
+        },
+        {
+          "note": "SLSA provenance flows through distribution channels; confirm whether the framework formally scopes distribution-stage controls.",
+          "status": "needs-review",
+          "value": "distribution"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as graduated.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/slsa/"
+        },
+        {
+          "description": "Project home and specification.",
+          "url": "https://slsa.dev/"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "supply-chain-integrity",
+      "stewarded_by_status": "confirmed",
+      "summary": "A security framework with a checklist of standards and controls to prevent tampering and improve integrity of software artifacts across any supply chain.",
+      "upstream_status": "graduated"
+    },
+    {
+      "cell_synopses": [
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "build",
+          "status": "confirmed",
+          "synopsis": "Consumers ingest the build-stage provenance the WG's projects emit, completing the verification loop SLSA defines."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "build",
+          "status": "confirmed",
+          "synopsis": "Stewards SLSA, GUAC, gittuf, Zarf, S2C2F — producer-side controls that bind builds to verifiable provenance and source."
+        },
+        {
+          "note": "Consumer-stage tag is a flow observation; confirm framing.",
+          "persona": "software-consumer",
+          "sdlc_stage": "consumer",
+          "status": "needs-review",
+          "synopsis": "Consumers verify provenance at install or use time before trusting the artefact."
+        },
+        {
+          "note": "Consumer-stage tag is a flow observation; confirm scope.",
+          "persona": "software-producer",
+          "sdlc_stage": "consumer",
+          "status": "needs-review",
+          "synopsis": "Producers re-verify provenance during release rehearsals."
+        },
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "distribution",
+          "status": "confirmed",
+          "synopsis": "Consumers fetch provenance via distribution channels and verify it before install."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "distribution",
+          "status": "confirmed",
+          "synopsis": "Provenance and attestations have to travel through distribution channels; the WG's work covers that handoff."
+        }
+      ],
+      "id": "supply-chain-integrity",
+      "kind": "working-group",
+      "name": "Supply Chain Integrity",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Producers generate provenance for what they ship.",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "sources": [
+            {
+              "description": "Consumers verify provenance.",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Provenance generation is build-stage; SLSA is the canonical example.",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "build"
+        },
+        {
+          "sources": [
+            {
+              "description": "Stewarded projects (SLSA, Zarf, S2C2F) span build and distribution.",
+              "url": "https://github.com/ossf/tac"
+            }
+          ],
+          "status": "confirmed",
+          "value": "distribution"
+        },
+        {
+          "note": "Consumer-side provenance verification is in scope per stewarded projects; confirm explicit WG framing.",
+          "status": "needs-review",
+          "value": "consumer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "Working group landing page lists Supply Chain Integrity as an active WG.",
+          "retrieved": "2026-06-04",
+          "url": "https://openssf.org/community/openssf-working-groups/"
+        },
+        {
+          "description": "ossf/tac README enumerates this WG and its stewarded projects (SLSA, GUAC, gittuf, Zarf, S2C2F).",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "summary": "Helps people understand and make decisions on the provenance of the code they maintain, produce, and use.",
+      "type": "working-group"
+    },
+    {
+      "aliases": [
+        "TAC",
+        "OpenSSF TAC"
+      ],
+      "cell_synopses": [
+        {
+          "persona": "other",
+          "sdlc_stage": "producer",
+          "status": "confirmed",
+          "synopsis": "Provides technical oversight for the OpenSSF as a whole: project lifecycle approval, working-group charters, technical funding allocation, conflict resolution."
+        }
+      ],
+      "id": "tac",
+      "kind": "working-group",
+      "name": "OpenSSF Technical Advisory Council",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "TAC's role is governance and technical oversight, fitting the `other` persona.",
+              "url": "https://openssf.org/about/tac/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "other"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "TAC's primary role is governance of producer-side initiatives; confirm whether a broader SDLC placement is preferred.",
+          "status": "needs-review",
+          "value": "producer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OpenSSF TAC landing page; defines TAC's role and membership.",
+          "retrieved": "2026-06-04",
+          "url": "https://openssf.org/about/tac/"
+        },
+        {
+          "description": "TAC governance repository; project formation, WG charters, decision records.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "summary": "Offers technical guidance to the OpenSSF and manages technical-initiative funding; approves projects entering the OSSF and oversees the lifecycle of working groups and projects.",
+      "type": "committee"
+    },
+    {
+      "cell_synopses": [
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "dependencies",
+          "status": "confirmed",
+          "synopsis": "Consumers ingest WG-stewarded vulnerability formats (OSV, OpenVEX) to triage their dependency graph against the latest disclosures."
+        },
+        {
+          "persona": "software-distributor",
+          "sdlc_stage": "dependencies",
+          "status": "confirmed",
+          "synopsis": "Distributors propagate vulnerability metadata via OSV-formatted feeds, security advisories on their platforms, and triage flows."
+        },
+        {
+          "persona": "software-producer",
+          "sdlc_stage": "dependencies",
+          "status": "confirmed",
+          "synopsis": "Producers issue vulnerability data (CVE, GHSA, OSV) about their own software via WG-coordinated standards. The WG also stewards CVD Guides for the disclosure process itself."
+        }
+      ],
+      "id": "vulnerability-disclosures",
+      "kind": "working-group",
+      "name": "Vulnerability Disclosures",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Producers issue advisories (CVD).",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-producer"
+        },
+        {
+          "sources": [
+            {
+              "description": "Distributors propagate vulnerability metadata.",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-distributor"
+        },
+        {
+          "sources": [
+            {
+              "description": "Consumers ingest advisories and triage.",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Vulnerability data flows through dependency graphs; the WG's central concern.",
+              "url": "https://openssf.org/community/openssf-working-groups/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "dependencies"
+        }
+      ],
+      "sources": [
+        {
+          "description": "Working group landing page lists Vulnerability Disclosures as an active WG.",
+          "retrieved": "2026-06-04",
+          "url": "https://openssf.org/community/openssf-working-groups/"
+        },
+        {
+          "description": "ossf/tac README enumerates this WG and its stewarded projects (OpenVEX, OSV Schema, Criticality Score, CVD Guides SIG).",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "summary": "Improves the overall security of the OSS ecosystem by helping advance vulnerability reporting and communication.",
+      "type": "working-group"
+    },
+    {
+      "cell_synopses": [
+        {
+          "persona": "software-consumer",
+          "sdlc_stage": "consumer",
+          "status": "confirmed",
+          "synopsis": "Operators in air-gapped or constrained environments deploy Zarf bundles into their local cluster, completing the supply chain without ever fetching from the public network."
+        },
+        {
+          "note": "Distributor-side adoption pattern; confirm scope.",
+          "persona": "software-distributor",
+          "sdlc_stage": "consumer",
+          "status": "needs-review",
+          "synopsis": "Some distributors operate Zarf as a packaging/repackaging layer between upstream and their downstream consumers."
+        },
+        {
+          "note": "Consumer-side use is the dominant scenario; flagged needs-review because the distribution-stage tagging is fluid.",
+          "persona": "software-consumer",
+          "sdlc_stage": "distribution",
+          "status": "needs-review",
+          "synopsis": "Consumers receive Zarf bundles and use them to seed their own local registry, decoupling the consumer from continuous upstream connectivity."
+        },
+        {
+          "persona": "software-distributor",
+          "sdlc_stage": "distribution",
+          "status": "confirmed",
+          "synopsis": "Bundles applications, their dependencies, and registry content into a single portable package that can be delivered to air-gapped or disconnected environments. Reshapes the distribution channel around the bundle."
+        }
+      ],
+      "id": "zarf",
+      "kind": "project",
+      "name": "Zarf",
+      "personas": [
+        {
+          "sources": [
+            {
+              "description": "Aimed at operators / end-users deploying into constrained environments.",
+              "url": "https://zarf.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "software-consumer"
+        },
+        {
+          "note": "Zarf reshapes the distribution model; confirm whether to classify the project as a distributor itself or a tool used by distributors.",
+          "status": "needs-review",
+          "value": "software-distributor"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "sources": [
+            {
+              "description": "Zarf packages and distributes software bundles for disconnected delivery.",
+              "url": "https://zarf.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "distribution"
+        },
+        {
+          "sources": [
+            {
+              "description": "Operators consume Zarf packages on the target (disconnected) environment.",
+              "url": "https://zarf.dev/"
+            }
+          ],
+          "status": "confirmed",
+          "value": "consumer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSSF projects page entry; lists project as sandbox.",
+          "retrieved": "2026-06-03",
+          "url": "https://openssf.org/projects/zarf/"
+        },
+        {
+          "description": "Project home.",
+          "url": "https://zarf.dev/"
+        },
+        {
+          "description": "ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.",
+          "retrieved": "2026-06-04",
+          "url": "https://github.com/ossf/tac"
+        }
+      ],
+      "stewarded_by": "supply-chain-integrity",
+      "stewarded_by_status": "confirmed",
+      "summary": "Enables continuous software delivery onto air-gapped, disconnected, or otherwise constrained systems by bundling applications and their dependencies into portable packages.",
+      "upstream_status": "sandbox"
+    }
+  ],
+  "sdlc_stages": [
+    "producer",
+    "source",
+    "build",
+    "distribution",
+    "consumer",
+    "dependencies"
+  ]
+}

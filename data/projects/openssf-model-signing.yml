@@ -1,40 +1,63 @@
 id: openssf-model-signing
 name: OpenSSF Model Signing
 aliases:
-  - OMS
-  - Model Signing
+- OMS
+- Model Signing
 upstream_status: sandbox
-summary: Provides a library and CLI for signing and verifying machine-learning models, extending supply-chain integrity practices to AI artifacts.
+summary: Provides a library and CLI for signing and verifying machine-learning models, extending supply-chain
+  integrity practices to AI artifacts.
 sdlc_stages:
-  - value: build
-    status: confirmed
-    sources:
-      - url: https://github.com/sigstore/model-transparency
-        description: Signs ML model artifacts as part of model build/release pipelines.
-  - value: distribution
-    status: confirmed
-    sources:
-      - url: https://github.com/sigstore/model-transparency
-        description: Signatures travel with the model through distribution to consumers.
+- value: build
+  status: confirmed
+  sources:
+  - url: https://github.com/sigstore/model-transparency
+    description: Signs ML model artifacts as part of model build/release pipelines.
+- value: distribution
+  status: confirmed
+  sources:
+  - url: https://github.com/sigstore/model-transparency
+    description: Signatures travel with the model through distribution to consumers.
 personas:
-  - value: software-producer
-    status: confirmed
-    sources:
-      - url: https://github.com/sigstore/model-transparency
-        description: ML producers sign models they release.
-  - value: software-consumer
-    status: confirmed
-    sources:
-      - url: https://github.com/sigstore/model-transparency
-        description: ML consumers verify models before use.
+- value: software-producer
+  status: confirmed
+  sources:
+  - url: https://github.com/sigstore/model-transparency
+    description: ML producers sign models they release.
+- value: software-consumer
+  status: confirmed
+  sources:
+  - url: https://github.com/sigstore/model-transparency
+    description: ML consumers verify models before use.
 stewarded_by: ai-ml-security
 stewarded_by_status: confirmed
 sources:
-  - url: https://openssf.org/projects/model-signing/
-    description: OSSF projects page entry; lists project as sandbox.
-    retrieved: '2026-06-03'
-  - url: https://github.com/sigstore/model-transparency
-    description: Project repository (under sigstore org).
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
-    retrieved: '2026-06-04'
+- url: https://openssf.org/projects/model-signing/
+  description: OSSF projects page entry; lists project as sandbox.
+  retrieved: '2026-06-03'
+- url: https://github.com/sigstore/model-transparency
+  description: Project repository (under sigstore org).
+- url: https://github.com/ossf/tac
+  description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: build
+  persona: software-consumer
+  synopsis: ML consumers who build derived models (fine-tuning, distillation) themselves take on the producer
+    role and re-sign the derivative — a build-stage flow on the consumer side.
+  status: needs-review
+  note: Consumer-as-producer pattern is real for ML but not the documented central use case; confirm.
+- sdlc_stage: build
+  persona: software-producer
+  synopsis: ML producers run the model-signing CLI/library as part of their model-publication pipeline,
+    producing a signed manifest over the model artefacts and binding it to a Sigstore identity.
+  status: confirmed
+- sdlc_stage: distribution
+  persona: software-consumer
+  synopsis: Consumers verify model signatures before loading, defending against tampered weights from
+    compromised mirrors or model hubs.
+  status: confirmed
+- sdlc_stage: distribution
+  persona: software-producer
+  synopsis: Signed model manifests travel with the model through Hugging Face, registries, and other ML
+    distribution channels, so the signature is available wherever the model is fetched.
+  status: confirmed

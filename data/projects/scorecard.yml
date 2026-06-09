@@ -1,39 +1,68 @@
 id: scorecard
 name: OpenSSF Scorecard
 aliases:
-  - Scorecard
+- Scorecard
 upstream_status: incubating
-summary: Evaluates open source projects for security risks by running automated checks against the source repository and assigning each a score.
+summary: Evaluates open source projects for security risks by running automated checks against the source
+  repository and assigning each a score.
 sdlc_stages:
-  - value: source
-    status: confirmed
-    sources:
-      - url: https://scorecard.dev/
-        description: Most checks target the source repository (branch protection, code review, tooling hygiene).
-  - value: build
-    status: needs-review
-    note: Some checks (signed releases, packaging) touch the build/release stage; confirm whether to also tag `build`.
+- value: source
+  status: confirmed
+  sources:
+  - url: https://scorecard.dev/
+    description: Most checks target the source repository (branch protection, code review, tooling hygiene).
+- value: build
+  status: needs-review
+  note: Some checks (signed releases, packaging) touch the build/release stage; confirm whether to also
+    tag `build`.
 personas:
-  - value: software-producer
-    status: confirmed
-    sources:
-      - url: https://scorecard.dev/
-        description: Aimed at project maintainers to assess and improve their own posture.
-  - value: software-consumer
-    status: confirmed
-    sources:
-      - url: https://scorecard.dev/
-        description: Consumers use scores to assess dependencies.
+- value: software-producer
+  status: confirmed
+  sources:
+  - url: https://scorecard.dev/
+    description: Aimed at project maintainers to assess and improve their own posture.
+- value: software-consumer
+  status: confirmed
+  sources:
+  - url: https://scorecard.dev/
+    description: Consumers use scores to assess dependencies.
 stewarded_by: best-practices-wg
 stewarded_by_status: confirmed
 sources:
-  - url: https://openssf.org/projects/scorecard/
-    description: OSSF projects page entry; lists project as incubating.
-    retrieved: '2026-06-03'
-  - url: https://scorecard.dev/
-    description: Project home.
-  - url: https://github.com/ossf/scorecard
-    description: Project repository.
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
-    retrieved: '2026-06-04'
+- url: https://openssf.org/projects/scorecard/
+  description: OSSF projects page entry; lists project as incubating.
+  retrieved: '2026-06-03'
+- url: https://scorecard.dev/
+  description: Project home.
+- url: https://github.com/ossf/scorecard
+  description: Project repository.
+- url: https://github.com/ossf/tac
+  description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: build
+  persona: software-consumer
+  synopsis: Consumers reading a Scorecard report see build-stage signals (signed releases, packaging)
+    alongside source-stage signals.
+  status: needs-review
+  note: Scorecard's build-stage coverage is partial within its overall check set; framing depends on which
+    checks the consumer cares about.
+- sdlc_stage: build
+  persona: software-producer
+  synopsis: A subset of checks (Signed-Releases, Packaging, Token-Permissions, CI-Tests) reaches into
+    the build/release stage, so a producer who runs Scorecard sees flags on build-stage hygiene too.
+  status: needs-review
+  note: Scorecard's build-stage coverage is partial; framing depends on which checks the producer cares
+    about.
+- sdlc_stage: source
+  persona: software-consumer
+  synopsis: 'Consumers use Scorecard scores as a fast screening signal when evaluating a third-party dependency:
+    a low score on Code-Review or Branch-Protection means the producer hasn''t hardened the supply-chain
+    entry.'
+  status: confirmed
+- sdlc_stage: source
+  persona: software-producer
+  synopsis: Runs automated checks against a project's source repository — branch protection, code review,
+    dependency-update, vulnerability scanning, etc. — and assigns each a per-check score so the producer
+    can spot gaps.
+  status: confirmed

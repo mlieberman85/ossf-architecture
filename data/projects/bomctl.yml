@@ -1,35 +1,62 @@
 id: bomctl
 name: Bomctl
 upstream_status: sandbox
-summary: Bridges the gap between SBOM generation tools and SBOM analysis/consumption tools, providing format-aware SBOM manipulation.
+summary: Bridges the gap between SBOM generation tools and SBOM analysis/consumption tools, providing
+  format-aware SBOM manipulation.
 sdlc_stages:
-  - value: distribution
-    status: needs-review
-    note: Bomctl operates on SBOMs that ship alongside distributed artifacts; tag pending upstream scoping clarification.
-  - value: dependencies
-    status: confirmed
-    sources:
-      - url: https://github.com/bomctl/bomctl
-        description: Central concern is SBOM manipulation, which is fundamentally about dependency data.
+- value: distribution
+  status: needs-review
+  note: Bomctl operates on SBOMs that ship alongside distributed artifacts; tag pending upstream scoping
+    clarification.
+- value: dependencies
+  status: confirmed
+  sources:
+  - url: https://github.com/bomctl/bomctl
+    description: Central concern is SBOM manipulation, which is fundamentally about dependency data.
 personas:
-  - value: software-producer
-    status: confirmed
-    sources:
-      - url: https://github.com/bomctl/bomctl
-        description: Producers use bomctl to manipulate SBOMs they ship.
-  - value: software-consumer
-    status: confirmed
-    sources:
-      - url: https://github.com/bomctl/bomctl
-        description: Consumers use bomctl to analyze SBOMs they receive.
+- value: software-producer
+  status: confirmed
+  sources:
+  - url: https://github.com/bomctl/bomctl
+    description: Producers use bomctl to manipulate SBOMs they ship.
+- value: software-consumer
+  status: confirmed
+  sources:
+  - url: https://github.com/bomctl/bomctl
+    description: Consumers use bomctl to analyze SBOMs they receive.
 stewarded_by: security-tooling
 stewarded_by_status: confirmed
 sources:
-  - url: https://openssf.org/projects/bomctl/
-    description: OSSF projects page entry; lists project as sandbox.
-    retrieved: '2026-06-03'
-  - url: https://github.com/bomctl/bomctl
-    description: Project repository.
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
-    retrieved: '2026-06-04'
+- url: https://openssf.org/projects/bomctl/
+  description: OSSF projects page entry; lists project as sandbox.
+  retrieved: '2026-06-03'
+- url: https://github.com/bomctl/bomctl
+  description: Project repository.
+- url: https://github.com/ossf/tac
+  description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: dependencies
+  persona: software-consumer
+  synopsis: Consumers feed SBOMs from multiple producers into bomctl to merge, deduplicate, and query
+    the dependency graph of what they've installed.
+  status: confirmed
+- sdlc_stage: dependencies
+  persona: software-producer
+  synopsis: 'bomctl''s central concern is the SBOM-as-dependency-graph: producers use it to construct,
+    sign, and consolidate the per-component data their downstream consumers need to perform dependency
+    analysis.'
+  status: confirmed
+- sdlc_stage: distribution
+  persona: software-consumer
+  synopsis: Distributors and consumers can use bomctl to extract or transform SBOMs they received via
+    a registry.
+  status: needs-review
+  note: Same caveat as producer; the distribution stage tag is needs-review on the record.
+- sdlc_stage: distribution
+  persona: software-producer
+  synopsis: Producers use bomctl to manipulate SBOMs (e.g., translate between formats, sign, attach) at
+    release time so the distributed artefact carries the SBOM the consumer expects.
+  status: needs-review
+  note: Distribution-stage producer use case; bomctl is currently distribution-tagged needs-review on
+    the record itself.

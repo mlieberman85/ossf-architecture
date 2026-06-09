@@ -1,35 +1,58 @@
 id: orbit
 name: ORBIT (Open Resources for Baselines, Interoperability, and Tooling)
 aliases:
-  - ORBIT WG
+- ORBIT WG
 type: working-group
-summary: Focuses on the OSPS Baseline catalogue and the supporting tools to implement and assess based on international best practices and regulations.
+summary: Focuses on the OSPS Baseline catalogue and the supporting tools to implement and assess based
+  on international best practices and regulations.
 sdlc_stages:
-  - value: source
-    status: confirmed
-    sources:
-      - url: https://openssf.org/community/openssf-working-groups/
-        description: Baselines target source-repository and project hygiene.
-  - value: producer
-    status: confirmed
-    sources:
-      - url: https://openssf.org/community/openssf-working-groups/
-        description: Targets producers (maintainers) adopting the baseline.
-personas:
-  - value: software-producer
-    status: confirmed
-    sources:
-      - url: https://openssf.org/community/openssf-working-groups/
-        description: Aimed at producers implementing the baseline.
-  - value: other
-    status: confirmed
-    sources:
-      - url: https://openssf.org/community/openssf-working-groups/
-        description: Compliance/risk reviewers consume baseline outputs (`other` persona — GRC).
-sources:
+- value: source
+  status: confirmed
+  sources:
   - url: https://openssf.org/community/openssf-working-groups/
-    description: Working group landing page lists ORBIT as an active WG.
-    retrieved: '2026-06-04'
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README enumerates ORBIT and its stewarded projects (Minder, OSPS Baseline, Security Insights Spec).
-    retrieved: '2026-06-04'
+    description: Baselines target source-repository and project hygiene.
+- value: producer
+  status: confirmed
+  sources:
+  - url: https://openssf.org/community/openssf-working-groups/
+    description: Targets producers (maintainers) adopting the baseline.
+personas:
+- value: software-producer
+  status: confirmed
+  sources:
+  - url: https://openssf.org/community/openssf-working-groups/
+    description: Aimed at producers implementing the baseline.
+- value: other
+  status: confirmed
+  sources:
+  - url: https://openssf.org/community/openssf-working-groups/
+    description: Compliance/risk reviewers consume baseline outputs (`other` persona — GRC).
+sources:
+- url: https://openssf.org/community/openssf-working-groups/
+  description: Working group landing page lists ORBIT as an active WG.
+  retrieved: '2026-06-04'
+- url: https://github.com/ossf/tac
+  description: ossf/tac README enumerates ORBIT and its stewarded projects (Minder, OSPS Baseline, Security
+    Insights Spec).
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: producer
+  persona: other
+  synopsis: Auditors and compliance teams reach back to producer-stage practices when grading a project
+    against the Baseline.
+  status: confirmed
+- sdlc_stage: producer
+  persona: software-producer
+  synopsis: Producer-stage guidance (development practices, contributor hygiene, supported toolchain)
+    sits alongside the source-layer criteria.
+  status: confirmed
+- sdlc_stage: source
+  persona: other
+  synopsis: Compliance/risk reviewers use ORBIT-coordinated material to map repository evidence to international
+    frameworks and regulations.
+  status: confirmed
+- sdlc_stage: source
+  persona: software-producer
+  synopsis: Stewards the OSPS Baseline and the source-layer evidence-gathering tooling producers run to
+    demonstrate conformance.
+  status: confirmed

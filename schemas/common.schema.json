@@ -103,6 +103,37 @@
           "then": { "required": ["note"] }
         }
       ]
+    },
+    "cell_synopsis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sdlc_stage", "persona", "synopsis", "status"],
+      "properties": {
+        "sdlc_stage": { "$ref": "#/$defs/sdlc_stage" },
+        "persona": { "$ref": "#/$defs/persona" },
+        "synopsis": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "status": { "$ref": "#/$defs/classification_status" },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/source_citation" },
+          "minItems": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "needs-review" } }, "required": ["status"] },
+          "then": { "required": ["note"] }
+        }
+      ]
     }
   }
 }

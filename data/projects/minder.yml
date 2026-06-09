@@ -29,3 +29,16 @@ sources:
 - url: https://github.com/ossf/tac
   description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
   retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: source
+  persona: other
+  synopsis: Compliance and security teams use Minder to express their corporate posture as enforceable
+    policy on the source layer.
+  status: needs-review
+  note: Compliance-team framing is documented in marketing material; confirm specific upstream framing.
+- sdlc_stage: source
+  persona: software-producer
+  synopsis: Continuously enforces policy across a producer's source repositories — branch protection,
+    dependency review, secret scanning, vulnerability response — so the producer's policy is the actual
+    policy on every repo, not just the intended one.
+  status: confirmed

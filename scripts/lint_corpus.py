@@ -118,6 +118,63 @@ def _check_stewarded_by_referential_integrity(
     return errors
 
 
+def _check_cell_synopses_invariants(
+    records: Iterable[Record],
+) -> list[str]:
+    """Enforce FR-007 (anchored placement), no-duplicate (stage, persona), needs-review note.
+
+    Only applies to records that carry a `cell_synopses` array (projects and
+    working groups; the field is optional and defaults to empty).
+    """
+    errors: list[str] = []
+    for rec in records:
+        synopses = rec.data.get("cell_synopses") or []
+        if not synopses:
+            continue
+        # Record's own axis values (the set of cells the record can legitimately occupy).
+        own_stages = {
+            s.get("value") for s in rec.data.get("sdlc_stages", []) or []
+            if isinstance(s, dict)
+        }
+        own_personas = {
+            p.get("value") for p in rec.data.get("personas", []) or []
+            if isinstance(p, dict)
+        }
+        seen_pairs: set[tuple[str, str]] = set()
+        for i, entry in enumerate(synopses):
+            if not isinstance(entry, dict):
+                continue
+            stage = entry.get("sdlc_stage")
+            persona = entry.get("persona")
+            # 1. Anchored placement (FR-007)
+            if stage not in own_stages:
+                errors.append(
+                    f"{rec.path}/cell_synopses/{i}: sdlc_stage '{stage}' "
+                    f"is not in this record's sdlc_stages[*].value"
+                )
+            if persona not in own_personas:
+                errors.append(
+                    f"{rec.path}/cell_synopses/{i}: persona '{persona}' "
+                    f"is not in this record's personas[*].value"
+                )
+            # 2. No duplicate (stage, persona) within a record
+            pair = (stage, persona)
+            if pair in seen_pairs:
+                errors.append(
+                    f"{rec.path}/cell_synopses/{i}: duplicate (sdlc_stage, persona) "
+                    f"pair {pair} — consolidate into a single entry"
+                )
+            else:
+                seen_pairs.add(pair)
+            # 3. needs-review note (defence-in-depth; schema also enforces)
+            if entry.get("status") == "needs-review" and not (entry.get("note") or "").strip():
+                errors.append(
+                    f"{rec.path}/cell_synopses/{i}: status is needs-review "
+                    f"but `note` is empty or missing"
+                )
+    return errors
+
+
 def _check_threat_mapping_invariants(
     threat_mappings: Iterable[Record],
     projects: Iterable[Record],
@@ -198,6 +255,7 @@ def main() -> int:
     errors += _check_id_uniqueness_across_types(all_records)
     errors += _check_stewarded_by_referential_integrity(projects, working_groups)
     errors += _check_threat_mapping_invariants(threat_mappings, projects, working_groups)
+    errors += _check_cell_synopses_invariants(projects + working_groups)
 
     actual_coverage = len(projects) + len(exclusions)
     if actual_coverage != SOURCE_DOC_ENUM_COUNT:
@@ -224,11 +282,15 @@ def main() -> int:
         )
         return 1
 
+    synopsis_count = sum(
+        len(r.data.get("cell_synopses") or []) for r in projects + working_groups
+    )
     print(
         f"[lint] OK ({len(projects)} project(s), "
         f"{len(working_groups)} working-group(s), "
         f"{len(exclusions)} exclusion(s), "
-        f"{len(threat_mappings)} threat-mapping(s))"
+        f"{len(threat_mappings)} threat-mapping(s), "
+        f"{synopsis_count} cell-synopsis(es))"
     )
     return 0
 

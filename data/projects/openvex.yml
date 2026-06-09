@@ -1,35 +1,60 @@
 id: openvex
 name: OpenVEX
 upstream_status: sandbox
-summary: A simplified, minimal, and open implementation of the Vulnerability Exploitability eXchange (VEX) specification for communicating vulnerability impact.
+summary: A simplified, minimal, and open implementation of the Vulnerability Exploitability eXchange (VEX)
+  specification for communicating vulnerability impact.
 sdlc_stages:
-  - value: dependencies
-    status: confirmed
-    sources:
-      - url: https://openvex.dev/
-        description: Central concern is communicating vulnerability impact across dependencies.
-  - value: consumer
-    status: needs-review
-    note: Consumers ingest VEX documents during evaluation; confirm formal stage scoping.
+- value: dependencies
+  status: confirmed
+  sources:
+  - url: https://openvex.dev/
+    description: Central concern is communicating vulnerability impact across dependencies.
+- value: consumer
+  status: needs-review
+  note: Consumers ingest VEX documents during evaluation; confirm formal stage scoping.
 personas:
-  - value: software-producer
-    status: confirmed
-    sources:
-      - url: https://openvex.dev/
-        description: Producers issue VEX documents to communicate the exploitability of vulnerabilities in their products.
-  - value: software-consumer
-    status: confirmed
-    sources:
-      - url: https://openvex.dev/
-        description: Consumers ingest VEX documents to suppress non-exploitable findings.
+- value: software-producer
+  status: confirmed
+  sources:
+  - url: https://openvex.dev/
+    description: Producers issue VEX documents to communicate the exploitability of vulnerabilities in
+      their products.
+- value: software-consumer
+  status: confirmed
+  sources:
+  - url: https://openvex.dev/
+    description: Consumers ingest VEX documents to suppress non-exploitable findings.
 stewarded_by: vulnerability-disclosures
 stewarded_by_status: confirmed
 sources:
-  - url: https://openssf.org/projects/openvex/
-    description: OSSF projects page entry; lists project as sandbox.
-    retrieved: '2026-06-03'
-  - url: https://openvex.dev/
-    description: Project home.
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
-    retrieved: '2026-06-04'
+- url: https://openssf.org/projects/openvex/
+  description: OSSF projects page entry; lists project as sandbox.
+  retrieved: '2026-06-03'
+- url: https://openvex.dev/
+  description: Project home.
+- url: https://github.com/ossf/tac
+  description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: consumer
+  persona: software-consumer
+  synopsis: Consumers re-evaluate VEX statements at runtime when their deployment environment changes
+    (e.g., a newly enabled feature flag re-introduces a vector).
+  status: needs-review
+  note: Same caveat as producer × consumer cell; confirm framing.
+- sdlc_stage: consumer
+  persona: software-producer
+  synopsis: Producers update VEX statements as their consumer-runtime understanding evolves (e.g., new
+    mitigations, environment-dependent exploitability).
+  status: needs-review
+  note: Consumer-runtime placement is a flow observation; confirm whether to tag as a separate cell.
+- sdlc_stage: dependencies
+  persona: software-consumer
+  synopsis: Consumers ingest VEX statements from upstream producers when triaging vulnerabilities in the
+    dependency graph, filtering 'not_affected' findings without losing the audit trail.
+  status: confirmed
+- sdlc_stage: dependencies
+  persona: software-producer
+  synopsis: Producers issue VEX documents asserting whether a known CVE in one of their dependencies is
+    exploitable in their product, so consumers can suppress non-applicable noise instead of patching reactively.
+  status: confirmed

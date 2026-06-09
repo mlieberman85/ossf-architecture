@@ -1,19 +1,30 @@
 id: fuzzingbrain
 name: FuzzingBrain
 upstream_status: unknown
-summary: An OSSF project approved by the TAC and currently in LF legal formation; public documentation is not yet available, so scope and classification are provisional.
+summary: An OSSF project approved by the TAC and currently in LF legal formation; public documentation
+  is not yet available, so scope and classification are provisional.
 sdlc_stages:
-  - value: source
-    status: needs-review
-    note: Provisional; "fuzzing" projects historically span source and build stages. Awaiting public docs to refine.
+- value: source
+  status: needs-review
+  note: Provisional; "fuzzing" projects historically span source and build stages. Awaiting public docs
+    to refine.
 personas:
-  - value: software-producer
-    status: needs-review
-    note: Provisional; fuzzing tools typically target producers (maintainers running fuzzers). Awaiting public docs.
+- value: software-producer
+  status: needs-review
+  note: Provisional; fuzzing tools typically target producers (maintainers running fuzzers). Awaiting
+    public docs.
 stewarded_by: unknown
 stewarded_by_status: needs-review
-stewarded_by_note: Project still in LF formation; stewarding WG not yet assigned in ossf/tac README at the 2026-06-04 retrieval.
+stewarded_by_note: Project still in LF formation; stewarding WG not yet assigned in ossf/tac README at
+  the 2026-06-04 retrieval.
 sources:
-  - url: https://docs.google.com/document/d/1OxjsWHO2v8SfzG4KkqyJEAy8yn1GA1yjgN7QCm6q85Q/edit
-    description: Architecture meeting notes (2026-06-02) record TAC approval and ongoing LF legal formation.
-    retrieved: '2026-06-03'
+- url: https://docs.google.com/document/d/1OxjsWHO2v8SfzG4KkqyJEAy8yn1GA1yjgN7QCm6q85Q/edit
+  description: Architecture meeting notes (2026-06-02) record TAC approval and ongoing LF legal formation.
+  retrieved: '2026-06-03'
+cell_synopses:
+- sdlc_stage: source
+  persona: software-producer
+  synopsis: 'Provisional: fuzzing-related projects historically operate on producer-controlled source
+    repositories. Awaiting public docs to confirm the exact source-stage role.'
+  status: needs-review
+  note: Formation-stage project; upstream documentation not yet available.

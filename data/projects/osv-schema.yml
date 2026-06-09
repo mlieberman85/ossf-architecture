@@ -1,37 +1,56 @@
 id: osv-schema
 name: OSV Schema
 upstream_status: sandbox
-summary: A standardized, language-agnostic data format for describing vulnerabilities in open source software, designed for better vulnerability triage.
+summary: A standardized, language-agnostic data format for describing vulnerabilities in open source software,
+  designed for better vulnerability triage.
 sdlc_stages:
-  - value: dependencies
-    status: confirmed
-    sources:
-      - url: https://ossf.github.io/osv-schema/
-        description: Central concern is structured vulnerability data about dependencies.
+- value: dependencies
+  status: confirmed
+  sources:
+  - url: https://ossf.github.io/osv-schema/
+    description: Central concern is structured vulnerability data about dependencies.
 personas:
-  - value: software-consumer
-    status: confirmed
-    sources:
-      - url: https://ossf.github.io/osv-schema/
-        description: Consumers use OSV data to triage vulnerabilities in their dependencies.
-  - value: software-distributor
-    status: confirmed
-    sources:
-      - url: https://ossf.github.io/osv-schema/
-        description: Distributors (registries) publish OSV data about packages they host.
-  - value: software-producer
-    status: needs-review
-    note: Producers may publish OSV records for vulnerabilities in their software; confirm formal persona scope.
+- value: software-consumer
+  status: confirmed
+  sources:
+  - url: https://ossf.github.io/osv-schema/
+    description: Consumers use OSV data to triage vulnerabilities in their dependencies.
+- value: software-distributor
+  status: confirmed
+  sources:
+  - url: https://ossf.github.io/osv-schema/
+    description: Distributors (registries) publish OSV data about packages they host.
+- value: software-producer
+  status: needs-review
+  note: Producers may publish OSV records for vulnerabilities in their software; confirm formal persona
+    scope.
 stewarded_by: vulnerability-disclosures
 stewarded_by_status: confirmed
 sources:
-  - url: https://openssf.org/projects/osv-schema/
-    description: OSSF projects page entry; lists project as sandbox.
-    retrieved: '2026-06-03'
-  - url: https://ossf.github.io/osv-schema/
-    description: Schema specification.
-  - url: https://github.com/ossf/osv-schema
-    description: Project repository.
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
-    retrieved: '2026-06-04'
+- url: https://openssf.org/projects/osv-schema/
+  description: OSSF projects page entry; lists project as sandbox.
+  retrieved: '2026-06-03'
+- url: https://ossf.github.io/osv-schema/
+  description: Schema specification.
+- url: https://github.com/ossf/osv-schema
+  description: Project repository.
+- url: https://github.com/ossf/tac
+  description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: dependencies
+  persona: software-consumer
+  synopsis: Standardises the format of vulnerability data so consumers can ingest advisories from multiple
+    databases (OSV.dev, GHSA, distro feeds) into a single deduplicated view over their dependencies.
+  status: confirmed
+- sdlc_stage: dependencies
+  persona: software-distributor
+  synopsis: Package registries (npm, PyPI, distros) publish vulnerability information in OSV format so
+    downstream consumers can consume it without per-source adapters.
+  status: confirmed
+- sdlc_stage: dependencies
+  persona: software-producer
+  synopsis: Producers publish OSV records (often via their security advisory in the source repo) so downstream
+    consumers see a vulnerability in a standard shape.
+  status: needs-review
+  note: Producer-side publishing is a real flow; confirm specific upstream framing.

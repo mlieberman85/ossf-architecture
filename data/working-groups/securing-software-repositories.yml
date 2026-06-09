@@ -1,29 +1,56 @@
 id: securing-software-repositories
 name: Securing Software Repositories
 type: working-group
-summary: Aligns on the tools and technologies to strengthen and secure software repositories (package registries and source repositories).
+summary: Aligns on the tools and technologies to strengthen and secure software repositories (package
+  registries and source repositories).
 sdlc_stages:
-  - value: distribution
-    status: confirmed
-    sources:
-      - url: https://openssf.org/community/openssf-working-groups/
-        description: WG scope explicitly targets software repositories (the distribution layer).
-  - value: source
-    status: needs-review
-    note: Source repositories also fall under this WG's remit per the OSSF page; confirm explicit stage scoping.
-personas:
-  - value: software-distributor
-    status: confirmed
-    sources:
-      - url: https://openssf.org/community/openssf-working-groups/
-        description: Primarily targets package and source repositories (distributors).
-  - value: software-producer
-    status: needs-review
-    note: Producers benefit indirectly via more-secure registries hosting their packages; confirm formal persona scope.
-sources:
+- value: distribution
+  status: confirmed
+  sources:
   - url: https://openssf.org/community/openssf-working-groups/
-    description: Working group landing page lists Securing Software Repositories as an active WG.
-    retrieved: '2026-06-04'
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README enumerates this WG and its stewarded projects (Package Analysis, Repository Service for TUF, Malicious Packages).
-    retrieved: '2026-06-04'
+    description: WG scope explicitly targets software repositories (the distribution layer).
+- value: source
+  status: needs-review
+  note: Source repositories also fall under this WG's remit per the OSSF page; confirm explicit stage
+    scoping.
+personas:
+- value: software-distributor
+  status: confirmed
+  sources:
+  - url: https://openssf.org/community/openssf-working-groups/
+    description: Primarily targets package and source repositories (distributors).
+- value: software-producer
+  status: needs-review
+  note: Producers benefit indirectly via more-secure registries hosting their packages; confirm formal
+    persona scope.
+sources:
+- url: https://openssf.org/community/openssf-working-groups/
+  description: Working group landing page lists Securing Software Repositories as an active WG.
+  retrieved: '2026-06-04'
+- url: https://github.com/ossf/tac
+  description: ossf/tac README enumerates this WG and its stewarded projects (Package Analysis, Repository
+    Service for TUF, Malicious Packages).
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: distribution
+  persona: software-distributor
+  synopsis: 'Directly works with registry operators (npm, PyPI, RubyGems, distros) on the controls they
+    implement: 2FA, signing acceptance, dependency-confusion defences.'
+  status: confirmed
+- sdlc_stage: distribution
+  persona: software-producer
+  synopsis: 'Producers benefit from registry-side controls: their published packages live in a more defended
+    distribution channel.'
+  status: needs-review
+  note: Producer-side benefit is indirect; framing is downstream of the WG's distributor focus.
+- sdlc_stage: source
+  persona: software-distributor
+  synopsis: Source-forge operators (GitHub, GitLab, Codeberg) participate in the WG when source-side repository
+    security is the locus.
+  status: confirmed
+- sdlc_stage: source
+  persona: software-producer
+  synopsis: Producers see source-forge improvements (e.g., signed commits, ref protection) emerge from
+    WG-led work.
+  status: needs-review
+  note: Producer-side benefit is downstream of the source-forge focus.

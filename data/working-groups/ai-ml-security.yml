@@ -1,34 +1,68 @@
 id: ai-ml-security
 name: AI/ML Security
 type: working-group
-summary: Addresses security considerations for artificial intelligence and machine learning systems ("security for AI") and the use of AI to improve security of other products ("AI for security").
+summary: Addresses security considerations for artificial intelligence and machine learning systems ("security
+  for AI") and the use of AI to improve security of other products ("AI for security").
 sdlc_stages:
-  - value: build
-    status: confirmed
-    sources:
-      - url: https://openssf.org/community/openssf-working-groups/
-        description: Scope statement covers signing and verification of ML model artifacts (build/release).
-  - value: distribution
-    status: needs-review
-    note: AI-model distribution practices overlap with general distribution; confirm explicit WG scoping.
-  - value: consumer
-    status: needs-review
-    note: AI-consumer verification flows are within scope; confirm explicit WG framing.
-personas:
-  - value: software-producer
-    status: confirmed
-    sources:
-      - url: https://openssf.org/community/openssf-working-groups/
-        description: Targets ML/AI producers.
-  - value: software-consumer
-    status: confirmed
-    sources:
-      - url: https://openssf.org/community/openssf-working-groups/
-        description: Targets ML/AI consumers (verifiers).
-sources:
+- value: build
+  status: confirmed
+  sources:
   - url: https://openssf.org/community/openssf-working-groups/
-    description: Working group landing page lists AI/ML Security as an active WG.
-    retrieved: '2026-06-04'
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README enumerates AI/ML Security WG and its stewarded projects.
-    retrieved: '2026-06-04'
+    description: Scope statement covers signing and verification of ML model artifacts (build/release).
+- value: distribution
+  status: needs-review
+  note: AI-model distribution practices overlap with general distribution; confirm explicit WG scoping.
+- value: consumer
+  status: needs-review
+  note: AI-consumer verification flows are within scope; confirm explicit WG framing.
+personas:
+- value: software-producer
+  status: confirmed
+  sources:
+  - url: https://openssf.org/community/openssf-working-groups/
+    description: Targets ML/AI producers.
+- value: software-consumer
+  status: confirmed
+  sources:
+  - url: https://openssf.org/community/openssf-working-groups/
+    description: Targets ML/AI consumers (verifiers).
+sources:
+- url: https://openssf.org/community/openssf-working-groups/
+  description: Working group landing page lists AI/ML Security as an active WG.
+  retrieved: '2026-06-04'
+- url: https://github.com/ossf/tac
+  description: ossf/tac README enumerates AI/ML Security WG and its stewarded projects.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: build
+  persona: software-consumer
+  synopsis: Some ML consumers run derivative builds; the WG's tooling carries forward to them.
+  status: needs-review
+  note: Consumer-as-producer pattern; confirm scope.
+- sdlc_stage: build
+  persona: software-producer
+  synopsis: Coordinates standards and tooling — model signing, attestations, supply-chain hygiene — that
+    ML producers run at training/packaging time.
+  status: confirmed
+- sdlc_stage: consumer
+  persona: software-consumer
+  synopsis: Consumers apply WG runtime-security guidance when deploying ML systems.
+  status: needs-review
+  note: Consumer-runtime focus partially documented; confirm scope.
+- sdlc_stage: consumer
+  persona: software-producer
+  synopsis: Producers re-evaluate model-runtime security (e.g., prompt injection, adversarial inputs)
+    per WG guidance.
+  status: needs-review
+  note: Consumer-runtime focus partially documented; confirm scope.
+- sdlc_stage: distribution
+  persona: software-consumer
+  synopsis: Consumers verify ML signatures and provenance at fetch time using WG-coordinated tooling.
+  status: needs-review
+  note: Same caveat as distribution × producer.
+- sdlc_stage: distribution
+  persona: software-producer
+  synopsis: Coordinates how signed ML artefacts move through model hubs and registries, mirroring the
+    supply-chain stories on the non-ML side.
+  status: needs-review
+  note: Distribution-stage WG focus is implicit in the AI/ML supply chain story; confirm explicit framing.

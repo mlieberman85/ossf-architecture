@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OSSF Architecture Explorer</title>
+<meta name="description" content="Interactive map of OpenSSF projects and working groups across the SDLC and persona axes." />
+<meta name="audiences" content="end-user community tac governing-board" />
+<link rel="stylesheet" href="style.css" />
+<noscript>
+<meta http-equiv="refresh" content="0; url=no-js.html" />
+</noscript>
+</head>
+<body>
+<header class="site-header">
+<h1>OSSF Architecture Explorer</h1>
+<p class="lead">
+Switch between personas to see how OpenSSF projects and working groups
+align across the supply-chain lifecycle. Click a record's <em>cell
+entry</em> to read how that initiative addresses that specific
+<em>(stage, persona)</em> intersection. Click a record's <em>name</em>
+to open its full detail view.
+</p>
+</header>
+
+<nav aria-label="Persona" class="persona-switcher">
+<span class="persona-label" id="persona-label">Persona:</span>
+<button type="button" class="persona-button" data-persona="software-producer" aria-pressed="false">Producer</button>
+<button type="button" class="persona-button" data-persona="software-distributor" aria-pressed="false">Distributor</button>
+<button type="button" class="persona-button" data-persona="software-consumer" aria-pressed="false">Consumer</button>
+<button type="button" class="persona-button" data-persona="other" aria-pressed="false">Other</button>
+</nav>
+
+<main id="columns" aria-labelledby="persona-label" aria-live="polite">
+<!-- Six SDLC-stage columns are rendered into here by script.js after data.json loads. -->
+<p class="loading">Loading corpus…</p>
+</main>
+
+<dialog id="record-detail" aria-label="Record detail">
+<!-- script.js populates this dialog when a record name is clicked. -->
+</dialog>
+
+<footer class="site-footer">
+<p>
+Generated from the YAML records under <code>data/</code>; the architecture's principles live in
+<a href="../../../.specify/memory/constitution.md">the project constitution</a>.
+Static views: <a href="../pillars/secure-production.svg">Production</a> ·
+<a href="../pillars/secure-distribution.svg">Distribution</a> ·
+<a href="../pillars/secure-consumption.svg">Consumption</a> ·
+<a href="../pillars/stewardship.svg">Stewardship</a> ·
+<a href="../slsa_threats.svg">SLSA threats</a> ·
+<a href="../overview.md">Overview</a> ·
+<a href="../tac_summary.md">TAC summary</a>.
+</p>
+</footer>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

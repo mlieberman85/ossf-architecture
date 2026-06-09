@@ -1,36 +1,69 @@
 id: supply-chain-integrity
 name: Supply Chain Integrity
 type: working-group
-summary: Helps people understand and make decisions on the provenance of the code they maintain, produce, and use.
+summary: Helps people understand and make decisions on the provenance of the code they maintain, produce,
+  and use.
 sdlc_stages:
-  - value: build
-    status: confirmed
-    sources:
-      - url: https://openssf.org/community/openssf-working-groups/
-        description: Provenance generation is build-stage; SLSA is the canonical example.
-  - value: distribution
-    status: confirmed
-    sources:
-      - url: https://github.com/ossf/tac
-        description: Stewarded projects (SLSA, Zarf, S2C2F) span build and distribution.
-  - value: consumer
-    status: needs-review
-    note: Consumer-side provenance verification is in scope per stewarded projects; confirm explicit WG framing.
-personas:
-  - value: software-producer
-    status: confirmed
-    sources:
-      - url: https://openssf.org/community/openssf-working-groups/
-        description: Producers generate provenance for what they ship.
-  - value: software-consumer
-    status: confirmed
-    sources:
-      - url: https://openssf.org/community/openssf-working-groups/
-        description: Consumers verify provenance.
-sources:
+- value: build
+  status: confirmed
+  sources:
   - url: https://openssf.org/community/openssf-working-groups/
-    description: Working group landing page lists Supply Chain Integrity as an active WG.
-    retrieved: '2026-06-04'
+    description: Provenance generation is build-stage; SLSA is the canonical example.
+- value: distribution
+  status: confirmed
+  sources:
   - url: https://github.com/ossf/tac
-    description: ossf/tac README enumerates this WG and its stewarded projects (SLSA, GUAC, gittuf, Zarf, S2C2F).
-    retrieved: '2026-06-04'
+    description: Stewarded projects (SLSA, Zarf, S2C2F) span build and distribution.
+- value: consumer
+  status: needs-review
+  note: Consumer-side provenance verification is in scope per stewarded projects; confirm explicit WG
+    framing.
+personas:
+- value: software-producer
+  status: confirmed
+  sources:
+  - url: https://openssf.org/community/openssf-working-groups/
+    description: Producers generate provenance for what they ship.
+- value: software-consumer
+  status: confirmed
+  sources:
+  - url: https://openssf.org/community/openssf-working-groups/
+    description: Consumers verify provenance.
+sources:
+- url: https://openssf.org/community/openssf-working-groups/
+  description: Working group landing page lists Supply Chain Integrity as an active WG.
+  retrieved: '2026-06-04'
+- url: https://github.com/ossf/tac
+  description: ossf/tac README enumerates this WG and its stewarded projects (SLSA, GUAC, gittuf, Zarf,
+    S2C2F).
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: build
+  persona: software-consumer
+  synopsis: Consumers ingest the build-stage provenance the WG's projects emit, completing the verification
+    loop SLSA defines.
+  status: confirmed
+- sdlc_stage: build
+  persona: software-producer
+  synopsis: Stewards SLSA, GUAC, gittuf, Zarf, S2C2F — producer-side controls that bind builds to verifiable
+    provenance and source.
+  status: confirmed
+- sdlc_stage: consumer
+  persona: software-consumer
+  synopsis: Consumers verify provenance at install or use time before trusting the artefact.
+  status: needs-review
+  note: Consumer-stage tag is a flow observation; confirm framing.
+- sdlc_stage: consumer
+  persona: software-producer
+  synopsis: Producers re-verify provenance during release rehearsals.
+  status: needs-review
+  note: Consumer-stage tag is a flow observation; confirm scope.
+- sdlc_stage: distribution
+  persona: software-consumer
+  synopsis: Consumers fetch provenance via distribution channels and verify it before install.
+  status: confirmed
+- sdlc_stage: distribution
+  persona: software-producer
+  synopsis: Provenance and attestations have to travel through distribution channels; the WG's work covers
+    that handoff.
+  status: confirmed

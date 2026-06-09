@@ -1,34 +1,46 @@
 id: repository-service-for-tuf
 name: Repository Service for TUF
 aliases:
-  - RSTUF
+- RSTUF
 upstream_status: incubating
-summary: A service implementation of The Update Framework (TUF) that secures content downloads from tampering between a repository and its clients.
+summary: A service implementation of The Update Framework (TUF) that secures content downloads from tampering
+  between a repository and its clients.
 sdlc_stages:
-  - value: distribution
-    status: confirmed
-    sources:
-      - url: https://repository-service-tuf.readthedocs.io/
-        description: RSTUF sits at the distribution layer, protecting artifact transit between repo and client.
+- value: distribution
+  status: confirmed
+  sources:
+  - url: https://repository-service-tuf.readthedocs.io/
+    description: RSTUF sits at the distribution layer, protecting artifact transit between repo and client.
 personas:
-  - value: software-distributor
-    status: confirmed
-    sources:
-      - url: https://repository-service-tuf.readthedocs.io/
-        description: Distributors run RSTUF to protect what they serve.
-  - value: software-consumer
-    status: confirmed
-    sources:
-      - url: https://repository-service-tuf.readthedocs.io/
-        description: Consumers benefit via tamper-resistant downloads.
+- value: software-distributor
+  status: confirmed
+  sources:
+  - url: https://repository-service-tuf.readthedocs.io/
+    description: Distributors run RSTUF to protect what they serve.
+- value: software-consumer
+  status: confirmed
+  sources:
+  - url: https://repository-service-tuf.readthedocs.io/
+    description: Consumers benefit via tamper-resistant downloads.
 stewarded_by: securing-software-repositories
 stewarded_by_status: confirmed
 sources:
-  - url: https://openssf.org/projects/repository-service-for-tuf/
-    description: OSSF projects page entry; lists project as incubating.
-    retrieved: '2026-06-03'
-  - url: https://repository-service-tuf.readthedocs.io/
-    description: Project documentation.
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
-    retrieved: '2026-06-04'
+- url: https://openssf.org/projects/repository-service-for-tuf/
+  description: OSSF projects page entry; lists project as incubating.
+  retrieved: '2026-06-03'
+- url: https://repository-service-tuf.readthedocs.io/
+  description: Project documentation.
+- url: https://github.com/ossf/tac
+  description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: distribution
+  persona: software-consumer
+  synopsis: Consumers' TUF clients verify RSTUF metadata before accepting an artefact, defending against
+    compromised registries and downgrade attacks.
+  status: confirmed
+- sdlc_stage: distribution
+  persona: software-distributor
+  synopsis: Registries and mirrors run RSTUF to add TUF-style signed metadata over the artefacts they
+    serve, so downstream clients can detect tampering between the registry and themselves.
+  status: confirmed
