@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OSSF Architecture Explorer — JavaScript required</title>
+<meta name="audiences" content="end-user community tac governing-board" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header">
+<h1>OSSF Architecture Explorer</h1>
+<p class="lead">
+The interactive view requires JavaScript. The static artefacts below
+cover the same data in non-interactive form.
+</p>
+</header>
+
+<main class="no-js-main">
+<section>
+<h2>Static per-persona views (SVG)</h2>
+<p>One diagram per persona — the same content the interactive explorer renders, rendered server-side.</p>
+<ul>
+<li><a href="../pillars/secure-production.svg"><strong>Secure Production</strong></a> &nbsp;·&nbsp; persona-axis value <code>software-producer</code></li>
+<li><a href="../pillars/secure-distribution.svg"><strong>Secure Distribution</strong></a> &nbsp;·&nbsp; persona-axis value <code>software-distributor</code></li>
+<li><a href="../pillars/secure-consumption.svg"><strong>Secure Consumption</strong></a> &nbsp;·&nbsp; persona-axis value <code>software-consumer</code></li>
+<li><a href="../pillars/stewardship.svg"><strong>Stewardship</strong></a> &nbsp;·&nbsp; persona-axis value <code>other</code></li>
+</ul>
+</section>
+
+<section>
+<h2>SLSA-aligned threats diagram (SVG)</h2>
+<p><a href="../slsa_threats.svg"><strong>SLSA v1.2 threats × OSSF coverage</strong></a> &nbsp;·&nbsp; every SLSA v1.2 supply-chain threat overlaid with the OSSF projects and working groups that mitigate it.</p>
+</section>
+
+<section>
+<h2>Markdown documents</h2>
+<ul>
+<li><a href="../overview.md"><strong>End-user / community OSSF tooling overview</strong></a> &nbsp;·&nbsp; every project listed with both axis placements and stewardship</li>
+<li><a href="../tac_summary.md"><strong>TAC / Governing-Board coverage and review-debt summary</strong></a> &nbsp;·&nbsp; maturity counts, axis coverage, full needs-review backlog</li>
+</ul>
+</section>
+
+<section>
+<h2>To use the interactive explorer</h2>
+<p>Enable JavaScript in your browser and reload <a href="index.html"><code>index.html</code></a>.</p>
+</section>
+</main>
+
+<footer class="site-footer">
+<p>
+Generated from the YAML records under <code>data/</code>. The architecture's principles live in
+<a href="../../../.specify/memory/constitution.md">the project constitution</a>.
+</p>
+</footer>
+</body>
+</html>
