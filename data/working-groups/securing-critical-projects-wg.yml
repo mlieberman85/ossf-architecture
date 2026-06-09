@@ -1,21 +1,38 @@
 id: securing-critical-projects-wg
 name: Securing Critical Projects
 type: working-group
-summary: Worked on identifying and supporting OSS projects critical to broad ecosystem security. Now archived; its concerns are absorbed by other working groups.
+summary: Worked on identifying and supporting OSS projects critical to broad ecosystem security. Now archived;
+  its concerns are absorbed by other working groups.
 sdlc_stages:
-  - value: producer
-    status: needs-review
-    note: Historical scope spanned producer-side support for critical projects; confirm if the archived WG had a more specific stage focus before sunset.
+- value: producer
+  status: needs-review
+  note: Historical scope spanned producer-side support for critical projects; confirm if the archived
+    WG had a more specific stage focus before sunset.
 personas:
-  - value: software-producer
-    status: confirmed
-    sources:
-      - url: https://github.com/ossf/tac
-        description: ossf/tac README lists this WG as archived; its scope was producer-side critical project support.
-  - value: other
-    status: needs-review
-    note: Funding/policy aspects may have been in scope (e.g., Alpha-Omega coordination); confirm with historical charter.
-sources:
+- value: software-producer
+  status: confirmed
+  sources:
   - url: https://github.com/ossf/tac
-    description: ossf/tac README enumerates Securing Critical Projects as an archived WG.
-    retrieved: '2026-06-04'
+    description: ossf/tac README lists this WG as archived; its scope was producer-side critical project
+      support.
+- value: other
+  status: needs-review
+  note: Funding/policy aspects may have been in scope (e.g., Alpha-Omega coordination); confirm with historical
+    charter.
+sources:
+- url: https://github.com/ossf/tac
+  description: ossf/tac README enumerates Securing Critical Projects as an archived WG.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: producer
+  persona: other
+  synopsis: Worked with funders and policy bodies (Alpha-Omega, governments) to direct support toward
+    critical-project producers.
+  status: needs-review
+  note: Archived WG; placement is historical context.
+- sdlc_stage: producer
+  persona: software-producer
+  synopsis: Historically supported producer-side hardening for the most critical OSS dependencies — funding,
+    audits, maintainer support. Now archived; concerns absorbed by other WGs.
+  status: needs-review
+  note: Archived WG; placement is historical context.

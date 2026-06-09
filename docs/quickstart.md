@@ -139,7 +139,7 @@ id is mistyped, or the WG record doesn't exist yet (add it under
 
 ## Generating outputs
 
-The repo includes a generator that turns the curated data into seven
+The repo includes a generator that turns the curated data into twelve
 audience-targeted artefacts under [`docs/generated/`](./generated/):
 
 ```bash
@@ -158,6 +158,20 @@ The committed outputs are:
 | `docs/generated/pillars/secure-distribution.svg` | all four | `software-distributor` persona transpose |
 | `docs/generated/pillars/secure-consumption.svg` | all four | `software-consumer` persona transpose |
 | `docs/generated/pillars/stewardship.svg` | all four | `other` persona transpose |
+| `docs/generated/site/index.html` (+ `style.css`, `script.js`, `data.json`, `no-js.html`) | all four | Interactive explorer — persona switcher + per-cell synopses + record-detail view |
+
+### Open the interactive explorer
+
+```bash
+cd docs/generated/site
+python -m http.server 8000
+# then open http://localhost:8000 in any modern browser
+```
+
+A reader who lands without JavaScript is redirected to
+`docs/generated/site/no-js.html`, which links to the static
+per-persona pillar SVGs and the Markdown outputs above (per feature
+003 FR-016).
 
 After any change to `data/`, `scripts/generators/`, or
 `scripts/templates/`, you MUST run `make generate` and commit the

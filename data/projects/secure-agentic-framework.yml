@@ -1,24 +1,38 @@
 id: secure-agentic-framework
 name: Secure Agentic Framework
 upstream_status: unknown
-summary: An OSSF project approved by the TAC and currently in LF legal formation; public documentation is not yet available, so scope and classification are provisional.
+summary: An OSSF project approved by the TAC and currently in LF legal formation; public documentation
+  is not yet available, so scope and classification are provisional.
 sdlc_stages:
-  - value: producer
-    status: needs-review
-    note: Provisional; "agentic framework" naming suggests developer/producer tooling (likely AI-assisted). Awaiting public docs.
+- value: producer
+  status: needs-review
+  note: Provisional; "agentic framework" naming suggests developer/producer tooling (likely AI-assisted).
+    Awaiting public docs.
 personas:
-  - value: software-producer
-    status: needs-review
-    note: Provisional; agentic-AI security tooling typically targets producers. Awaiting public docs.
-  - value: other
-    status: needs-review
-    note: Governance/policy aspects may apply if the framework addresses AI safety; awaiting public docs.
+- value: software-producer
+  status: needs-review
+  note: Provisional; agentic-AI security tooling typically targets producers. Awaiting public docs.
+- value: other
+  status: needs-review
+  note: Governance/policy aspects may apply if the framework addresses AI safety; awaiting public docs.
 stewarded_by: ai-ml-security
 stewarded_by_status: confirmed
 sources:
-  - url: https://docs.google.com/document/d/1OxjsWHO2v8SfzG4KkqyJEAy8yn1GA1yjgN7QCm6q85Q/edit
-    description: Architecture meeting notes (2026-06-02) record TAC approval and ongoing LF legal formation.
-    retrieved: '2026-06-03'
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
-    retrieved: '2026-06-04'
+- url: https://docs.google.com/document/d/1OxjsWHO2v8SfzG4KkqyJEAy8yn1GA1yjgN7QCm6q85Q/edit
+  description: Architecture meeting notes (2026-06-02) record TAC approval and ongoing LF legal formation.
+  retrieved: '2026-06-03'
+- url: https://github.com/ossf/tac
+  description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: producer
+  persona: other
+  synopsis: 'Provisional: AI safety and governance teams may use the framework as a policy/audit surface.'
+  status: needs-review
+  note: Formation-stage project; upstream documentation not yet available.
+- sdlc_stage: producer
+  persona: software-producer
+  synopsis: 'Provisional: agentic-AI security tooling typically targets producers integrating AI agents
+    into developer workflows. Awaiting public docs to refine.'
+  status: needs-review
+  note: Formation-stage project; upstream documentation not yet available.

@@ -1,30 +1,44 @@
 id: criticality-score
 name: Criticality Score
 upstream_status: sandbox
-summary: Computes a criticality score for open source projects based on signals such as contributor count, dependents, and update cadence to identify projects that warrant prioritized attention.
+summary: Computes a criticality score for open source projects based on signals such as contributor count,
+  dependents, and update cadence to identify projects that warrant prioritized attention.
 sdlc_stages:
-  - value: dependencies
-    status: confirmed
-    sources:
-      - url: https://github.com/ossf/criticality_score
-        description: Central concern is identifying critical dependencies in the ecosystem.
+- value: dependencies
+  status: confirmed
+  sources:
+  - url: https://github.com/ossf/criticality_score
+    description: Central concern is identifying critical dependencies in the ecosystem.
 personas:
-  - value: software-consumer
-    status: confirmed
-    sources:
-      - url: https://github.com/ossf/criticality_score
-        description: Consumers and ecosystem stewards use scores to prioritize attention.
-  - value: other
-    status: needs-review
-    note: Funders and policy orgs reportedly use criticality scores to direct support; confirm with upstream documentation.
+- value: software-consumer
+  status: confirmed
+  sources:
+  - url: https://github.com/ossf/criticality_score
+    description: Consumers and ecosystem stewards use scores to prioritize attention.
+- value: other
+  status: needs-review
+  note: Funders and policy orgs reportedly use criticality scores to direct support; confirm with upstream
+    documentation.
 stewarded_by: vulnerability-disclosures
 stewarded_by_status: confirmed
 sources:
-  - url: https://openssf.org/projects/criticality-score/
-    description: OSSF projects page entry; lists project as sandbox.
-    retrieved: '2026-06-03'
-  - url: https://github.com/ossf/criticality_score
-    description: Project repository.
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
-    retrieved: '2026-06-04'
+- url: https://openssf.org/projects/criticality-score/
+  description: OSSF projects page entry; lists project as sandbox.
+  retrieved: '2026-06-03'
+- url: https://github.com/ossf/criticality_score
+  description: Project repository.
+- url: https://github.com/ossf/tac
+  description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: dependencies
+  persona: other
+  synopsis: Funders and policy bodies use criticality scores to direct support to projects whose compromise
+    would have outsized impact.
+  status: needs-review
+  note: Funder / policy framing is documented in Alpha-Omega material; confirm direct upstream statement.
+- sdlc_stage: dependencies
+  persona: software-consumer
+  synopsis: Identifies the most critical OSS dependencies in an ecosystem (by influence and downstream
+    reach) so consumers can prioritise auditing, monitoring, and Alpha-Omega-style investment.
+  status: confirmed

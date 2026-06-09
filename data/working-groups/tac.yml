@@ -1,24 +1,32 @@
 id: tac
 name: OpenSSF Technical Advisory Council
 aliases:
-  - TAC
-  - OpenSSF TAC
+- TAC
+- OpenSSF TAC
 type: committee
-summary: Offers technical guidance to the OpenSSF and manages technical-initiative funding; approves projects entering the OSSF and oversees the lifecycle of working groups and projects.
+summary: Offers technical guidance to the OpenSSF and manages technical-initiative funding; approves projects
+  entering the OSSF and oversees the lifecycle of working groups and projects.
 sdlc_stages:
-  - value: producer
-    status: needs-review
-    note: TAC's primary role is governance of producer-side initiatives; confirm whether a broader SDLC placement is preferred.
+- value: producer
+  status: needs-review
+  note: TAC's primary role is governance of producer-side initiatives; confirm whether a broader SDLC
+    placement is preferred.
 personas:
-  - value: other
-    status: confirmed
-    sources:
-      - url: https://openssf.org/about/tac/
-        description: TAC's role is governance and technical oversight, fitting the `other` persona.
-sources:
+- value: other
+  status: confirmed
+  sources:
   - url: https://openssf.org/about/tac/
-    description: OpenSSF TAC landing page; defines TAC's role and membership.
-    retrieved: '2026-06-04'
-  - url: https://github.com/ossf/tac
-    description: TAC governance repository; project formation, WG charters, decision records.
-    retrieved: '2026-06-04'
+    description: TAC's role is governance and technical oversight, fitting the `other` persona.
+sources:
+- url: https://openssf.org/about/tac/
+  description: OpenSSF TAC landing page; defines TAC's role and membership.
+  retrieved: '2026-06-04'
+- url: https://github.com/ossf/tac
+  description: TAC governance repository; project formation, WG charters, decision records.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: producer
+  persona: other
+  synopsis: 'Provides technical oversight for the OpenSSF as a whole: project lifecycle approval, working-group
+    charters, technical funding allocation, conflict resolution.'
+  status: confirmed

@@ -1,37 +1,62 @@
 id: osps-baseline
 name: OSPS Baseline
 aliases:
-  - Open Source Project Security Baseline
+- Open Source Project Security Baseline
 upstream_status: incubating
-summary: A set of minimum security requirements for open source projects, aligned with international frameworks and standards.
+summary: A set of minimum security requirements for open source projects, aligned with international frameworks
+  and standards.
 sdlc_stages:
-  - value: source
-    status: confirmed
-    sources:
-      - url: https://baseline.openssf.org/
-        description: Baseline requirements primarily target source-repository hygiene and project governance.
-  - value: producer
-    status: confirmed
-    sources:
-      - url: https://baseline.openssf.org/
-        description: Targets maintainers and producers; sets the floor for what a project should do.
+- value: source
+  status: confirmed
+  sources:
+  - url: https://baseline.openssf.org/
+    description: Baseline requirements primarily target source-repository hygiene and project governance.
+- value: producer
+  status: confirmed
+  sources:
+  - url: https://baseline.openssf.org/
+    description: Targets maintainers and producers; sets the floor for what a project should do.
 personas:
-  - value: software-producer
-    status: confirmed
-    sources:
-      - url: https://baseline.openssf.org/
-        description: Maintainers adopt the baseline as a self-assessment and roadmap.
-  - value: other
-    status: needs-review
-    note: Compliance/risk reviewers may treat the baseline as a checklist; confirm formal persona scope.
+- value: software-producer
+  status: confirmed
+  sources:
+  - url: https://baseline.openssf.org/
+    description: Maintainers adopt the baseline as a self-assessment and roadmap.
+- value: other
+  status: needs-review
+  note: Compliance/risk reviewers may treat the baseline as a checklist; confirm formal persona scope.
 stewarded_by: orbit
 stewarded_by_status: confirmed
 sources:
-  - url: https://openssf.org/projects/osps-baseline/
-    description: OSSF projects page entry; lists project as incubating.
-    retrieved: '2026-06-03'
-  - url: https://baseline.openssf.org/
-    description: Project home.
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
-    retrieved: '2026-06-04'
+- url: https://openssf.org/projects/osps-baseline/
+  description: OSSF projects page entry; lists project as incubating.
+  retrieved: '2026-06-03'
+- url: https://baseline.openssf.org/
+  description: Project home.
+- url: https://github.com/ossf/tac
+  description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: producer
+  persona: other
+  synopsis: Compliance and governance reviewers use the Baseline as an audit checklist when scoring producer-side
+    practices.
+  status: needs-review
+  note: Compliance/audit use pattern is documented in ORBIT material; confirm specific framing.
+- sdlc_stage: producer
+  persona: software-producer
+  synopsis: Defines the minimum set of practices an OSS project's maintainers MUST adopt on their development
+    environment and project setup (account hygiene, signing, secret handling, supported toolchain). Acts
+    as the producer-stage 'floor'.
+  status: confirmed
+- sdlc_stage: source
+  persona: other
+  synopsis: Compliance and governance reviewers map repo-level evidence to specific Baseline criteria
+    when grading a project.
+  status: needs-review
+  note: Same caveat as producer × other; confirm with the ORBIT WG.
+- sdlc_stage: source
+  persona: software-producer
+  synopsis: Baseline requirements that anchor at the repository — branch protection, signed commits, vulnerability
+    disclosure metadata, contribution policies — live here and are graded by ORBIT-aligned tooling.
+  status: confirmed

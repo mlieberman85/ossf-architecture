@@ -25,3 +25,10 @@ sources:
 - url: https://openssf.org/projects/oss-crs/
   description: OSSF projects page entry; lists project as sandbox.
   retrieved: '2026-06-03'
+cell_synopses:
+- sdlc_stage: source
+  persona: software-producer
+  synopsis: OSS-CRS uses LLM-based reasoning to find and propose fixes for bugs in open source code, operating
+    directly on the producer's source repository.
+  status: needs-review
+  note: Sandbox-stage project; framing is in flux as the framework matures.

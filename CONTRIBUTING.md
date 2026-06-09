@@ -166,6 +166,41 @@ appears on a pillar if and only if its `personas` array includes the
 pillar's corresponding persona-axis value. There are no curator
 overrides or keyword heuristics.
 
+### Adding or editing a `cell_synopses` entry
+
+Per-cell synopses describe how a record applies to one specific
+(SDLC stage, persona) intersection. The interactive explorer (feature
+003) renders them on cell expand. Each entry MUST anchor to a cell
+the record actually inhabits (FR-007); the lint rejects mismatches.
+
+1. Open `data/projects/<id>.yml` or `data/working-groups/<id>.yml`.
+2. Confirm the record's `sdlc_stages` includes the stage you want to
+   add a synopsis for, and its `personas` includes the persona.
+3. Append (or create) the `cell_synopses` array:
+   ```yaml
+   cell_synopses:
+     - sdlc_stage: build
+       persona: software-producer
+       synopsis: >-
+         How this record applies to the build × software-producer cell,
+         in one to three sentences. Plain text; the site renders it as
+         a paragraph.
+       status: confirmed
+       sources:
+         - url: <upstream URL substantiating the synopsis>
+           description: <short description>
+   ```
+4. `make validate` — lint rejects:
+   - Entries whose `(sdlc_stage, persona)` is not in the record's own
+     axes (FR-007).
+   - Two entries with the same `(sdlc_stage, persona)` on one record.
+   - `status: needs-review` entries without a `note`.
+5. `make generate` — the explorer picks up the new synopsis on next
+   page open.
+6. `make verify-generated` — commit the data edit and the
+   regenerated `docs/generated/site/data.json` (the only site file
+   that changes when synopses change) in the same PR.
+
 ## What goes in a PR description
 
 - One-sentence summary of what the PR changes (which records, which

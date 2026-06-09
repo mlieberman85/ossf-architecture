@@ -1,48 +1,98 @@
 id: sigstore
 name: Sigstore
 upstream_status: graduated
-summary: A standard and toolchain for signing, verifying, and protecting software artifacts using keyless signing backed by transparency logs.
+summary: A standard and toolchain for signing, verifying, and protecting software artifacts using keyless
+  signing backed by transparency logs.
 sdlc_stages:
-  - value: build
-    status: confirmed
-    sources:
-      - url: https://www.sigstore.dev/
-        description: Signs build outputs (artifacts) as part of the build/release pipeline.
-  - value: distribution
-    status: confirmed
-    sources:
-      - url: https://www.sigstore.dev/
-        description: Signatures travel with the artifact through distribution channels.
-  - value: consumer
-    status: needs-review
-    note: Sigstore's verification flows are exercised by consumers at install time; confirm with upstream verification docs.
+- value: build
+  status: confirmed
+  sources:
+  - url: https://www.sigstore.dev/
+    description: Signs build outputs (artifacts) as part of the build/release pipeline.
+- value: distribution
+  status: confirmed
+  sources:
+  - url: https://www.sigstore.dev/
+    description: Signatures travel with the artifact through distribution channels.
+- value: consumer
+  status: needs-review
+  note: Sigstore's verification flows are exercised by consumers at install time; confirm with upstream
+    verification docs.
 personas:
-  - value: software-producer
-    status: confirmed
-    sources:
-      - url: https://www.sigstore.dev/
-        description: Producers use cosign/fulcio/rekor to sign their releases.
-  - value: software-distributor
-    status: confirmed
-    sources:
-      - url: https://www.sigstore.dev/
-        description: Distributors (registries, package managers) integrate verification.
-  - value: software-consumer
-    status: confirmed
-    sources:
-      - url: https://www.sigstore.dev/
-        description: Consumers verify artifacts at install/use time.
+- value: software-producer
+  status: confirmed
+  sources:
+  - url: https://www.sigstore.dev/
+    description: Producers use cosign/fulcio/rekor to sign their releases.
+- value: software-distributor
+  status: confirmed
+  sources:
+  - url: https://www.sigstore.dev/
+    description: Distributors (registries, package managers) integrate verification.
+- value: software-consumer
+  status: confirmed
+  sources:
+  - url: https://www.sigstore.dev/
+    description: Consumers verify artifacts at install/use time.
 stewarded_by: tac
 stewarded_by_status: confirmed
 sources:
-  - url: https://openssf.org/projects/sigstore/
-    description: OSSF projects page entry; lists project as graduated.
-    retrieved: '2026-06-03'
-  - url: https://www.sigstore.dev/
-
-    description: Project home.
-  - url: https://github.com/sigstore
-    description: GitHub organization.
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
-    retrieved: '2026-06-04'
+- url: https://openssf.org/projects/sigstore/
+  description: OSSF projects page entry; lists project as graduated.
+  retrieved: '2026-06-03'
+- url: https://www.sigstore.dev/
+  description: Project home.
+- url: https://github.com/sigstore
+  description: GitHub organization.
+- url: https://github.com/ossf/tac
+  description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: build
+  persona: software-consumer
+  synopsis: Some consumers run reproducer builds to cross-check Sigstore-signed artefacts; this is a niche
+    flow.
+  status: needs-review
+  note: Not the central consumer-facing pattern; confirm if this should be tagged at all.
+- sdlc_stage: build
+  persona: software-distributor
+  synopsis: Distributors with their own CI may operate Sigstore infrastructure to sign artefacts they
+    republish.
+  status: needs-review
+  note: Distributor-side adoption pattern; confirm whether registries operate Sigstore in their own build
+    path.
+- sdlc_stage: build
+  persona: software-producer
+  synopsis: Cosign and Fulcio let producers sign artefacts at build time with short-lived, identity-bound
+    certificates, replacing the long-lived signing keys traditional CI/CD pipelines need to manage.
+  status: confirmed
+- sdlc_stage: consumer
+  persona: software-consumer
+  synopsis: Cosign verify (or any Sigstore-compatible verifier) lets consumers prove an artefact's identity
+    at install time without trusting the registry alone.
+  status: confirmed
+- sdlc_stage: consumer
+  persona: software-distributor
+  synopsis: Some distributors verify signatures as part of admission control before serving downloads.
+  status: needs-review
+  note: Distributor-side verification pattern; confirm scope.
+- sdlc_stage: consumer
+  persona: software-producer
+  synopsis: Producers occasionally verify their own published artefacts during release rehearsal.
+  status: needs-review
+  note: Tangential to producer focus; confirm whether to tag.
+- sdlc_stage: distribution
+  persona: software-consumer
+  synopsis: Consumers receive Sigstore signatures alongside the artefact and can verify them before extraction
+    or install.
+  status: confirmed
+- sdlc_stage: distribution
+  persona: software-distributor
+  synopsis: Registries (npm, PyPI, container registries) verify Sigstore signatures and surface them to
+    consumers, integrating signed-provenance flows into the distribution layer itself.
+  status: confirmed
+- sdlc_stage: distribution
+  persona: software-producer
+  synopsis: Producers' Sigstore signatures (and Rekor inclusion proofs) ride with their artefacts through
+    registries, so the signed claim survives intermediate hops in the distribution chain.
+  status: confirmed

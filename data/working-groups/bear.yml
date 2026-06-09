@@ -1,24 +1,38 @@
 id: bear
 name: BEAR (Belonging, Empowerment, Allyship, and Representation)
 type: working-group
-summary: Focuses on increasing representation and strengthening the effectiveness of the cybersecurity workforce through belonging, empowerment, allyship, and representation initiatives.
+summary: Focuses on increasing representation and strengthening the effectiveness of the cybersecurity
+  workforce through belonging, empowerment, allyship, and representation initiatives.
 sdlc_stages:
-  - value: producer
-    status: needs-review
-    note: BEAR primarily targets community and workforce development rather than a specific SDLC stage; confirm whether `producer` is the appropriate placement or if a broader classification is needed.
+- value: producer
+  status: needs-review
+  note: BEAR primarily targets community and workforce development rather than a specific SDLC stage;
+    confirm whether `producer` is the appropriate placement or if a broader classification is needed.
 personas:
-  - value: other
-    status: confirmed
-    sources:
-      - url: https://openssf.org/community/openssf-working-groups/
-        description: BEAR's scope is community/governance/representation, fitting the `other` persona (governance, advocacy).
-  - value: software-producer
-    status: needs-review
-    note: BEAR's work shapes the producer community indirectly via DEI initiatives; confirm scope.
-sources:
+- value: other
+  status: confirmed
+  sources:
   - url: https://openssf.org/community/openssf-working-groups/
-    description: Working group landing page lists BEAR as an active WG.
-    retrieved: '2026-06-04'
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README enumerates BEAR as an active WG.
-    retrieved: '2026-06-04'
+    description: BEAR's scope is community/governance/representation, fitting the `other` persona (governance,
+      advocacy).
+- value: software-producer
+  status: needs-review
+  note: BEAR's work shapes the producer community indirectly via DEI initiatives; confirm scope.
+sources:
+- url: https://openssf.org/community/openssf-working-groups/
+  description: Working group landing page lists BEAR as an active WG.
+  retrieved: '2026-06-04'
+- url: https://github.com/ossf/tac
+  description: ossf/tac README enumerates BEAR as an active WG.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: producer
+  persona: other
+  synopsis: BEAR's work shapes the producer community itself — who feels welcome to participate, how mentorship
+    operates, how representation is improved — rather than any specific technical control.
+  status: confirmed
+- sdlc_stage: producer
+  persona: software-producer
+  synopsis: Producers benefit downstream from a broader, more sustainable contributor community.
+  status: needs-review
+  note: Indirect framing; confirm whether this should be tagged as software-producer at all.

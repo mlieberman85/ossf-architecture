@@ -1,21 +1,29 @@
 id: governing-board
 name: OpenSSF Governing Board
 aliases:
-  - Governing Board
-  - GB
+- Governing Board
+- GB
 type: committee
-summary: Provides strategic and resourcing oversight for the OpenSSF; sets priorities, allocates funding, and represents member-organisation interests.
+summary: Provides strategic and resourcing oversight for the OpenSSF; sets priorities, allocates funding,
+  and represents member-organisation interests.
 sdlc_stages:
-  - value: producer
-    status: needs-review
-    note: Governance shapes producer-side priorities indirectly; confirm whether a broader SDLC placement is appropriate for a Board.
+- value: producer
+  status: needs-review
+  note: Governance shapes producer-side priorities indirectly; confirm whether a broader SDLC placement
+    is appropriate for a Board.
 personas:
-  - value: other
-    status: confirmed
-    sources:
-      - url: https://openssf.org/about/board/
-        description: Governing Board's role is governance and strategic oversight, fitting the `other` persona.
-sources:
+- value: other
+  status: confirmed
+  sources:
   - url: https://openssf.org/about/board/
-    description: OpenSSF Governing Board landing page; describes role and membership.
-    retrieved: '2026-06-04'
+    description: Governing Board's role is governance and strategic oversight, fitting the `other` persona.
+sources:
+- url: https://openssf.org/about/board/
+  description: OpenSSF Governing Board landing page; describes role and membership.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: producer
+  persona: other
+  synopsis: 'Strategic and resourcing oversight for the OpenSSF: priorities, funding, member engagement,
+    public posture. Sets the scope within which the technical work happens.'
+  status: confirmed

@@ -1,38 +1,62 @@
 id: best-practices-badge
 name: Best Practices Badge
 aliases:
-  - OpenSSF Best Practices Badge
-  - CII Best Practices Badge
+- OpenSSF Best Practices Badge
+- CII Best Practices Badge
 upstream_status: graduated
-summary: Awards badges to FLOSS projects that follow a set of security and quality best practices; serves as a self-assessment and signal for downstream users.
+summary: Awards badges to FLOSS projects that follow a set of security and quality best practices; serves
+  as a self-assessment and signal for downstream users.
 sdlc_stages:
-  - value: source
-    status: confirmed
-    sources:
-      - url: https://www.bestpractices.dev/en
-        description: Project home; badge criteria target repository hygiene and source-level practices.
-  - value: producer
-    status: confirmed
-    sources:
-      - url: https://www.bestpractices.dev/en
-        description: Targets project maintainers (producers) with self-assessment criteria.
+- value: source
+  status: confirmed
+  sources:
+  - url: https://www.bestpractices.dev/en
+    description: Project home; badge criteria target repository hygiene and source-level practices.
+- value: producer
+  status: confirmed
+  sources:
+  - url: https://www.bestpractices.dev/en
+    description: Targets project maintainers (producers) with self-assessment criteria.
 personas:
-  - value: software-producer
-    status: confirmed
-    sources:
-      - url: https://www.bestpractices.dev/en
-        description: Maintainers complete the badge self-assessment for their own project.
-  - value: software-consumer
-    status: needs-review
-    note: Consumers reportedly use the badge as a heuristic when evaluating dependencies; confirm with upstream documentation.
+- value: software-producer
+  status: confirmed
+  sources:
+  - url: https://www.bestpractices.dev/en
+    description: Maintainers complete the badge self-assessment for their own project.
+- value: software-consumer
+  status: needs-review
+  note: Consumers reportedly use the badge as a heuristic when evaluating dependencies; confirm with upstream
+    documentation.
 stewarded_by: best-practices-wg
 stewarded_by_status: confirmed
 sources:
-  - url: https://openssf.org/projects/best-practices-badge/
-    description: OSSF projects page entry; lists project as graduated.
-    retrieved: '2026-06-03'
-  - url: https://github.com/coreinfrastructure/best-practices-badge
-    description: Project repository.
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
-    retrieved: '2026-06-04'
+- url: https://openssf.org/projects/best-practices-badge/
+  description: OSSF projects page entry; lists project as graduated.
+  retrieved: '2026-06-03'
+- url: https://github.com/coreinfrastructure/best-practices-badge
+  description: Project repository.
+- url: https://github.com/ossf/tac
+  description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: producer
+  persona: software-consumer
+  synopsis: Downstream consumers can read the badge to gauge a project's producer-side hygiene before
+    adoption.
+  status: needs-review
+  note: Consumer use is documented anecdotally rather than as a stated programme goal; confirm with upstream.
+- sdlc_stage: producer
+  persona: software-producer
+  synopsis: Defines a self-assessment programme that maintainers complete on behalf of their own project,
+    encoding what the foundation expects responsible OSS producers to do.
+  status: confirmed
+- sdlc_stage: source
+  persona: software-consumer
+  synopsis: Consumers use the badge as a screening signal alongside other source-layer metadata.
+  status: needs-review
+  note: Consumer-side use of source-layer criteria isn't a stated programme goal; confirm with upstream.
+- sdlc_stage: source
+  persona: software-producer
+  synopsis: 'Most badge criteria operate at the source-repository layer: branch protection, code review,
+    vulnerability reporting, and CI on commit. The badge effectively codifies source-stage producer hygiene.'
+  status: confirmed

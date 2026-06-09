@@ -46,17 +46,30 @@ ok -- validation done
 [validate] threat-mappings: 54 record(s)
 ok -- validation done
 [validate] schema checks passed; running corpus lint...
-[lint] OK (25 project(s), 12 working-group(s), 0 exclusion(s), 54 threat-mapping(s))
+[lint] OK (25 project(s), 12 working-group(s), 0 exclusion(s), 54 threat-mapping(s), 115 cell-synopsis(es))
 [validate] OK
 ```
 
-To regenerate the audience-targeted outputs from the data (Markdown
-overview, TAC/Board summary, SLSA threats diagram, four pillar
-diagrams):
+To regenerate every audience-targeted output (Markdown overview,
+TAC/Board summary, SLSA threats diagram, four pillar diagrams, and
+the interactive explorer site):
 
 ```bash
-make generate          # 7 outputs, ~0.1 second
+make generate          # 12 outputs, ~0.15 second
 make verify-generated  # what CI runs; asserts committed outputs match a fresh regen
+```
+
+### Open the explorer
+
+The interactive site under [`docs/generated/site/`](docs/generated/site/)
+lets you switch between Producer / Distributor / Consumer / Other and
+read per-cell synopses describing how each project applies to that
+specific (SDLC stage, persona) intersection.
+
+```bash
+cd docs/generated/site
+python -m http.server 8000
+# then open http://localhost:8000 in any modern browser
 ```
 
 Full setup details, troubleshooting, and how to add records live in
@@ -85,6 +98,7 @@ docs/
     tac_summary.md      # TAC + Governing-Board coverage and review-debt summary
     slsa_threats.svg    # SLSA v1.2 threats overlaid with OSSF coverage
     pillars/            # Four persona-axis pillar diagrams
+    site/               # Interactive explorer (HTML + CSS + JS + data.json)
 
 specs/              # Spec Kit feature workflow (spec/plan/tasks/research)
 .specify/           # Spec Kit configuration and templates
@@ -104,10 +118,15 @@ specs/              # Spec Kit feature workflow (spec/plan/tasks/research)
 - **54 threat-mapping records** spanning the SLSA v1.2 supply-chain
   threats taxonomy: 37 with at least one OSSF mitigation, 17 with
   `mitigations: []` (first-class gap representation).
-- **7 generated outputs** under [`docs/generated/`](docs/generated/):
-  one end-user/community Markdown overview, one TAC/Board Markdown
-  summary, one SLSA-aligned threats SVG, and four pillar SVGs (Secure
-  Production / Distribution / Consumption / Stewardship).
+- **115 cell synopses** (≥1 per record × stage × persona cell) — short
+  paragraphs explaining how each record applies to that specific
+  (SDLC stage, persona) intersection. Drive the interactive explorer.
+- **12 generated outputs** under [`docs/generated/`](docs/generated/):
+  Markdown overview, TAC/Board summary, SLSA-aligned threats SVG,
+  four pillar SVGs (Secure Production / Distribution / Consumption /
+  Stewardship), and the **interactive architecture explorer** under
+  [`docs/generated/site/`](docs/generated/site/) (HTML + CSS + JS +
+  bundled `data.json`).
 
 To see what still needs human review:
 

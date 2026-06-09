@@ -1,33 +1,59 @@
 id: openbao
 name: OpenBao
 upstream_status: sandbox
-summary: Open source fork of HashiCorp Vault that manages, stores, and distributes sensitive data such as secrets, certificates, and encryption keys.
+summary: Open source fork of HashiCorp Vault that manages, stores, and distributes sensitive data such
+  as secrets, certificates, and encryption keys.
 sdlc_stages:
-  - value: build
-    status: needs-review
-    note: Build pipelines consume secrets from OpenBao at build time; confirm whether the project formally scopes the build stage.
-  - value: consumer
-    status: confirmed
-    sources:
-      - url: https://openbao.org/
-        description: OpenBao is deployed and consumed at runtime to provide secrets to applications and operators.
+- value: build
+  status: needs-review
+  note: Build pipelines consume secrets from OpenBao at build time; confirm whether the project formally
+    scopes the build stage.
+- value: consumer
+  status: confirmed
+  sources:
+  - url: https://openbao.org/
+    description: OpenBao is deployed and consumed at runtime to provide secrets to applications and operators.
 personas:
-  - value: software-producer
-    status: confirmed
-    sources:
-      - url: https://openbao.org/
-        description: Producers run OpenBao to manage their own secrets.
-  - value: software-consumer
-    status: confirmed
-    sources:
-      - url: https://openbao.org/
-        description: Operators/end-users consume OpenBao at runtime.
+- value: software-producer
+  status: confirmed
+  sources:
+  - url: https://openbao.org/
+    description: Producers run OpenBao to manage their own secrets.
+- value: software-consumer
+  status: confirmed
+  sources:
+  - url: https://openbao.org/
+    description: Operators/end-users consume OpenBao at runtime.
 stewarded_by: unknown
 stewarded_by_status: needs-review
-stewarded_by_note: No WG mapping found in the ossf/tac README at the 2026-06-04 retrieval; needs upstream confirmation.
+stewarded_by_note: No WG mapping found in the ossf/tac README at the 2026-06-04 retrieval; needs upstream
+  confirmation.
 sources:
-  - url: https://openssf.org/projects/openbao/
-    description: OSSF projects page entry; lists project as sandbox.
-    retrieved: '2026-06-03'
-  - url: https://openbao.org/
-    description: Project home.
+- url: https://openssf.org/projects/openbao/
+  description: OSSF projects page entry; lists project as sandbox.
+  retrieved: '2026-06-03'
+- url: https://openbao.org/
+  description: Project home.
+cell_synopses:
+- sdlc_stage: build
+  persona: software-consumer
+  synopsis: A few consumer-operated build platforms also consume OpenBao for the build secrets they ingest.
+  status: needs-review
+  note: Less common than producer-side build use; confirm whether to tag.
+- sdlc_stage: build
+  persona: software-producer
+  synopsis: Producers' build pipelines fetch credentials, signing keys, and short-lived tokens from OpenBao
+    at build time so secret material never lives in the build environment longer than the job needs it.
+  status: needs-review
+  note: Build-stage role is the dominant deployment pattern but isn't framed as OpenBao's central concern
+    by upstream.
+- sdlc_stage: consumer
+  persona: software-consumer
+  synopsis: Application operators (downstream consumers of the OpenBao image) deploy it to manage their
+    own runtime secrets, key rotation, and certificate issuance.
+  status: confirmed
+- sdlc_stage: consumer
+  persona: software-producer
+  synopsis: Producers run OpenBao to manage the secrets their applications consume at runtime, replacing
+    static configuration with short-lived, audited credential leases.
+  status: confirmed

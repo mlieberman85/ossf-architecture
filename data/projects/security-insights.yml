@@ -32,3 +32,14 @@ sources:
 - url: https://github.com/ossf/tac
   description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
   retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: source
+  persona: software-consumer
+  synopsis: Consumers (and downstream tooling like Scorecard) read Security Insights to evaluate a producer's
+    security posture without manually scanning the repo for clues.
+  status: confirmed
+- sdlc_stage: source
+  persona: software-producer
+  synopsis: Producers publish a `SECURITY-INSIGHTS.yml` file in their source repository declaring contact
+    points, response SLAs, signing policy, and dependency-management practices in a machine-readable form.
+  status: confirmed

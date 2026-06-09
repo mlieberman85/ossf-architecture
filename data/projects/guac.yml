@@ -1,37 +1,66 @@
 id: guac
 name: GUAC
 aliases:
-  - Graph for Understanding Artifact Composition
+- Graph for Understanding Artifact Composition
 upstream_status: incubating
-summary: Aggregates software security metadata (SBOMs, provenance, vulnerabilities) into a graph database to provide directed, actionable insights about the supply chain.
+summary: Aggregates software security metadata (SBOMs, provenance, vulnerabilities) into a graph database
+  to provide directed, actionable insights about the supply chain.
 sdlc_stages:
-  - value: dependencies
-    status: confirmed
-    sources:
-      - url: https://guac.sh/
-        description: GUAC's central concern is making sense of dependency and provenance graphs across the supply chain.
-  - value: consumer
-    status: needs-review
-    note: Consumers query GUAC for supply-chain insights at evaluation time; confirm formal stage scoping with upstream docs.
+- value: dependencies
+  status: confirmed
+  sources:
+  - url: https://guac.sh/
+    description: GUAC's central concern is making sense of dependency and provenance graphs across the
+      supply chain.
+- value: consumer
+  status: needs-review
+  note: Consumers query GUAC for supply-chain insights at evaluation time; confirm formal stage scoping
+    with upstream docs.
 personas:
-  - value: software-consumer
-    status: confirmed
-    sources:
-      - url: https://guac.sh/
-        description: Primarily aimed at consumers/manufacturers evaluating their dependency graph.
-  - value: software-producer
-    status: needs-review
-    note: Producers may also publish/consume their own metadata via GUAC; confirm with upstream guidance.
+- value: software-consumer
+  status: confirmed
+  sources:
+  - url: https://guac.sh/
+    description: Primarily aimed at consumers/manufacturers evaluating their dependency graph.
+- value: software-producer
+  status: needs-review
+  note: Producers may also publish/consume their own metadata via GUAC; confirm with upstream guidance.
 stewarded_by: supply-chain-integrity
 stewarded_by_status: confirmed
 sources:
-  - url: https://openssf.org/projects/guac/
-    description: OSSF projects page entry; lists project as incubating.
-    retrieved: '2026-06-03'
-  - url: https://guac.sh/
-    description: Project home.
-  - url: https://github.com/guacsec/guac
-    description: Project repository.
-  - url: https://github.com/ossf/tac
-    description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
-    retrieved: '2026-06-04'
+- url: https://openssf.org/projects/guac/
+  description: OSSF projects page entry; lists project as incubating.
+  retrieved: '2026-06-03'
+- url: https://guac.sh/
+  description: Project home.
+- url: https://github.com/guacsec/guac
+  description: Project repository.
+- url: https://github.com/ossf/tac
+  description: ossf/tac README documents the project-to-working-group stewardship; retrieved 2026-06-04.
+  retrieved: '2026-06-04'
+cell_synopses:
+- sdlc_stage: consumer
+  persona: software-consumer
+  synopsis: Consumers query GUAC at evaluation time (or as a periodic job) to triage their dependency
+    graph against the latest vulnerability data.
+  status: needs-review
+  note: The consumer-runtime tag overlaps with the dependencies-stage tag; both currently apply but the
+    framing differs.
+- sdlc_stage: consumer
+  persona: software-producer
+  synopsis: Producers running their own GUAC instance also query it at evaluation time for their own outbound
+    risk.
+  status: needs-review
+  note: Loosely fits the consumer stage; confirm whether this is a separate cell from dependencies × producer.
+- sdlc_stage: dependencies
+  persona: software-consumer
+  synopsis: GUAC ingests SBOMs, vulnerabilities, provenance, and other supply-chain metadata into a unified
+    graph so consumers can ask 'what depends on this?' and 'what is exploitable for me?' without stitching
+    the data themselves.
+  status: confirmed
+- sdlc_stage: dependencies
+  persona: software-producer
+  synopsis: Producers can ingest their own SBOMs into a GUAC instance for outbound impact analysis on
+    disclosures.
+  status: needs-review
+  note: Producer use case is documented but less central than consumer-side analysis; confirm with upstream.
