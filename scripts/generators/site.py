@@ -23,6 +23,12 @@ from typing import Any
 
 from . import GENERATED_DIR, Output, TEMPLATES_DIR
 
+# GitHub repo URL used to link out to the constitution and other
+# repo-level artefacts that live outside docs/generated/ and so are not
+# reachable from the deployed Pages site via a relative path. Edit if
+# you fork the repo to another org.
+CONSTITUTION_URL = "https://github.com/mlieberman85/ossf-architecture/blob/main/.specify/memory/constitution.md"
+
 # The persona display labels are hardcoded HERE (not in data/), per the
 # plan's data-model.md. Renaming a label means editing this list.
 PERSONA_DISPLAY = [
@@ -132,11 +138,15 @@ def render(records: dict[str, list[dict[str, Any]]], env) -> list[Output]:
     index_html = index_template.render(
         personas=PERSONA_DISPLAY,
         sdlc_stages=SDLC_STAGES,
+        constitution_url=CONSTITUTION_URL,
     )
 
     # no-js.html — minimal-stub fallback per FR-016.
     no_js_template = env.get_template("site/no-js.html.j2")
-    no_js_html = no_js_template.render(pillars=PILLAR_LINKS)
+    no_js_html = no_js_template.render(
+        pillars=PILLAR_LINKS,
+        constitution_url=CONSTITUTION_URL,
+    )
 
     # style.css and script.js — copied verbatim.
     style_css = _copy_static("style.css")
