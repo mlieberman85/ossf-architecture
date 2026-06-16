@@ -75,6 +75,50 @@ body {
   outline-offset: 2px;
 }
 
+/* ---- Category filter chip row (feature 005 US2) ---- */
+.category-filter {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 0 24px 16px;
+  max-width: 1400px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+.category-label { font-size: 13px; color: var(--fg-muted); font-weight: 600; padding-top: 6px; }
+.category-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.category-button {
+  font: inherit;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: var(--bg);
+  color: var(--fg-muted);
+  cursor: pointer;
+  font-size: 12.5px;
+  transition: background-color 0.1s, color 0.1s, border-color 0.1s;
+}
+.category-button:hover { background: var(--bg-tint); color: var(--fg); }
+.category-button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-on);
+  border-color: var(--accent);
+}
+.category-button.category-all[aria-pressed="true"] {
+  background: var(--bg-tint);
+  color: var(--fg);
+  border-color: var(--fg-muted);
+  font-weight: 600;
+}
+.category-button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 /* ---- Column grid ---- */
 #columns {
   display: grid;

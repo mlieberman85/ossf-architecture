@@ -27,3 +27,4 @@ cell_synopses:
   synopsis: 'Strategic and resourcing oversight for the OpenSSF: priorities, funding, member engagement,
     public posture. Sets the scope within which the technical work happens.'
   status: confirmed
+categories: [governance]

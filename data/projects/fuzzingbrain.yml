@@ -28,3 +28,4 @@ cell_synopses:
     repositories. Awaiting public docs to confirm the exact source-stage role.'
   status: needs-review
   note: Formation-stage project; upstream documentation not yet available.
+categories: [tooling]

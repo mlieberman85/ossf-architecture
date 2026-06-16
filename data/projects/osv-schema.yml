@@ -54,3 +54,4 @@ cell_synopses:
     consumers see a vulnerability in a standard shape.
   status: needs-review
   note: Producer-side publishing is a real flow; confirm specific upstream framing.
+categories: [specification, data-source]

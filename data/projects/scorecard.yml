@@ -80,3 +80,4 @@ relationships:
   - url: https://github.com/ossf/scorecard
     description: Scorecard's Vulnerabilities check queries the OSV database; the boundary between record-format and database-query is what's under review.
   note: Scorecard reads vulnerability data via the OSV API; whether that counts as consuming OSV records or only querying the database is a curator judgement call.
+categories: [tooling]

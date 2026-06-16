@@ -190,6 +190,34 @@ def _build_payload(records: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
     }
 
 
+def _build_category_index(
+    records: dict[str, list[dict[str, Any]]],
+) -> list[dict[str, Any]]:
+    """Per-category record listing for the no-JS fallback (FR-021).
+
+    One entry per category enum value (in CATEGORY_DISPLAY order), each
+    with its members sorted by display name. Records without
+    `categories` are not listed here (the no-JS page lists them via the
+    pillar SVGs and overview.md).
+    """
+    all_records = list(records["projects"]) + list(records["working_groups"]) + list(records.get("artifacts", []))
+    index: list[dict[str, Any]] = []
+    for cat in CATEGORY_DISPLAY:
+        members = sorted(
+            (r for r in all_records if cat["value"] in (r.get("categories") or [])),
+            key=lambda r: r.get("name", r.get("id", "")).lower(),
+        )
+        index.append({
+            "value": cat["value"],
+            "display": cat["display"],
+            "records": [
+                {"id": r["id"], "name": r.get("name", r["id"])}
+                for r in members
+            ],
+        })
+    return index
+
+
 def _copy_static(filename: str) -> str:
     """Read a static asset from scripts/templates/site/ and return its bytes as str.
 
@@ -212,14 +240,19 @@ def render(records: dict[str, list[dict[str, Any]]], env) -> list[Output]:
     index_html = index_template.render(
         personas=PERSONA_DISPLAY,
         sdlc_stages=SDLC_STAGES,
+        categories=CATEGORY_DISPLAY,
         constitution_url=CONSTITUTION_URL,
     )
 
-    # no-js.html — minimal-stub fallback per FR-016.
+    # no-js.html — minimal-stub fallback per FR-016. Now also carries the
+    # per-category index section (FR-021) so non-JS readers can browse
+    # records by category without client-side filtering.
+    category_index = _build_category_index(records)
     no_js_template = env.get_template("site/no-js.html.j2")
     no_js_html = no_js_template.render(
         pillars=PILLAR_LINKS,
         constitution_url=CONSTITUTION_URL,
+        category_index=category_index,
     )
 
     # style.css and script.js — copied verbatim.

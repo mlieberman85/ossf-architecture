@@ -123,24 +123,24 @@ description: "Task list for feature 005 — categories, relationships, and artif
 
 ### Site runtime — category filter
 
-- [ ] T044 [US2] In `scripts/templates/site/index.html.j2`, render a `<nav aria-label="Category filter">` containing a `role="group"` `<div>` with one `<button class="category-button" data-category="{{ c.value }}" aria-pressed="false">{{ c.display }}</button>` per category enum value (iterate the new top-level `categories` list emitted by site.py); add the "All" reset chip first
-- [ ] T045 [US2] In `scripts/templates/site/script.js`, manage `activeCategories` state (initialized empty) and wire each chip's click to toggle membership + update `aria-pressed`; the "All" chip clears the set
-- [ ] T046 [US2] In `scripts/templates/site/script.js`, extend the per-cell record-list rendering so that when `activeCategories.size > 0`, a record renders only if `record.categories` intersects `activeCategories` (OR / any-of per FR-019); records with no `categories` field are hidden when any chip is active
-- [ ] T047 [US2] In `scripts/templates/site/script.js`, render an empty-state `<p class="empty-state">No records match the current filter. Toggle a chip to see more.</p>` in the matrix area when every visible cell is empty under the active persona + categories combination per `research.md` Decision 6
-- [ ] T048 [P] [US2] In `scripts/templates/site/style.css`, add styles for `.category-button`, `.category-button[aria-pressed="true"]`, the chip row container, and `.empty-state`; ensure focus-visible outlines mirror the persona switcher
-- [ ] T049 [US2] In `scripts/templates/site/no-js.html.j2`, add a category index section linking to a static per-category listing of records (one bullet per category, grouped); update the existing artifact link list to include the new `gaps.md` once US3 lands (cross-referenced in T058)
+- [X] T044 [US2] In `scripts/templates/site/index.html.j2`, render a `<nav aria-label="Category filter">` containing a `role="group"` `<div>` with one `<button class="category-button" data-category="{{ c.value }}" aria-pressed="false">{{ c.display }}</button>` per category enum value (iterate the new top-level `categories` list emitted by site.py); add the "All" reset chip first
+- [X] T045 [US2] In `scripts/templates/site/script.js`, manage `activeCategories` state (initialized empty) and wire each chip's click to toggle membership + update `aria-pressed`; the "All" chip clears the set
+- [X] T046 [US2] In `scripts/templates/site/script.js`, extend the per-cell record-list rendering so that when `activeCategories.size > 0`, a record renders only if `record.categories` intersects `activeCategories` (OR / any-of per FR-019); records with no `categories` field are hidden when any chip is active
+- [X] T047 [US2] In `scripts/templates/site/script.js`, render an empty-state `<p class="empty-state">No records match the current filter. Toggle a chip to see more.</p>` in the matrix area when every visible cell is empty under the active persona + categories combination per `research.md` Decision 6
+- [X] T048 [P] [US2] In `scripts/templates/site/style.css`, add styles for `.category-button`, `.category-button[aria-pressed="true"]`, the chip row container, and `.empty-state`; ensure focus-visible outlines mirror the persona switcher
+- [X] T049 [US2] In `scripts/templates/site/no-js.html.j2`, add a category index section linking to a static per-category listing of records (one bullet per category, grouped); update the existing artifact link list to include the new `gaps.md` once US3 lands (cross-referenced in T058)
 
 ### Seed data — categorize the 43+ records
 
-- [ ] T050 [P] [US2] Add `categories` to every project record under `data/projects/*.yml` per `research.md` Decision 3 — at least 80% of additions land as `needs-review` overall (SC-008). Most records get a single category; SLSA gets `[specification, best-practices]`, GUAC gets `[tooling]`, OpenSSF Best Practices Badge gets `[best-practices]`, OSV gets `[data-source]`, etc.
-- [ ] T051 [P] [US2] Add `categories` to every working-group record under `data/working-groups/*.yml`; most are `[governance]` (TAC, Governing Board, BEAR, Global Cyber Policy WG) or `[education]` (Education WG, Marketing WG if present); choose conservatively and use `needs-review` (SC-008)
-- [ ] T052 [P] [US2] Add `categories` to every artifact record under `data/artifacts/*.yml` — all six seeded artifacts get `[specification]` at minimum; SBOM may additionally carry `[data-source]` if appropriate
+- [X] T050 [P] [US2] Add `categories` to every project record under `data/projects/*.yml` per `research.md` Decision 3 — at least 80% of additions land as `needs-review` overall (SC-008). Most records get a single category; SLSA gets `[specification, best-practices]`, GUAC gets `[tooling]`, OpenSSF Best Practices Badge gets `[best-practices]`, OSV gets `[data-source]`, etc.
+- [X] T051 [P] [US2] Add `categories` to every working-group record under `data/working-groups/*.yml`; most are `[governance]` (TAC, Governing Board, BEAR, Global Cyber Policy WG) or `[education]` (Education WG, Marketing WG if present); choose conservatively and use `needs-review` (SC-008)
+- [X] T052 [P] [US2] Add `categories` to every artifact record under `data/artifacts/*.yml` — all six seeded artifacts get `[specification]` at minimum; SBOM may additionally carry `[data-source]` if appropriate
 
 ### Validation, generation, and smoke test
 
-- [ ] T053 [US2] Run `make validate && python scripts/lint_corpus.py` and confirm category counts in the OK line approximately equal "≥80% needs-review" per SC-008 (eyeball check: most additions are `needs-review`; ≤20% `confirmed`)
-- [ ] T054 [US2] Run `make generate && make verify-generated` and confirm `data.json` carries the new categories on records and the new top-level `categories` list
-- [ ] T055 [US2] Manual smoke test — open the explorer, click `specification`, confirm matrix narrows to specs; click `best-practices`; confirm SLSA stays visible (it has both); click "All" to clear; confirm full view restored
+- [X] T053 [US2] Run `make validate && python scripts/lint_corpus.py` and confirm category counts in the OK line approximately equal "≥80% needs-review" per SC-008 (eyeball check: most additions are `needs-review`; ≤20% `confirmed`)
+- [X] T054 [US2] Run `make generate && make verify-generated` and confirm `data.json` carries the new categories on records and the new top-level `categories` list
+- [X] T055 [US2] Manual smoke test — open the explorer, click `specification`, confirm matrix narrows to specs; click `best-practices`; confirm SLSA stays visible (it has both); click "All" to clear; confirm full view restored
 
 **Checkpoint**: User Stories 1 AND 2 are both functional and independently demoable.
 
@@ -168,12 +168,12 @@ description: "Task list for feature 005 — categories, relationships, and artif
 
 **Purpose**: Documentation, performance check, full regeneration, and final validation across all three stories.
 
-- [ ] T063 [P] Update `docs/quickstart.md` with a brief "Editing categories and relationships" subsection pointing at `specs/005-categories-relationships/quickstart.md` for the full curator workflow
-- [ ] T064 [P] Update `README.md` (if it exists) or add a short note under `docs/` describing the new artifact + relationship facets at a glance for first-time visitors
-- [ ] T065 Run `time make generate` and confirm the whole pipeline still completes in under 1 second on a developer laptop (SC-007)
-- [ ] T066 Run `make validate && python scripts/lint_corpus.py && make generate && make verify-generated` end-to-end and confirm all four steps succeed with zero drift
-- [ ] T067 Final manual smoke test — two parts: (a) **JS-enabled**: re-run the SC-004 walkthrough from `quickstart.md`, confirm the SLSA panel shows outgoing + incoming edges, the artifact detail panel routes via `#artifact/<id>`, the category chip row filters correctly, and `gaps.md` opens from the explorer footer; (b) **no-JS** (SC-006): open `docs/generated/site/no-js.html` with scripting disabled in the browser, confirm the four pillar SVG links resolve, the `gaps.md` link works, the new per-category index section renders with records grouped under categories, and the overview / tac-summary links still resolve
-- [ ] T068 Audit lint OK-line counts and confirm: ≥42 records (37 + ≥5 new), ≥6 artifacts, ≥10 confirmed relationships, ≥80% needs-review across the new classifications (SC-008)
+- [X] T063 [P] Update `docs/quickstart.md` with a brief "Editing categories and relationships" subsection pointing at `specs/005-categories-relationships/quickstart.md` for the full curator workflow
+- [X] T064 [P] Update `README.md` (if it exists) or add a short note under `docs/` describing the new artifact + relationship facets at a glance for first-time visitors
+- [X] T065 Run `time make generate` and confirm the whole pipeline still completes in under 1 second on a developer laptop (SC-007)
+- [X] T066 Run `make validate && python scripts/lint_corpus.py && make generate && make verify-generated` end-to-end and confirm all four steps succeed with zero drift
+- [X] T067 Final manual smoke test — two parts: (a) **JS-enabled**: re-run the SC-004 walkthrough from `quickstart.md`, confirm the SLSA panel shows outgoing + incoming edges, the artifact detail panel routes via `#artifact/<id>`, the category chip row filters correctly, and `gaps.md` opens from the explorer footer; (b) **no-JS** (SC-006): open `docs/generated/site/no-js.html` with scripting disabled in the browser, confirm the four pillar SVG links resolve, the `gaps.md` link works, the new per-category index section renders with records grouped under categories, and the overview / tac-summary links still resolve
+- [X] T068 Audit lint OK-line counts and confirm: ≥42 records (37 + ≥5 new), ≥6 artifacts, ≥10 confirmed relationships, ≥80% needs-review across the new classifications (SC-008)
 
 ---
 

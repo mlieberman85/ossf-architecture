@@ -30,6 +30,16 @@ to open its full detail view.
 {% endfor -%}
 </nav>
 
+<nav aria-label="Category filter" class="category-filter">
+<span class="category-label" id="category-label">Category:</span>
+<div role="group" aria-labelledby="category-label" class="category-buttons">
+<button type="button" class="category-button category-all" data-category="" aria-pressed="true">All</button>
+{% for category in categories -%}
+<button type="button" class="category-button" data-category="{{ category.value }}" aria-pressed="false">{{ category.display }}</button>
+{% endfor -%}
+</div>
+</nav>
+
 <main id="columns" aria-labelledby="persona-label" aria-live="polite">
 <!-- Six SDLC-stage columns are rendered into here by script.js after data.json loads. -->
 <p class="loading">Loading corpus…</p>

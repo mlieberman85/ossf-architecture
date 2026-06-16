@@ -54,3 +54,4 @@ relationships:
   sources:
   - url: https://github.com/slsa-framework/slsa-verifier
     description: Verifier's primary input is the SLSA Provenance attestation accompanying an artefact.
+categories: [tooling]

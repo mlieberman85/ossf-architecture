@@ -33,3 +33,4 @@ cell_synopses:
     who can write what. Producers gain cryptographic attestation that the code they committed is the code
     being built, mitigating source-forge compromise.'
   status: confirmed
+categories: [specification]

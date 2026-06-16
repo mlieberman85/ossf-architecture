@@ -69,3 +69,4 @@ relationships:
   - url: https://slsa.dev/spec/v1.0/provenance
     description: SLSA Provenance is the output format the SLSA build track produces and the verification track consumes.
   note: Conforming SLSA build-track implementations emit signed SLSA Provenance for every artefact they produce.
+categories: [specification, best-practices]

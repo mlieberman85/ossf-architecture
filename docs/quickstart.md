@@ -76,6 +76,39 @@ script.
 Same flow under `data/working-groups/`. The `type` field is one of
 `working-group`, `committee`, `sig`, or `other`.
 
+## Add a new artifact record
+
+Artifact records live under `data/artifacts/` (feature 005). They
+model output formats — SLSA Provenance, SBOM, in-toto attestation,
+VEX, SARIF, OSV record — distinct from the projects that produce or
+consume them. Required fields: `id`, `name`, `summary`, `sources`.
+Optional fields: `aliases`, `categories`, `sdlc_stages`, `personas`,
+`cell_synopses`, `relationships`. If you declare `sdlc_stages` or
+`personas`, you MUST declare both (lint enforces the both-or-neither
+rule); unplaced artifacts surface only via their detail panel and
+relationship edges, routed via `#artifact/<id>`.
+
+## Edit categories and relationships
+
+Two optional facets on every record kind (feature 005):
+
+- **`categories`** — multi-valued enum drawn from `specification`,
+  `tooling`, `best-practices`, `framework`, `service`, `data-source`,
+  `education`, `governance`. Drives the explorer's chip filter and
+  the gap report's spec/tooling detection. Multi-category records are
+  fine (e.g., SLSA is `[specification, best-practices]`).
+- **`relationships`** — typed directed edges from this record to
+  another, using one of five verbs: `implements`, `produces`,
+  `consumes`, `extends`, `superseded-by`. Each edge carries `target`
+  (another record's id), `status` (`confirmed` / `needs-review`),
+  `sources` (≥1 citation per Principle V), and an optional `note`.
+  You edit only the outgoing end of an edge; the explorer
+  precomputes the incoming reverse-edge index from the corpus.
+
+The longer curator workflow (lint failures, gap interpretation, smoke
+tests) lives at
+[`specs/005-categories-relationships/quickstart.md`](../specs/005-categories-relationships/quickstart.md).
+
 ## List the review backlog
 
 ```bash

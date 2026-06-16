@@ -42,6 +42,23 @@ cover the same data in non-interactive form.
 </section>
 
 <section>
+<h2>Browse by category</h2>
+<p>Records grouped by category. The interactive explorer's chip filter offers the same grouping but with client-side filtering.</p>
+{% for cat in category_index %}
+<h3>{{ cat.display }}</h3>
+{% if cat.records %}
+<ul>
+{% for r in cat.records %}
+<li>{{ r.name }} (<code>{{ r.id }}</code>)</li>
+{% endfor %}
+</ul>
+{% else %}
+<p><em>(no records carry this category yet)</em></p>
+{% endif %}
+{% endfor %}
+</section>
+
+<section>
 <h2>To use the interactive explorer</h2>
 <p>Enable JavaScript in your browser and reload <a href="index.html"><code>index.html</code></a>.</p>
 </section>

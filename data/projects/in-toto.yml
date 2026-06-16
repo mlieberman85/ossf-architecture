@@ -37,3 +37,4 @@ relationships:
   sources:
   - url: https://github.com/in-toto/attestation
     description: in-toto defines and produces the attestation envelope; the framework is the authoring project for the format.
+categories: [specification]

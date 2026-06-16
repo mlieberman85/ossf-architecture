@@ -32,3 +32,4 @@ cell_synopses:
     directly on the producer's source repository.
   status: needs-review
   note: Sandbox-stage project; framing is in flux as the framework matures.
+categories: [specification]

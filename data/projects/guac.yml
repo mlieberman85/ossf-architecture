@@ -77,3 +77,4 @@ relationships:
   sources:
   - url: https://docs.guac.sh/
     description: GUAC ingests SBOM documents (CycloneDX and SPDX) to build the dependency graph it queries.
+categories: [tooling]

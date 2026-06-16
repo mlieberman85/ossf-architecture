@@ -37,3 +37,4 @@ cell_synopses:
   synopsis: 'Coordinates source-layer security tooling targeted at OSS producers: GUAC, Scorecard, Bomctl,
     Protobom, fuzzing, SBOM tooling. Records under this WG generally appear in the source or build column.'
   status: confirmed
+categories: [governance, tooling]

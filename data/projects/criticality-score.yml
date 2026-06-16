@@ -42,3 +42,4 @@ cell_synopses:
   synopsis: Identifies the most critical OSS dependencies in an ecosystem (by influence and downstream
     reach) so consumers can prioritise auditing, monitoring, and Alpha-Omega-style investment.
   status: confirmed
+categories: [tooling]

@@ -42,3 +42,4 @@ cell_synopses:
     dependency review, secret scanning, vulnerability response — so the producer's policy is the actual
     policy on every repo, not just the intended one.
   status: confirmed
+categories: [tooling]

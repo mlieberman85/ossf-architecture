@@ -56,3 +56,4 @@ cell_synopses:
   synopsis: Stewards the OSPS Baseline and the source-layer evidence-gathering tooling producers run to
     demonstrate conformance.
   status: confirmed
+categories: [governance]

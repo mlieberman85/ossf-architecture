@@ -58,3 +58,4 @@ cell_synopses:
   synopsis: Producers issue VEX documents asserting whether a known CVE in one of their dependencies is
     exploitable in their product, so consumers can suppress non-applicable noise instead of patching reactively.
   status: confirmed
+categories: [specification]

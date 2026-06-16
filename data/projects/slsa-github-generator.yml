@@ -42,3 +42,4 @@ relationships:
   sources:
   - url: https://github.com/slsa-framework/slsa-github-generator
     description: Generator's purpose is to emit SLSA Provenance attestations for built artefacts.
+categories: [tooling]

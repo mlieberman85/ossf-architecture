@@ -38,15 +38,17 @@ make validate
 A clean run looks like:
 
 ```
-[validate] projects: 25 record(s)
+[validate] projects: 28 record(s)
 ok -- validation done
 [validate] working-groups: 12 record(s)
+ok -- validation done
+[validate] artifacts: 6 record(s)
 ok -- validation done
 [validate] exclusions: no records yet (skipping schema check)
 [validate] threat-mappings: 54 record(s)
 ok -- validation done
 [validate] schema checks passed; running corpus lint...
-[lint] OK (25 project(s), 12 working-group(s), 0 exclusion(s), 54 threat-mapping(s), 115 cell-synopsis(es))
+[lint] OK (28 project(s), 12 working-group(s), 6 artifact(s), 0 exclusion(s), 54 threat-mapping(s), 115 cell-synopsis(es), 11 relationship(s), 55 category-assignment(s))
 [validate] OK
 ```
 
@@ -83,6 +85,7 @@ review expectations, and how `needs-review` flows live in
 data/
   projects/         # One YAML record per OSSF project
   working-groups/   # One YAML record per WG / committee / SIG
+  artifacts/        # One YAML record per output format (SLSA Provenance, SBOM, …)
   exclusions/       # Source-list entries deliberately not catalogued
   threat-mappings/  # One YAML record per SLSA v1.2 supply-chain threat
 
@@ -104,27 +107,34 @@ specs/              # Spec Kit feature workflow (spec/plan/tasks/research)
 .specify/           # Spec Kit configuration and templates
 ```
 
-## Current corpus (v1 seed)
+## Current corpus (v1.2 schema)
 
-- **25 project records**: 3 graduated, 5 incubating, 15 sandbox, 2 in
-  LF formation.
-- **12 working-group / committee records**: 9 active WGs, 1 archived WG,
-  the OpenSSF TAC, and the OpenSSF Governing Board.
+- **28 project records** spanning the OSSF supply-chain projects and
+  the SLSA tooling + in-toto neighbourhood (feature 005).
+- **12 working-group / committee records** including the OpenSSF TAC
+  and the OpenSSF Governing Board.
+- **6 artifact records** for output formats: SLSA Provenance,
+  in-toto Attestation, SBOM, VEX, SARIF, OSV Record.
 - **0 exclusions** (the source-doc enumeration has no non-project
-  entries that warrant exclusion in v1).
-- **84%** of project records carry a confirmed stewarding WG; the
-  remaining 16% are explicitly `unknown` with notes citing the
-  ossf/tac README retrieval as evidence of absence.
+  entries that warrant exclusion).
 - **54 threat-mapping records** spanning the SLSA v1.2 supply-chain
   threats taxonomy: 37 with at least one OSSF mitigation, 17 with
   `mitigations: []` (first-class gap representation).
 - **115 cell synopses** (≥1 per record × stage × persona cell) — short
   paragraphs explaining how each record applies to that specific
   (SDLC stage, persona) intersection. Drive the interactive explorer.
-- **12 generated outputs** under [`docs/generated/`](docs/generated/):
-  Markdown overview, TAC/Board summary, SLSA-aligned threats SVG,
-  four pillar SVGs (Secure Production / Distribution / Consumption /
-  Stewardship), and the **interactive architecture explorer** under
+- **11 relationships** spanning the SLSA / in-toto / SBOM
+  neighbourhood (10 confirmed): `produces`, `consumes`, `implements`,
+  `extends`. Outgoing + precomputed incoming index land in the
+  explorer's detail dialog.
+- **55 category-assignments** across the 8-value category enum
+  (`specification`, `tooling`, `best-practices`, `framework`,
+  `service`, `data-source`, `education`, `governance`). Drive the
+  explorer's chip filter and the gap-report generator.
+- **13 generated outputs** under [`docs/generated/`](docs/generated/):
+  Markdown overview, TAC/Board summary, **derived gap report** at
+  `gaps.md`, SLSA-aligned threats SVG, four pillar SVGs, and the
+  **interactive architecture explorer** under
   [`docs/generated/site/`](docs/generated/site/) (HTML + CSS + JS +
   bundled `data.json`).
 
@@ -142,7 +152,9 @@ python scripts/lint_corpus.py --list-needs-review
   appear only as source citations on other records.
 - Catalogue SIGs (sub-units within working groups) — deferred to a
   follow-up feature.
-- Generate HTML or raster output formats; v1 ships Markdown + SVG only.
+- Visualise the relationship graph as a network diagram. The detail
+  dialog and `gaps.md` list edges; a graph view is intentionally
+  deferred (research.md Decision: lists first, picture later).
 
 ## Contributing
 

@@ -63,6 +63,9 @@
   ],
   "records": [
     {
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "note": "Consumer-as-producer pattern; confirm scope.",
@@ -169,6 +172,9 @@
       "type": "working-group"
     },
     {
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "persona": "other",
@@ -230,6 +236,9 @@
       "aliases": [
         "OpenSSF Best Practices Badge",
         "CII Best Practices Badge"
+      ],
+      "categories": [
+        "best-practices"
       ],
       "cell_synopses": [
         {
@@ -326,6 +335,10 @@
       "aliases": [
         "Best Practices WG"
       ],
+      "categories": [
+        "best-practices",
+        "governance"
+      ],
       "cell_synopses": [
         {
           "persona": "software-producer",
@@ -393,6 +406,9 @@
       "type": "working-group"
     },
     {
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -485,6 +501,9 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "note": "Funder / policy framing is documented in Alpha-Omega material; confirm direct upstream statement.",
@@ -554,6 +573,9 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "note": "The build-stage placement is a deployment-pattern observation, not a stated upstream scope; confirm.",
@@ -623,6 +645,9 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "note": "Formation-stage project; upstream documentation not yet available.",
@@ -663,6 +688,9 @@
       "upstream_status": "unknown"
     },
     {
+      "categories": [
+        "specification"
+      ],
       "cell_synopses": [
         {
           "note": "Gemara's framing as repo-anchored governance modelling is recent; confirm scope with the project.",
@@ -720,6 +748,9 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "specification"
+      ],
       "cell_synopses": [
         {
           "persona": "software-producer",
@@ -777,6 +808,9 @@
       "upstream_status": "incubating"
     },
     {
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "note": "SDLC-stage tagging is a shoehorn per the constitution v1.1.0 note on governance records; confirm whether persona/stage placement should evolve.",
@@ -828,6 +862,9 @@
         "Governing Board",
         "GB"
       ],
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "persona": "other",
@@ -871,6 +908,9 @@
     {
       "aliases": [
         "Graph for Understanding Artifact Composition"
+      ],
+      "categories": [
+        "tooling"
       ],
       "cell_synopses": [
         {
@@ -988,6 +1028,9 @@
       "upstream_status": "incubating"
     },
     {
+      "categories": [
+        "specification"
+      ],
       "id": "in-toto",
       "kind": "project",
       "name": "in-toto",
@@ -1081,6 +1124,9 @@
       "summary": "The signed-envelope format that SLSA Provenance and other supply-chain\nattestations ship in. Defines the predicate/statement structure and\nsignature wrapper used by every conforming attestation.\n"
     },
     {
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "note": "Compliance-team framing is documented in marketing material; confirm specific upstream framing.",
@@ -1150,6 +1196,9 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "note": "Less common than producer-side build use; confirm whether to tag.",
@@ -1241,6 +1290,9 @@
       "aliases": [
         "OMS",
         "Model Signing"
+      ],
+      "categories": [
+        "specification"
       ],
       "cell_synopses": [
         {
@@ -1338,6 +1390,9 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "specification"
+      ],
       "cell_synopses": [
         {
           "note": "Same caveat as producer × consumer cell; confirm framing.",
@@ -1433,6 +1488,9 @@
       "aliases": [
         "ORBIT WG"
       ],
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "persona": "other",
@@ -1524,6 +1582,10 @@
     {
       "aliases": [
         "Open Source Project Security Baseline"
+      ],
+      "categories": [
+        "best-practices",
+        "specification"
       ],
       "cell_synopses": [
         {
@@ -1619,6 +1681,9 @@
     {
       "aliases": [
         "Open Source Cyber Reasoning System"
+      ],
+      "categories": [
+        "specification"
       ],
       "cell_synopses": [
         {
@@ -1747,6 +1812,10 @@
       "summary": "The serialised vulnerability-record format produced by OSV-aligned\ndatabases (osv.dev, GHSA, PyPA, Go vuln DB) and consumed by vuln\nscanners and SCA tools. Distinct from the `osv-schema` project, which\nis the authoring effort defining the format.\n"
     },
     {
+      "categories": [
+        "data-source",
+        "specification"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -1850,6 +1919,10 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "data-source",
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -1945,6 +2018,10 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "specification",
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -2039,6 +2116,9 @@
     {
       "aliases": [
         "RSTUF"
+      ],
+      "categories": [
+        "tooling"
       ],
       "cell_synopses": [
         {
@@ -2257,6 +2337,9 @@
       "summary": "A machine-readable inventory of the components contained in a software\nartifact. Multiple authoritative formats exist (CycloneDX, SPDX); this\nrecord models the SBOM concept itself rather than any single format.\n"
     },
     {
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -2351,6 +2434,9 @@
     {
       "aliases": [
         "Scorecard"
+      ],
+      "categories": [
+        "tooling"
       ],
       "cell_synopses": [
         {
@@ -2473,6 +2559,9 @@
       "upstream_status": "incubating"
     },
     {
+      "categories": [
+        "framework"
+      ],
       "cell_synopses": [
         {
           "note": "Formation-stage project; upstream documentation not yet available.",
@@ -2529,6 +2618,9 @@
       "upstream_status": "unknown"
     },
     {
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "note": "Archived WG; placement is historical context.",
@@ -2583,6 +2675,9 @@
       "type": "working-group"
     },
     {
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "persona": "software-distributor",
@@ -2664,6 +2759,9 @@
       "type": "working-group"
     },
     {
+      "categories": [
+        "specification"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -2737,6 +2835,10 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "governance",
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "persona": "software-producer",
@@ -2799,6 +2901,10 @@
       "type": "working-group"
     },
     {
+      "categories": [
+        "framework",
+        "service"
+      ],
       "cell_synopses": [
         {
           "note": "Not the central consumer-facing pattern; confirm if this should be tagged at all.",
@@ -2950,6 +3056,10 @@
       "aliases": [
         "Supply-chain Levels for Software Artifacts"
       ],
+      "categories": [
+        "best-practices",
+        "specification"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -3080,6 +3190,9 @@
       "upstream_status": "graduated"
     },
     {
+      "categories": [
+        "tooling"
+      ],
       "id": "slsa-github-generator",
       "kind": "project",
       "name": "slsa-github-generator",
@@ -3242,6 +3355,9 @@
       "summary": "Cryptographically attested record of how a software artifact was built,\nincluding the build platform identity, source revision, build\nparameters, and the resulting artifact digest.\n"
     },
     {
+      "categories": [
+        "tooling"
+      ],
       "id": "slsa-verifier",
       "kind": "project",
       "name": "slsa-verifier",
@@ -3334,6 +3450,9 @@
       "upstream_status": "unknown"
     },
     {
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -3446,6 +3565,9 @@
         "TAC",
         "OpenSSF TAC"
       ],
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "persona": "other",
@@ -3540,6 +3662,9 @@
       "summary": "A machine-readable statement asserting whether a known vulnerability\naffects a given software artifact (and under what conditions). Pairs\nwith SBOM and OSV records to reduce false-positive vuln signal.\n"
     },
     {
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -3623,6 +3748,9 @@
       "type": "working-group"
     },
     {
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",

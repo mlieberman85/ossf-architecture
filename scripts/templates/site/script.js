@@ -17,10 +17,15 @@ const state = {
   activePersona: DEFAULT_PERSONA,
   // Map of "<record-id>::<stage>" → boolean (expanded?)
   expandedCells: new Set(),
+  // Feature 005 US2: category filter chips. Empty Set = no filter active
+  // ("All" chip pressed); a non-empty Set means OR / any-of semantics —
+  // records whose `categories` intersect this Set remain visible.
+  activeCategories: new Set(),
 };
 
 const elements = {
   switcher: document.querySelector(".persona-switcher"),
+  categoryFilter: document.querySelector(".category-filter"),
   columns: document.getElementById("columns"),
   detail: document.getElementById("record-detail"),
 };
@@ -132,14 +137,32 @@ function renderPersonaSwitcher() {
   });
 }
 
+function recordPassesCategoryFilter(record) {
+  // Feature 005 FR-019: OR / any-of semantics. Empty filter shows all
+  // records (including those with no `categories` field). A non-empty
+  // filter requires at least one of the record's categories to be in
+  // the active set; records without `categories` are hidden when any
+  // chip is active.
+  if (state.activeCategories.size === 0) return true;
+  const recCats = record.categories || [];
+  if (recCats.length === 0) return false;
+  return recCats.some((c) => state.activeCategories.has(c));
+}
+
 function renderColumns() {
   const { sdlc_stages, records } = state.data;
   const persona = state.activePersona;
 
-  const matching = records.filter((r) => recordHasPersona(r, persona));
+  // Apply persona AND category filter (FR-020 — orthogonal composition).
+  const matching = records
+    .filter((r) => recordHasPersona(r, persona))
+    .filter(recordPassesCategoryFilter);
+
   if (matching.length === 0) {
-    elements.columns.innerHTML =
-      '<p class="empty-persona">No records carry this persona yet.</p>';
+    const msg = state.activeCategories.size === 0
+      ? "No records carry this persona yet."
+      : "No records match the current filter. Toggle a chip to see more.";
+    elements.columns.innerHTML = `<p class="empty-persona">${escapeHtml(msg)}</p>`;
     return;
   }
 
@@ -158,6 +181,17 @@ function renderColumns() {
   });
   elements.columns.querySelectorAll(".cell-name").forEach((btn) => {
     btn.addEventListener("click", () => openDetail(btn.dataset.recordId));
+  });
+}
+
+function renderCategoryFilter() {
+  if (!elements.categoryFilter) return;
+  elements.categoryFilter.querySelectorAll(".category-button").forEach((btn) => {
+    const value = btn.dataset.category;
+    const isActive = value === ""
+      ? state.activeCategories.size === 0
+      : state.activeCategories.has(value);
+    btn.setAttribute("aria-pressed", isActive ? "true" : "false");
   });
 }
 
@@ -440,6 +474,24 @@ elements.switcher.addEventListener("click", (ev) => {
   setPersonaInHash(btn.dataset.persona);
 });
 
+if (elements.categoryFilter) {
+  elements.categoryFilter.addEventListener("click", (ev) => {
+    const btn = ev.target.closest(".category-button");
+    if (!btn) return;
+    const value = btn.dataset.category;
+    if (value === "") {
+      // "All" chip — clear filter.
+      state.activeCategories.clear();
+    } else if (state.activeCategories.has(value)) {
+      state.activeCategories.delete(value);
+    } else {
+      state.activeCategories.add(value);
+    }
+    renderCategoryFilter();
+    renderColumns();
+  });
+}
+
 function applyRoute() {
   const route = routeFromHash();
   // Always render so a direct deep-link like #artifact/<id> on first
@@ -448,6 +500,7 @@ function applyRoute() {
   state.activePersona = route.persona;
   if (personaChanged) state.expandedCells.clear();
   renderPersonaSwitcher();
+  renderCategoryFilter();
   renderColumns();
   if (route.recordId) {
     openDetail(route.recordId);

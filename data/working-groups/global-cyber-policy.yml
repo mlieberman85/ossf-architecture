@@ -29,3 +29,4 @@ cell_synopses:
   status: needs-review
   note: SDLC-stage tagging is a shoehorn per the constitution v1.1.0 note on governance records; confirm
     whether persona/stage placement should evolve.
+categories: [governance]

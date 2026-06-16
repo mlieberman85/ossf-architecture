@@ -60,3 +60,4 @@ cell_synopses:
   synopsis: 'Most badge criteria operate at the source-repository layer: branch protection, code review,
     vulnerability reporting, and CI on commit. The badge effectively codifies source-stage producer hygiene.'
   status: confirmed
+categories: [best-practices]
