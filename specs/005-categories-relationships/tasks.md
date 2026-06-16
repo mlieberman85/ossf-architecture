@@ -152,13 +152,13 @@ description: "Task list for feature 005 — categories, relationships, and artif
 
 **Independent Test**: After US1+US2 ship, `make generate` produces `gaps.md` listing at least 3 distinct structural gaps drawn from real corpus data (SC-005).
 
-- [ ] T056 [P] [US3] Capture the T035, T040, and any other deferred relationship additions as follow-up bullets in `gaps.md`'s expected output — these intentionally surface as gaps if the parent record doesn't exist; document the assumption inside `data-model.md` if discovered to be wrong
-- [ ] T057 [US3] Create `scripts/generators/gaps.py` implementing four gap detectors per `data-model.md §7` and `contracts/gaps-md.contract.md`: specs-without-tooling, artifacts-with-producers-no-consumers, artifacts-with-consumers-no-producers, tools-with-no-flow; emit byte-stable Markdown via Jinja2; declare audiences `tac, governing-board, community` in the file header
-- [ ] T058 [US3] Create `scripts/templates/gaps.md.j2` rendering the four sections in fixed order with the entry templates from `contracts/gaps-md.contract.md`; sections with zero entries render `_No gaps detected._`
-- [ ] T059 [US3] In `scripts/generate.py`, replace the `gaps` target stub (from T018) with the real `gaps.py` dispatcher
-- [ ] T060 [US3] Update `scripts/templates/site/index.html.j2` footer to add a `gaps.md` link alongside the existing overview / tac_summary links
-- [ ] T061 [US3] Update `scripts/templates/site/no-js.html.j2` to add `gaps.md` to its document list (cross-references T049)
-- [ ] T062 [US3] Run `make generate && make verify-generated` and confirm `docs/generated/gaps.md` exists, contains the four required headings, and lists at least 3 distinct gaps total (SC-005)
+- [X] T056 [P] [US3] Capture the T035, T040, and any other deferred relationship additions as follow-up bullets in `gaps.md`'s expected output — these intentionally surface as gaps if the parent record doesn't exist; document the assumption inside `data-model.md` if discovered to be wrong
+- [X] T057 [US3] Create `scripts/generators/gaps.py` implementing four gap detectors per `data-model.md §7` and `contracts/gaps-md.contract.md`: specs-without-tooling, artifacts-with-producers-no-consumers, artifacts-with-consumers-no-producers, tools-with-no-flow; emit byte-stable Markdown via Jinja2; declare audiences `tac, governing-board, community` in the file header
+- [X] T058 [US3] Create `scripts/templates/gaps.md.j2` rendering the four sections in fixed order with the entry templates from `contracts/gaps-md.contract.md`; sections with zero entries render `_No gaps detected._`
+- [X] T059 [US3] In `scripts/generate.py`, replace the `gaps` target stub (from T018) with the real `gaps.py` dispatcher
+- [X] T060 [US3] Update `scripts/templates/site/index.html.j2` footer to add a `gaps.md` link alongside the existing overview / tac_summary links
+- [X] T061 [US3] Update `scripts/templates/site/no-js.html.j2` to add `gaps.md` to its document list (cross-references T049)
+- [X] T062 [US3] Run `make generate && make verify-generated` and confirm `docs/generated/gaps.md` exists, contains the four required headings, and lists at least 3 distinct gaps total (SC-005)
 
 **Checkpoint**: All three user stories functional; gaps.md is a usable curator + TAC worklist.
 
