@@ -30,8 +30,24 @@ DATA_DIR = REPO_ROOT / "data"
 
 PROJECTS_DIR = DATA_DIR / "projects"
 WORKING_GROUPS_DIR = DATA_DIR / "working-groups"
+ARTIFACTS_DIR = DATA_DIR / "artifacts"
 EXCLUSIONS_DIR = DATA_DIR / "exclusions"
 THREAT_MAPPINGS_DIR = DATA_DIR / "threat-mappings"
+
+# Feature 005 reserved tokens. The hash-route parser in the explorer
+# reserves "artifact" as a first-segment namespace (FR-022b). Persona
+# enum values MUST NOT collide with this token.
+RESERVED_HASH_TOKENS: set[str] = {"artifact"}
+PERSONA_VALUES: set[str] = {
+    "software-producer",
+    "software-distributor",
+    "software-consumer",
+    "other",
+}
+assert not (PERSONA_VALUES & RESERVED_HASH_TOKENS), (
+    "Persona enum collides with a reserved hash-route token: "
+    f"{PERSONA_VALUES & RESERVED_HASH_TOKENS}"
+)
 
 # SC-001 coverage: project count + exclusion count MUST equal the source-doc
 # enumeration. The count below is pinned to the 2026-06-03 snapshot recorded
@@ -175,6 +191,144 @@ def _check_cell_synopses_invariants(
     return errors
 
 
+def _check_artifact_placement_consistency(
+    artifacts: Iterable[Record],
+) -> list[str]:
+    """Both-or-neither placement on artifact records (FR-011 / spec edge case).
+
+    An artifact may carry both `sdlc_stages` and `personas` (then it renders
+    as a matrix cell entry, FR-022a) or neither (then it is relationship-only).
+    Declaring one without the other is a lint failure — the matrix needs both
+    to render a cell entry.
+    """
+    errors: list[str] = []
+    for rec in artifacts:
+        has_stages = bool(rec.data.get("sdlc_stages"))
+        has_personas = bool(rec.data.get("personas"))
+        if has_stages != has_personas:
+            missing = "personas" if has_stages else "sdlc_stages"
+            present = "sdlc_stages" if has_stages else "personas"
+            errors.append(
+                f"{rec.path}: artifact placement incomplete — has "
+                f"{present} but not {missing} (both or neither required)"
+            )
+    return errors
+
+
+def _detect_directed_cycles(
+    edges: dict[str, set[str]],
+) -> list[list[str]]:
+    """Return cycles in a directed graph using DFS three-colour marking.
+
+    Each cycle is returned as a list of node ids starting and ending at the
+    same node. Deterministic — sorts vertices and adjacency for stable output.
+    """
+    WHITE, GREY, BLACK = 0, 1, 2
+    colour: dict[str, int] = {v: WHITE for v in edges}
+    parent: dict[str, str | None] = {v: None for v in edges}
+    cycles: list[list[str]] = []
+    seen_cycle_signatures: set[tuple[str, ...]] = set()
+
+    def visit(node: str) -> None:
+        colour[node] = GREY
+        for nxt in sorted(edges.get(node, set())):
+            if nxt not in colour:
+                continue  # edge to a node not in the source-side index
+            if colour[nxt] == WHITE:
+                parent[nxt] = node
+                visit(nxt)
+            elif colour[nxt] == GREY:
+                # Found a back-edge node -> nxt; reconstruct the cycle.
+                cycle = [nxt, node]
+                walker = parent.get(node)
+                while walker is not None and walker != nxt:
+                    cycle.append(walker)
+                    walker = parent.get(walker)
+                cycle.append(nxt)
+                cycle.reverse()
+                signature = tuple(sorted(cycle))
+                if signature not in seen_cycle_signatures:
+                    seen_cycle_signatures.add(signature)
+                    cycles.append(cycle)
+        colour[node] = BLACK
+
+    for v in sorted(edges):
+        if colour[v] == WHITE:
+            visit(v)
+    return cycles
+
+
+def _check_relationship_invariants(
+    records: Iterable[Record],
+) -> tuple[list[str], list[str]]:
+    """Enforce FR-006/007/008/009 on relationships.
+
+    Returns (errors, warnings). Errors fail lint; warnings are reported on
+    stderr but do not change the exit code (per FR-009: extends cycles warn).
+    """
+    records_list = list(records)
+    all_ids = {r.data.get("id") for r in records_list if r.data.get("id")}
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    # Build per-verb adjacency for cycle detection (FR-009).
+    superseded_edges: dict[str, set[str]] = {rid: set() for rid in all_ids}
+    extends_edges: dict[str, set[str]] = {rid: set() for rid in all_ids}
+
+    for rec in records_list:
+        rec_id = rec.data.get("id")
+        rels = rec.data.get("relationships") or []
+        if not rels:
+            continue
+        seen_kind_target: set[tuple[str, str]] = set()
+        for i, rel in enumerate(rels):
+            if not isinstance(rel, dict):
+                continue
+            kind = rel.get("kind")
+            target = rel.get("target")
+            # FR-006: target resolves to a known record id.
+            if target not in all_ids:
+                errors.append(
+                    f"{rec.path}/relationships/{i}: target '{target}' "
+                    f"does not match any record id"
+                )
+                continue
+            # FR-007: no self-edges.
+            if target == rec_id:
+                errors.append(
+                    f"{rec.path}/relationships/{i}: self-relationship "
+                    f"(target equals own id '{rec_id}')"
+                )
+                continue
+            # FR-008: no duplicate (kind, target).
+            key = (kind, target)
+            if key in seen_kind_target:
+                errors.append(
+                    f"{rec.path}/relationships/{i}: duplicate "
+                    f"relationship ({kind} → {target})"
+                )
+                continue
+            seen_kind_target.add(key)
+            # Adjacency for cycle checks.
+            if kind == "superseded-by":
+                superseded_edges[rec_id].add(target)
+            elif kind == "extends":
+                extends_edges[rec_id].add(target)
+
+    # FR-009: superseded-by cycles fail.
+    for cycle in _detect_directed_cycles(superseded_edges):
+        errors.append(
+            "superseded-by cycle: " + " → ".join(cycle)
+        )
+    # FR-009: extends cycles warn but do not fail.
+    for cycle in _detect_directed_cycles(extends_edges):
+        warnings.append(
+            "extends cycle (warning, non-blocking): " + " → ".join(cycle)
+        )
+
+    return errors, warnings
+
+
 def _check_threat_mapping_invariants(
     threat_mappings: Iterable[Record],
     projects: Iterable[Record],
@@ -237,9 +391,12 @@ def main() -> int:
 
     projects = _load_records(PROJECTS_DIR, "project")
     working_groups = _load_records(WORKING_GROUPS_DIR, "working-group")
+    artifacts = _load_records(ARTIFACTS_DIR, "artifact")
     exclusions = _load_records(EXCLUSIONS_DIR, "exclusion")
     threat_mappings = _load_records(THREAT_MAPPINGS_DIR, "threat-mapping")
-    all_records = projects + working_groups + exclusions + threat_mappings
+    all_records = (
+        projects + working_groups + artifacts + exclusions + threat_mappings
+    )
 
     if args.list_needs_review:
         any_found = False
@@ -252,10 +409,20 @@ def main() -> int:
         return 0
 
     errors: list[str] = []
+    warnings: list[str] = []
     errors += _check_id_uniqueness_across_types(all_records)
     errors += _check_stewarded_by_referential_integrity(projects, working_groups)
     errors += _check_threat_mapping_invariants(threat_mappings, projects, working_groups)
-    errors += _check_cell_synopses_invariants(projects + working_groups)
+    errors += _check_cell_synopses_invariants(
+        projects + working_groups + artifacts
+    )
+    errors += _check_artifact_placement_consistency(artifacts)
+    # Relationships live on projects, WGs, and artifacts (feature 005).
+    rel_errors, rel_warnings = _check_relationship_invariants(
+        projects + working_groups + artifacts
+    )
+    errors += rel_errors
+    warnings += rel_warnings
 
     actual_coverage = len(projects) + len(exclusions)
     if actual_coverage != SOURCE_DOC_ENUM_COUNT:
@@ -282,15 +449,33 @@ def main() -> int:
         )
         return 1
 
+    # Counts (cell-synopses now also drawn from artifacts).
     synopsis_count = sum(
-        len(r.data.get("cell_synopses") or []) for r in projects + working_groups
+        len(r.data.get("cell_synopses") or [])
+        for r in projects + working_groups + artifacts
     )
+    relationship_count = sum(
+        len(r.data.get("relationships") or [])
+        for r in projects + working_groups + artifacts
+    )
+    category_assignment_count = sum(
+        len(r.data.get("categories") or [])
+        for r in projects + working_groups + artifacts
+    )
+
+    # Non-blocking warnings (FR-009 extends-cycle).
+    for w in warnings:
+        print(f"[lint] WARN: {w}", file=sys.stderr)
+
     print(
         f"[lint] OK ({len(projects)} project(s), "
         f"{len(working_groups)} working-group(s), "
+        f"{len(artifacts)} artifact(s), "
         f"{len(exclusions)} exclusion(s), "
         f"{len(threat_mappings)} threat-mapping(s), "
-        f"{synopsis_count} cell-synopsis(es))"
+        f"{synopsis_count} cell-synopsis(es), "
+        f"{relationship_count} relationship(s), "
+        f"{category_assignment_count} category-assignment(s))"
     )
     return 0
 

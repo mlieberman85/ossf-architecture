@@ -23,7 +23,7 @@ import sys
 
 from generators import jinja_environment, load_all, write_outputs
 
-TARGETS = ("overview", "tac-summary", "slsa-threats", "pillars", "site", "all")
+TARGETS = ("overview", "tac-summary", "slsa-threats", "pillars", "site", "gaps", "all")
 
 
 def main() -> int:
@@ -82,6 +82,17 @@ def main() -> int:
             outputs.extend(site.render(records, env))
         except ImportError:
             print("[generate] site generator not yet implemented; skipping",
+                  file=sys.stderr)
+
+    if "gaps" in selected:
+        try:
+            from generators import gaps
+            outputs.extend(gaps.render(records, env))
+        except ImportError:
+            # Feature 005 US3 will land this generator. Until then, the
+            # 'all' target silently skips it so the rest of the pipeline
+            # stays green.
+            print("[generate] gaps generator not yet implemented; skipping",
                   file=sys.stderr)
 
     if not outputs:

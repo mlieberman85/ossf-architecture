@@ -59,6 +59,10 @@ def load_working_groups() -> list[dict[str, Any]]:
     return _load_dir(DATA_DIR / "working-groups")
 
 
+def load_artifacts() -> list[dict[str, Any]]:
+    return _load_dir(DATA_DIR / "artifacts")
+
+
 def load_threat_mappings() -> list[dict[str, Any]]:
     return _load_dir(DATA_DIR / "threat-mappings")
 
@@ -72,6 +76,7 @@ def load_all() -> dict[str, list[dict[str, Any]]]:
     return {
         "projects": load_projects(),
         "working_groups": load_working_groups(),
+        "artifacts": load_artifacts(),
         "threat_mappings": load_threat_mappings(),
         "exclusions": load_exclusions(),
     }

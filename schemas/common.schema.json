@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Common definitions for the OSSF architecture corpus (v1)",
+  "title": "Common definitions for the OSSF architecture corpus (v1.2)",
   "description": "Shared types referenced by project, working-group, and exclusion schemas.",
   "$defs": {
     "identifier": {
@@ -126,6 +126,55 @@
           "type": "array",
           "items": { "$ref": "#/$defs/source_citation" },
           "minItems": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "needs-review" } }, "required": ["status"] },
+          "then": { "required": ["note"] }
+        }
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "specification",
+        "tooling",
+        "best-practices",
+        "framework",
+        "service",
+        "data-source",
+        "education",
+        "governance"
+      ]
+    },
+    "relationship_kind": {
+      "type": "string",
+      "enum": [
+        "implements",
+        "produces",
+        "consumes",
+        "extends",
+        "superseded-by"
+      ]
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "target", "status", "sources"],
+      "properties": {
+        "kind": { "$ref": "#/$defs/relationship_kind" },
+        "target": { "$ref": "#/$defs/identifier" },
+        "status": { "$ref": "#/$defs/classification_status" },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/source_citation" }
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
         }
       },
       "allOf": [

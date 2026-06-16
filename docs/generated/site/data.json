@@ -1,4 +1,38 @@
 {
+  "categories": [
+    {
+      "display": "Best Practices",
+      "value": "best-practices"
+    },
+    {
+      "display": "Data Source",
+      "value": "data-source"
+    },
+    {
+      "display": "Education",
+      "value": "education"
+    },
+    {
+      "display": "Framework",
+      "value": "framework"
+    },
+    {
+      "display": "Governance",
+      "value": "governance"
+    },
+    {
+      "display": "Service",
+      "value": "service"
+    },
+    {
+      "display": "Specification",
+      "value": "specification"
+    },
+    {
+      "display": "Tooling",
+      "value": "tooling"
+    }
+  ],
   "manifest": {
     "audiences": [
       "end-user",
@@ -7,7 +41,7 @@
       "governing-board"
     ],
     "generated_by": "scripts/generators/site.py",
-    "schema_set": "v1.1"
+    "schema_set": "v1.2"
   },
   "personas": [
     {
@@ -2962,6 +2996,33 @@
       "stewarded_by_status": "confirmed",
       "summary": "Enables continuous software delivery onto air-gapped, disconnected, or otherwise constrained systems by bundling applications and their dependencies into portable packages.",
       "upstream_status": "sandbox"
+    }
+  ],
+  "relationship_kinds": [
+    {
+      "incoming_display": "consumed by",
+      "kind": "consumes",
+      "outgoing_display": "consumes"
+    },
+    {
+      "incoming_display": "extended by",
+      "kind": "extends",
+      "outgoing_display": "extends"
+    },
+    {
+      "incoming_display": "implemented by",
+      "kind": "implements",
+      "outgoing_display": "implements"
+    },
+    {
+      "incoming_display": "produced by",
+      "kind": "produces",
+      "outgoing_display": "produces"
+    },
+    {
+      "incoming_display": "supersedes",
+      "kind": "superseded-by",
+      "outgoing_display": "superseded by"
     }
   ],
   "sdlc_stages": [

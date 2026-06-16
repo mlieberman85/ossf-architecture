@@ -38,6 +38,7 @@ fi
 
 _validate_dir "data/projects" "schemas/project.schema.json" "projects"
 _validate_dir "data/working-groups" "schemas/working-group.schema.json" "working-groups"
+_validate_dir "data/artifacts" "schemas/artifact.schema.json" "artifacts"
 _validate_dir "data/exclusions" "schemas/exclusion.schema.json" "exclusions"
 _validate_dir "data/threat-mappings" "schemas/threat-mapping.schema.json" "threat-mappings"
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "OSSF Working Group / Committee / SIG record (v1.1)",
+  "title": "OSSF Working Group / Committee / SIG record (v1.2)",
   "description": "One catalogued OSSF organisational unit. One record per file under data/working-groups/.",
   "type": "object",
   "additionalProperties": false,
@@ -58,6 +58,15 @@
     "cell_synopses": {
       "type": "array",
       "items": { "$ref": "common.schema.json#/$defs/cell_synopsis" }
+    },
+    "categories": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/category" }
+    },
+    "relationships": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/relationship" }
     }
   }
 }
