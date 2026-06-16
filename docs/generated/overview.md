@@ -40,6 +40,7 @@ against the upstream documentation.
 | **Gemara** | `sandbox` | source ⚠ | other, software-producer ⚠ | unknown ⚠ |
 | **gittuf** | `incubating` | source | software-producer | Supply Chain Integrity |
 | **GUAC** | `incubating` | consumer ⚠, dependencies | software-consumer, software-producer ⚠ | Supply Chain Integrity |
+| **in-toto** | `unknown` | build ⚠ | software-producer ⚠ | unknown ⚠ |
 | **Minder** | `sandbox` | source | other ⚠, software-producer | ORBIT (Open Resources for Baselines, Interoperability, and Tooling) |
 | **OpenBao** | `sandbox` | build ⚠, consumer | software-consumer, software-producer | unknown ⚠ |
 | **OpenSSF Model Signing** | `sandbox` | build, distribution | software-consumer, software-producer | AI/ML Security |
@@ -56,6 +57,8 @@ against the upstream documentation.
 | **Security Insights** | `sandbox` | source | software-consumer, software-producer | ORBIT (Open Resources for Baselines, Interoperability, and Tooling) |
 | **Sigstore** | `graduated` | build, consumer ⚠, distribution | software-consumer, software-distributor, software-producer | OpenSSF Technical Advisory Council |
 | **SLSA** | `graduated` | build, distribution ⚠ | software-consumer, software-producer | Supply Chain Integrity |
+| **slsa-github-generator** | `unknown` | build ⚠ | software-producer ⚠ | unknown ⚠ |
+| **slsa-verifier** | `unknown` | build ⚠, distribution ⚠ | software-consumer ⚠, software-producer ⚠ | unknown ⚠ |
 | **Zarf** | `sandbox` | consumer, distribution | software-consumer, software-distributor ⚠ | Supply Chain Integrity |
 
 ## OSSF Working Groups, Committees, and SIGs

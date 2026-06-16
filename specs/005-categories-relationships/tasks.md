@@ -73,43 +73,43 @@ description: "Task list for feature 005 — categories, relationships, and artif
 
 ### Site runtime — relationships and artifact routing
 
-- [ ] T020 [US1] In `scripts/templates/site/script.js`, extend the hash-route parser per `research.md` Decision 5 — recognise `#artifact/<id>` as a dedicated namespace; recognise the four persona prefixes as before; treat any other first segment as invalid and render the explorer with no detail dialog open and the default persona (`software-producer`) active
-- [ ] T021 [US1] In `scripts/templates/site/script.js`, render the **Outgoing relationships** section in the record detail dialog from `record.relationships`, using `relationship_kinds[k].outgoing_display` for the verb and linking each target to its detail panel (`#<persona>/<id>` or `#artifact/<id>` per the target's placement)
-- [ ] T022 [US1] In `scripts/templates/site/script.js`, render the **Incoming relationships** section in the record detail dialog from `record.incoming`, using `relationship_kinds[k].incoming_display`; omit the whole section when `record.incoming` is empty/absent
-- [ ] T023 [US1] In `scripts/templates/site/script.js`, ensure clicking a relationship link inside an open dialog routes to the target's panel (dialog content swap + hash update + focus management)
-- [ ] T024 [P] [US1] In `scripts/templates/site/style.css`, add styles for `.relationships-section`, `.relationships-list`, `.relationship-entry`, and an `.artifact-badge` per `research.md` Decision 7 (italic name + small uppercase badge with `--artifact-accent` muted purple variable); add a visual cue for `needs-review` relationship entries mirroring the existing `needs-review` cell styling
-- [ ] T025 [US1] In `scripts/generators/site.py`, render artifact records in the matrix grid when both `sdlc_stages` and `personas` are declared (FR-022a) — emit them in the same per-cell list as projects/WGs but with `kind: "artifact"` flowing through so the JS renders the badge; matrix entries continue to sort by `id`
+- [X] T020 [US1] In `scripts/templates/site/script.js`, extend the hash-route parser per `research.md` Decision 5 — recognise `#artifact/<id>` as a dedicated namespace; recognise the four persona prefixes as before; treat any other first segment as invalid and render the explorer with no detail dialog open and the default persona (`software-producer`) active
+- [X] T021 [US1] In `scripts/templates/site/script.js`, render the **Outgoing relationships** section in the record detail dialog from `record.relationships`, using `relationship_kinds[k].outgoing_display` for the verb and linking each target to its detail panel (`#<persona>/<id>` or `#artifact/<id>` per the target's placement)
+- [X] T022 [US1] In `scripts/templates/site/script.js`, render the **Incoming relationships** section in the record detail dialog from `record.incoming`, using `relationship_kinds[k].incoming_display`; omit the whole section when `record.incoming` is empty/absent
+- [X] T023 [US1] In `scripts/templates/site/script.js`, ensure clicking a relationship link inside an open dialog routes to the target's panel (dialog content swap + hash update + focus management)
+- [X] T024 [P] [US1] In `scripts/templates/site/style.css`, add styles for `.relationships-section`, `.relationships-list`, `.relationship-entry`, and an `.artifact-badge` per `research.md` Decision 7 (italic name + small uppercase badge with `--artifact-accent` muted purple variable); add a visual cue for `needs-review` relationship entries mirroring the existing `needs-review` cell styling
+- [X] T025 [US1] In `scripts/generators/site.py`, render artifact records in the matrix grid when both `sdlc_stages` and `personas` are declared (FR-022a) — emit them in the same per-cell list as projects/WGs but with `kind: "artifact"` flowing through so the JS renders the badge; matrix entries continue to sort by `id`
 
 ### Seed data — artifact records
 
-- [ ] T026 [P] [US1] Create `data/artifacts/slsa-provenance.yml` per the example in `data-model.md §8.1` — placed at `(build, software-producer)`, status `needs-review`, sources cite SLSA spec
-- [ ] T027 [P] [US1] Create `data/artifacts/in-toto-attestation.yml` per `data-model.md §8.3` — relationship-only (no `sdlc_stages`/`personas`), `categories: [specification]`
-- [ ] T028 [P] [US1] Create `data/artifacts/sbom.yml` — placed at `(distribution, software-distributor)` and `(consumer, software-consumer)`, status `needs-review`, sources cite the umbrella SBOM spec
-- [ ] T029 [P] [US1] Create `data/artifacts/vex.yml` — placed at `(consumer, software-consumer)`, status `needs-review`, sources cite the VEX spec
-- [ ] T030 [P] [US1] Create `data/artifacts/sarif.yml` — placed at `(source, software-producer)`, status `needs-review`, sources cite the OASIS SARIF spec
-- [ ] T031 [P] [US1] Create `data/artifacts/osv-record.yml` — `name: "OSV Record (vulnerability record format)"` with a summary that explicitly contrasts with the existing `data/projects/osv-schema.yml` project record (artifact = the record format produced/consumed by tooling; project = the schema-authoring effort). Placed at `(dependencies, software-consumer)`, status `needs-review`, sources cite the OSV schema. Include `relationships: [{kind: extends, target: osv-schema, status: confirmed, sources: [...]}]` so the artifact ↔ project linkage is modelled (also contributes one confirmed edge toward SC-003).
+- [X] T026 [P] [US1] Create `data/artifacts/slsa-provenance.yml` per the example in `data-model.md §8.1` — placed at `(build, software-producer)`, status `needs-review`, sources cite SLSA spec
+- [X] T027 [P] [US1] Create `data/artifacts/in-toto-attestation.yml` per `data-model.md §8.3` — relationship-only (no `sdlc_stages`/`personas`), `categories: [specification]`
+- [X] T028 [P] [US1] Create `data/artifacts/sbom.yml` — placed at `(distribution, software-distributor)` and `(consumer, software-consumer)`, status `needs-review`, sources cite the umbrella SBOM spec
+- [X] T029 [P] [US1] Create `data/artifacts/vex.yml` — placed at `(consumer, software-consumer)`, status `needs-review`, sources cite the VEX spec
+- [X] T030 [P] [US1] Create `data/artifacts/sarif.yml` — placed at `(source, software-producer)`, status `needs-review`, sources cite the OASIS SARIF spec
+- [X] T031 [P] [US1] Create `data/artifacts/osv-record.yml` — `name: "OSV Record (vulnerability record format)"` with a summary that explicitly contrasts with the existing `data/projects/osv-schema.yml` project record (artifact = the record format produced/consumed by tooling; project = the schema-authoring effort). Placed at `(dependencies, software-consumer)`, status `needs-review`, sources cite the OSV schema. Include `relationships: [{kind: extends, target: osv-schema, status: confirmed, sources: [...]}]` so the artifact ↔ project linkage is modelled (also contributes one confirmed edge toward SC-003).
 
 ### Seed data — new project records needed for the worked example
 
-- [ ] T032 [P] [US1] If not already present, create `data/projects/slsa-github-generator.yml` — minimal record with `id`, `name`, `summary`, `sources`, `sdlc_stages: [build]`, `personas: [software-producer]`, `upstream_status`, `stewarded_by` — all classifications `needs-review`
-- [ ] T033 [P] [US1] If not already present, create `data/projects/slsa-verifier.yml` — minimal record analogous to T032, `sdlc_stages: [build, distribution]`, `personas: [software-producer, software-consumer]`, all `needs-review`
-- [ ] T033a [P] [US1] Create `data/projects/in-toto.yml` — minimal record with `id`, `name: in-toto`, `summary`, `sources` citing the in-toto specification, `sdlc_stages: [build]`, `personas: [software-producer]`, `upstream_status`, `stewarded_by`. All classifications `needs-review`. Required so the in-toto-attestation artifact (T027) has a producer (unblocks T035 and keeps SC-003 reachable).
+- [X] T032 [P] [US1] If not already present, create `data/projects/slsa-github-generator.yml` — minimal record with `id`, `name`, `summary`, `sources`, `sdlc_stages: [build]`, `personas: [software-producer]`, `upstream_status`, `stewarded_by` — all classifications `needs-review`
+- [X] T033 [P] [US1] If not already present, create `data/projects/slsa-verifier.yml` — minimal record analogous to T032, `sdlc_stages: [build, distribution]`, `personas: [software-producer, software-consumer]`, all `needs-review`
+- [X] T033a [P] [US1] Create `data/projects/in-toto.yml` — minimal record with `id`, `name: in-toto`, `summary`, `sources` citing the in-toto specification, `sdlc_stages: [build]`, `personas: [software-producer]`, `upstream_status`, `stewarded_by`. All classifications `needs-review`. Required so the in-toto-attestation artifact (T027) has a producer (unblocks T035 and keeps SC-003 reachable).
 
 ### Seed data — relationships (≥10 confirmed; the rest needs-review)
 
-- [ ] T034 [US1] Add `relationships: [produces slsa-provenance (confirmed)]` to `data/projects/slsa.yml`; cite SLSA provenance spec; depends on T026
-- [ ] T035 [US1] Add `relationships: [produces in-toto-attestation (confirmed)]` to `data/projects/in-toto.yml`; cite in-toto attestation framework; depends on T027 and T033a
-- [ ] T036 [US1] Add `relationships: [implements slsa (confirmed), produces slsa-provenance (confirmed)]` to `data/projects/slsa-github-generator.yml`; depends on T032
-- [ ] T037 [US1] Add `relationships: [implements slsa (confirmed), consumes slsa-provenance (confirmed)]` to `data/projects/slsa-verifier.yml`; depends on T033
-- [ ] T038 [US1] Add `relationships: [consumes slsa-provenance (confirmed), consumes sbom (confirmed)]` to `data/projects/guac.yml`; depends on T026, T028
-- [ ] T039 [US1] Add `relationships: [produces sarif (confirmed)]` to `data/projects/scorecard.yml`; depends on T030
-- [ ] T040 [US1] Add `relationships: [consumes osv-record (needs-review)]` to a dependency-aware project record that already exists in the corpus (e.g., the existing `data/projects/osv-schema.yml` is a candidate as the schema's reference implementation, or any other project that genuinely consumes OSV records). If no existing record fits, intentionally leave the consumer side empty so `osv-record` surfaces in `gaps.md` under "Artifacts with producers but no consumers" — that's a *correct* gap, not a task failure. Depends on T031.
+- [X] T034 [US1] Add `relationships: [produces slsa-provenance (confirmed)]` to `data/projects/slsa.yml`; cite SLSA provenance spec; depends on T026
+- [X] T035 [US1] Add `relationships: [produces in-toto-attestation (confirmed)]` to `data/projects/in-toto.yml`; cite in-toto attestation framework; depends on T027 and T033a
+- [X] T036 [US1] Add `relationships: [implements slsa (confirmed), produces slsa-provenance (confirmed)]` to `data/projects/slsa-github-generator.yml`; depends on T032
+- [X] T037 [US1] Add `relationships: [implements slsa (confirmed), consumes slsa-provenance (confirmed)]` to `data/projects/slsa-verifier.yml`; depends on T033
+- [X] T038 [US1] Add `relationships: [consumes slsa-provenance (confirmed), consumes sbom (confirmed)]` to `data/projects/guac.yml`; depends on T026, T028
+- [X] T039 [US1] Add `relationships: [produces sarif (confirmed)]` to `data/projects/scorecard.yml`; depends on T030
+- [X] T040 [US1] Add `relationships: [consumes osv-record (needs-review)]` to a dependency-aware project record that already exists in the corpus (e.g., the existing `data/projects/osv-schema.yml` is a candidate as the schema's reference implementation, or any other project that genuinely consumes OSV records). If no existing record fits, intentionally leave the consumer side empty so `osv-record` surfaces in `gaps.md` under "Artifacts with producers but no consumers" — that's a *correct* gap, not a task failure. Depends on T031.
 
 ### Validation, generation, and smoke test
 
-- [ ] T041 [US1] Run `make validate && python scripts/lint_corpus.py` and confirm the new artifact records validate, the relationships pass all four invariants, and the OK-line shows updated counts (≥6 artifacts, ≥10 relationships)
-- [ ] T042 [US1] Run `make generate && make verify-generated` and confirm `docs/generated/site/data.json` carries the new categories/relationships/incoming/artifact-records payload byte-stably
-- [ ] T043 [US1] Manual smoke test of SC-004 per `quickstart.md §"Smoke test"` — open `docs/generated/site/index.html`, navigate to SLSA, confirm at least one outgoing + one incoming edge render; click the SLSA Provenance link and confirm the artifact detail panel opens
+- [X] T041 [US1] Run `make validate && python scripts/lint_corpus.py` and confirm the new artifact records validate, the relationships pass all four invariants, and the OK-line shows updated counts (≥6 artifacts, ≥10 relationships)
+- [X] T042 [US1] Run `make generate && make verify-generated` and confirm `docs/generated/site/data.json` carries the new categories/relationships/incoming/artifact-records payload byte-stably
+- [X] T043 [US1] Manual smoke test of SC-004 per `quickstart.md §"Smoke test"` — open `docs/generated/site/index.html`, navigate to SLSA, confirm at least one outgoing + one incoming edge render; click the SLSA Provenance link and confirm the artifact detail panel opens
 
 **Checkpoint**: User Story 1 is functional and demoable. The explorer answers "who produces SLSA Provenance? who consumes it?" without categories or gap reporting.
 

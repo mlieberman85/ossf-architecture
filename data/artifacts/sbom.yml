@@ -1,0 +1,40 @@
+id: sbom
+name: Software Bill of Materials
+aliases:
+- SBOM
+summary: |
+  A machine-readable inventory of the components contained in a software
+  artifact. Multiple authoritative formats exist (CycloneDX, SPDX); this
+  record models the SBOM concept itself rather than any single format.
+sources:
+- url: https://www.cisa.gov/sbom
+  description: CISA SBOM resource hub — definitions, minimum elements, and adoption guidance.
+- url: https://www.ntia.gov/SBOM
+  description: NTIA SBOM minimum elements report — the umbrella definition referenced by both CycloneDX and SPDX.
+categories: [specification]
+sdlc_stages:
+- value: distribution
+  status: needs-review
+  note: SBOMs are typically published alongside distributed artifacts so downstream consumers can audit components.
+  sources:
+  - url: https://www.cisa.gov/sbom
+    description: SBOMs accompany distributed releases for consumer audit.
+- value: consumer
+  status: needs-review
+  note: Consumers ingest SBOMs to evaluate dependency and license risk before adoption.
+  sources:
+  - url: https://www.cisa.gov/sbom
+    description: Consumer-side SBOM use cases (vuln correlation, compliance).
+personas:
+- value: software-distributor
+  status: needs-review
+  note: Registries and package forges ship SBOMs alongside artifacts.
+  sources:
+  - url: https://www.cisa.gov/sbom
+    description: Distribution-side SBOM publication is part of the SBOM lifecycle.
+- value: software-consumer
+  status: needs-review
+  note: End consumers (manufacturers, end users) read SBOMs to evaluate what they depend on.
+  sources:
+  - url: https://www.cisa.gov/sbom
+    description: Consumer-side SBOM use cases.

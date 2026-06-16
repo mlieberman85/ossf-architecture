@@ -1,0 +1,44 @@
+id: slsa-github-generator
+name: slsa-github-generator
+summary: |
+  Reference implementations of SLSA Level 3 build provenance generators
+  for GitHub Actions. Produces signed in-toto attestations bound to the
+  builder identity per the SLSA build track.
+sdlc_stages:
+- value: build
+  status: needs-review
+  note: Tool runs at build time inside CI to emit SLSA Provenance for the produced artefact.
+  sources:
+  - url: https://github.com/slsa-framework/slsa-github-generator
+    description: Repository README — the tool generates SLSA Level 3 provenance during the GitHub Actions build job.
+upstream_status: unknown
+personas:
+- value: software-producer
+  status: needs-review
+  note: Producers (maintainers, CI authors) install the generator into their build workflows; consumers do not run it.
+  sources:
+  - url: https://github.com/slsa-framework/slsa-github-generator
+    description: Audience is producers integrating SLSA into GitHub-Actions-based builds.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: |
+  Lives under the slsa-framework GitHub org; OSSF stewardship not yet
+  researched. Likely shares stewardship with the SLSA project itself.
+sources:
+- url: https://github.com/slsa-framework/slsa-github-generator
+  description: Project repository — reference implementation of SLSA L3 provenance generation for GitHub Actions.
+- url: https://slsa.dev/spec/v1.0/build-track
+  description: SLSA build-track spec the tool implements.
+relationships:
+- kind: implements
+  target: slsa
+  status: confirmed
+  sources:
+  - url: https://github.com/slsa-framework/slsa-github-generator
+    description: Repository README states the generator implements SLSA build track requirements.
+- kind: produces
+  target: slsa-provenance
+  status: confirmed
+  sources:
+  - url: https://github.com/slsa-framework/slsa-github-generator
+    description: Generator's purpose is to emit SLSA Provenance attestations for built artefacts.

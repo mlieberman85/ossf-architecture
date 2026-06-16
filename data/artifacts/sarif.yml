@@ -1,0 +1,28 @@
+id: sarif
+name: SARIF
+aliases:
+- Static Analysis Results Interchange Format
+summary: |
+  An OASIS standard JSON format for representing static analysis tool
+  results. Consumed by code-scanning UIs (e.g. GitHub Code Scanning) and
+  produced by linters, scanners, and policy tools such as Scorecard.
+sources:
+- url: https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html
+  description: SARIF v2.1.0 OASIS standard — the authoritative format specification.
+- url: https://sarifweb.azurewebsites.net/
+  description: SARIF community site — schemas, viewers, and producer/consumer registry.
+categories: [specification]
+sdlc_stages:
+- value: source
+  status: needs-review
+  note: SARIF is primarily produced by source-level analysis tools (linters, code scanners, Scorecard) running on repos and consumed in code-review UIs.
+  sources:
+  - url: https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html
+    description: SARIF results from source-level static analysis.
+personas:
+- value: software-producer
+  status: needs-review
+  note: Producers run analyzers in CI and review SARIF output during development; downstream consumption is rare for SARIF specifically.
+  sources:
+  - url: https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html
+    description: Primary SARIF audience is the developer/producer.

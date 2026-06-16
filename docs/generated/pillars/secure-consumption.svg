@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="442" viewBox="0 0 1500 442" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="464" viewBox="0 0 1500 464" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
   <metadata>
     <audiences>end-user community tac governing-board</audiences>
     <generated_by>scripts/generators/pillars.py</generated_by>
@@ -22,12 +22,12 @@
 
   <defs>
     <clipPath id="col-clip-secure-consumption">
-      <rect x="0" y="0" width="211" height="442" />
+      <rect x="0" y="0" width="211" height="464" />
     </clipPath>
   </defs>
 
   <text class="title" x="30" y="40">Secure Consumption</text>
-  <text class="subtitle" x="30" y="62">Pillar id: <tspan font-family="monospace">secure-consumption</tspan> · persona-axis value: <tspan font-family="monospace">software-consumer</tspan> · 20 distinct OSSF records on this pillar.</text>
+  <text class="subtitle" x="30" y="62">Pillar id: <tspan font-family="monospace">secure-consumption</tspan> · persona-axis value: <tspan font-family="monospace">software-consumer</tspan> · 21 distinct OSSF records on this pillar.</text>
   <text class="subtitle" x="30" y="80">A record appears in a column iff its <tspan font-family="monospace">sdlc_stages</tspan> includes that stage AND its <tspan font-family="monospace">personas</tspan> includes <tspan font-family="monospace">software-consumer</tspan> (strict transpose; no curator overrides).</text>
   <text class="legend" x="30" y="96">Italic record names are <tspan font-family="monospace">needs-review</tspan> on at least one matching axis classification. Records with <tspan font-family="monospace">upstream_status: unknown</tspan> render in amber italic.</text>
 
@@ -48,7 +48,7 @@
   <g transform="translate(516, 110)">
     <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
     <text class="column-header" x="111" y="26" text-anchor="middle">build</text>
-    <rect x="0" y="40" width="223" height="214" rx="4" class="column-body" />
+    <rect x="0" y="40" width="223" height="236" rx="4" class="column-body" />
 <text class="row-name" x="10" y="58" clip-path="url(#col-clip-secure-consumption)">AI/ML Security<title>AI/ML Security (ai-ml-security)</title></text>
 <text class="row-name-nr" x="10" y="80" clip-path="url(#col-clip-secure-consumption)">OpenBao ?<title>OpenBao (openbao) — needs-review</title></text>
 <text class="row-name" x="10" y="102" clip-path="url(#col-clip-secure-consumption)">OpenSSF Model Signing<title>OpenSSF Model Signing (openssf-model-signing)</title></text>
@@ -57,12 +57,13 @@
 <text class="row-name-nr" x="10" y="168" clip-path="url(#col-clip-secure-consumption)">OpenSSF Scorecard ?<title>OpenSSF Scorecard (scorecard) — needs-review</title></text>
 <text class="row-name" x="10" y="190" clip-path="url(#col-clip-secure-consumption)">Sigstore<title>Sigstore (sigstore)</title></text>
 <text class="row-name" x="10" y="212" clip-path="url(#col-clip-secure-consumption)">SLSA<title>SLSA (slsa)</title></text>
-<text class="row-name" x="10" y="234" clip-path="url(#col-clip-secure-consumption)">Supply Chain Integrity<title>Supply Chain Integrity (supply-chain-integrity)</title></text>
+<text class="row-name-unknown" x="10" y="234" clip-path="url(#col-clip-secure-consumption)">slsa-verifier ?<title>slsa-verifier (slsa-verifier) — needs-review</title></text>
+<text class="row-name" x="10" y="256" clip-path="url(#col-clip-secure-consumption)">Supply Chain Integrity<title>Supply Chain Integrity (supply-chain-integrity)</title></text>
 </g>
   <g transform="translate(759, 110)">
     <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
     <text class="column-header" x="111" y="26" text-anchor="middle">distribution</text>
-    <rect x="0" y="40" width="223" height="258" rx="4" class="column-body" />
+    <rect x="0" y="40" width="223" height="280" rx="4" class="column-body" />
 <text class="row-name-nr" x="10" y="58" clip-path="url(#col-clip-secure-consumption)">AI/ML Security ?<title>AI/ML Security (ai-ml-security) — needs-review</title></text>
 <text class="row-name-nr" x="10" y="80" clip-path="url(#col-clip-secure-consumption)">Bomctl ?<title>Bomctl (bomctl) — needs-review</title></text>
 <text class="row-name" x="10" y="102" clip-path="url(#col-clip-secure-consumption)">OpenSSF Model Signing<title>OpenSSF Model Signing (openssf-model-signing)</title></text>
@@ -72,8 +73,9 @@
 <text class="row-name-nr" x="10" y="190" clip-path="url(#col-clip-secure-consumption)">SBOMit ?<title>SBOMit (sbomit) — needs-review</title></text>
 <text class="row-name" x="10" y="212" clip-path="url(#col-clip-secure-consumption)">Sigstore<title>Sigstore (sigstore)</title></text>
 <text class="row-name-nr" x="10" y="234" clip-path="url(#col-clip-secure-consumption)">SLSA ?<title>SLSA (slsa) — needs-review</title></text>
-<text class="row-name" x="10" y="256" clip-path="url(#col-clip-secure-consumption)">Supply Chain Integrity<title>Supply Chain Integrity (supply-chain-integrity)</title></text>
-<text class="row-name" x="10" y="278" clip-path="url(#col-clip-secure-consumption)">Zarf<title>Zarf (zarf)</title></text>
+<text class="row-name-unknown" x="10" y="256" clip-path="url(#col-clip-secure-consumption)">slsa-verifier ?<title>slsa-verifier (slsa-verifier) — needs-review</title></text>
+<text class="row-name" x="10" y="278" clip-path="url(#col-clip-secure-consumption)">Supply Chain Integrity<title>Supply Chain Integrity (supply-chain-integrity)</title></text>
+<text class="row-name" x="10" y="300" clip-path="url(#col-clip-secure-consumption)">Zarf<title>Zarf (zarf)</title></text>
 </g>
   <g transform="translate(1002, 110)">
     <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
@@ -100,5 +102,5 @@
 <text class="row-name" x="10" y="190" clip-path="url(#col-clip-secure-consumption)">Vulnerability Disclosures<title>Vulnerability Disclosures (vulnerability-disclosures)</title></text>
 </g>
 
-  <text class="footer" x="30" y="422">Generated from data/projects/ and data/working-groups/ — see ../../specs/002-audience-doc-generation/data-model.md for the pillar membership rule.</text>
+  <text class="footer" x="30" y="444">Generated from data/projects/ and data/working-groups/ — see ../../specs/002-audience-doc-generation/data-model.md for the pillar membership rule.</text>
 </svg>

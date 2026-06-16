@@ -1,0 +1,39 @@
+id: in-toto
+name: in-toto
+summary: |
+  A framework for cryptographically attesting supply-chain steps. Defines
+  the in-toto attestation envelope that SLSA Provenance and other
+  signed-statement formats ship in.
+sdlc_stages:
+- value: build
+  status: needs-review
+  note: in-toto's primary concern is recording and verifying build-time steps; the spec is implemented by build platforms emitting attestations.
+  sources:
+  - url: https://in-toto.io/
+    description: in-toto framework home — build-time attestation generation and verification.
+upstream_status: unknown
+personas:
+- value: software-producer
+  status: needs-review
+  note: Producers integrate in-toto into their build platforms to emit attestations; consumers verify the same attestations downstream.
+  sources:
+  - url: https://in-toto.io/
+    description: Producer-side adoption is the entry point for in-toto's supply-chain model.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: |
+  in-toto is a CNCF incubating project, not directly OSSF-stewarded.
+  Cross-foundation collaboration via the SLSA project; confirm whether
+  any OSSF WG formally tracks the relationship.
+sources:
+- url: https://in-toto.io/
+  description: Project home — overall framework and supply-chain integrity model.
+- url: https://github.com/in-toto/attestation
+  description: in-toto attestation framework — envelope spec, predicate registry, and reference implementations.
+relationships:
+- kind: produces
+  target: in-toto-attestation
+  status: confirmed
+  sources:
+  - url: https://github.com/in-toto/attestation
+    description: in-toto defines and produces the attestation envelope; the framework is the authoring project for the format.

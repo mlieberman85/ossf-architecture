@@ -49,10 +49,15 @@ assert not (PERSONA_VALUES & RESERVED_HASH_TOKENS), (
     f"{PERSONA_VALUES & RESERVED_HASH_TOKENS}"
 )
 
-# SC-001 coverage: project count + exclusion count MUST equal the source-doc
-# enumeration. The count below is pinned to the 2026-06-03 snapshot recorded
-# in specs/001-initial-data-corpus/curation-plan.md (23 listed + 2 in LF
-# formation per the source doc). Bump when the snapshot is refreshed.
+# SC-001 coverage floor: project count + exclusion count MUST be at least
+# the source-doc enumeration as of the most recent snapshot. The constant
+# is pinned to the 2026-06-03 snapshot recorded in
+# specs/001-initial-data-corpus/curation-plan.md (23 listed + 2 in LF
+# formation per the source doc). Bump only when re-pinning the snapshot;
+# additions above the floor are allowed (e.g., feature 005 added
+# slsa-github-generator, slsa-verifier, and in-toto to model SLSA-tooling
+# producer/consumer relationships). The gate guards against record loss
+# during refactors, not against legitimate corpus growth.
 SOURCE_DOC_ENUM_COUNT = 25
 
 # SC-007 coverage for feature 002: threat-mapping count MUST equal the
@@ -425,11 +430,12 @@ def main() -> int:
     warnings += rel_warnings
 
     actual_coverage = len(projects) + len(exclusions)
-    if actual_coverage != SOURCE_DOC_ENUM_COUNT:
+    if actual_coverage < SOURCE_DOC_ENUM_COUNT:
         errors.append(
             f"SC-001 coverage: {len(projects)} project(s) + "
             f"{len(exclusions)} exclusion(s) = {actual_coverage}, "
-            f"expected {SOURCE_DOC_ENUM_COUNT} per the source-doc snapshot"
+            f"below the {SOURCE_DOC_ENUM_COUNT}-record floor pinned to "
+            f"the source-doc snapshot (records went missing?)"
         )
 
     if SLSA_V1_2_THREAT_COUNT is not None and \
