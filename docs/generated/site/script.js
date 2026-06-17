@@ -17,10 +17,15 @@ const state = {
   activePersona: DEFAULT_PERSONA,
   // Map of "<record-id>::<stage>" → boolean (expanded?)
   expandedCells: new Set(),
+  // Feature 005 US2: category filter chips. Empty Set = no filter active
+  // ("All" chip pressed); a non-empty Set means OR / any-of semantics —
+  // records whose `categories` intersect this Set remain visible.
+  activeCategories: new Set(),
 };
 
 const elements = {
   switcher: document.querySelector(".persona-switcher"),
+  categoryFilter: document.querySelector(".category-filter"),
   columns: document.getElementById("columns"),
   detail: document.getElementById("record-detail"),
 };
@@ -35,22 +40,61 @@ async function loadData() {
   return res.json();
 }
 
-// ---------- Persona resolution ----------
+// ---------- Hash routing (feature 005 FR-022b) ----------
+//
+// Two recognised forms:
+//   #<persona-value>           — set active persona, no detail dialog
+//   #<persona-value>/<id>      — set active persona, open <id>'s detail
+//   #artifact/<id>             — open <id>'s detail without changing persona
+//                                (research.md Decision 5; reserved token).
+// Any other first segment is invalid: render the default persona with no
+// detail dialog open.
 
-function personaFromHash() {
-  // Hash format: #<persona-value>(/<record-id>)?
+const ARTIFACT_ROUTE_TOKEN = "artifact";
+
+function routeFromHash() {
   const raw = window.location.hash.slice(1);
-  if (!raw) return DEFAULT_PERSONA;
-  const [persona] = raw.split("/");
-  const valid = state.data.personas.some((p) => p.value === persona);
-  return valid ? persona : DEFAULT_PERSONA;
+  if (!raw) {
+    return { persona: DEFAULT_PERSONA, recordId: null, changesPersona: true };
+  }
+  const [first, recordId] = raw.split("/");
+  if (first === ARTIFACT_ROUTE_TOKEN && recordId) {
+    return {
+      persona: state.activePersona || DEFAULT_PERSONA,
+      recordId,
+      changesPersona: false,
+    };
+  }
+  const valid = state.data.personas.some((p) => p.value === first);
+  if (valid) {
+    return { persona: first, recordId: recordId || null, changesPersona: true };
+  }
+  return { persona: DEFAULT_PERSONA, recordId: null, changesPersona: true };
+}
+
+function routeForRecord(record) {
+  // Pick the hash route that opens this record's detail panel. Placed
+  // records (incl. matrix-placed artifacts per FR-022a) use the persona
+  // namespace, picking the first persona alphabetically for byte-stable
+  // links. Unplaced records (only artifacts can be unplaced) use the
+  // reserved #artifact/<id> namespace.
+  const personas = (record.personas || []).map((p) => p.value).sort();
+  if (personas.length === 0) {
+    return `${ARTIFACT_ROUTE_TOKEN}/${record.id}`;
+  }
+  return `${personas[0]}/${record.id}`;
 }
 
 function setPersonaInHash(value) {
-  // Preserve any record-id segment if present (US3's hash format).
-  const raw = window.location.hash.slice(1);
-  const [, recordId] = raw.split("/");
-  const next = recordId ? `${value}/${recordId}` : value;
+  // Drop any record-id segment when the user explicitly changes persona
+  // via the switcher (otherwise the detail dialog would re-open).
+  if (window.location.hash !== `#${value}`) {
+    window.location.hash = value;
+  }
+}
+
+function navigateToRecord(record) {
+  const next = routeForRecord(record);
   if (window.location.hash !== `#${next}`) {
     window.location.hash = next;
   }
@@ -93,14 +137,32 @@ function renderPersonaSwitcher() {
   });
 }
 
+function recordPassesCategoryFilter(record) {
+  // Feature 005 FR-019: OR / any-of semantics. Empty filter shows all
+  // records (including those with no `categories` field). A non-empty
+  // filter requires at least one of the record's categories to be in
+  // the active set; records without `categories` are hidden when any
+  // chip is active.
+  if (state.activeCategories.size === 0) return true;
+  const recCats = record.categories || [];
+  if (recCats.length === 0) return false;
+  return recCats.some((c) => state.activeCategories.has(c));
+}
+
 function renderColumns() {
   const { sdlc_stages, records } = state.data;
   const persona = state.activePersona;
 
-  const matching = records.filter((r) => recordHasPersona(r, persona));
+  // Apply persona AND category filter (FR-020 — orthogonal composition).
+  const matching = records
+    .filter((r) => recordHasPersona(r, persona))
+    .filter(recordPassesCategoryFilter);
+
   if (matching.length === 0) {
-    elements.columns.innerHTML =
-      '<p class="empty-persona">No records carry this persona yet.</p>';
+    const msg = state.activeCategories.size === 0
+      ? "No records carry this persona yet."
+      : "No records match the current filter. Toggle a chip to see more.";
+    elements.columns.innerHTML = `<p class="empty-persona">${escapeHtml(msg)}</p>`;
     return;
   }
 
@@ -122,6 +184,17 @@ function renderColumns() {
   });
 }
 
+function renderCategoryFilter() {
+  if (!elements.categoryFilter) return;
+  elements.categoryFilter.querySelectorAll(".category-button").forEach((btn) => {
+    const value = btn.dataset.category;
+    const isActive = value === ""
+      ? state.activeCategories.size === 0
+      : state.activeCategories.has(value);
+    btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+  });
+}
+
 function renderColumn(col) {
   const cellsHtml = col.records.length === 0
     ? '<p class="column-empty">(none)</p>'
@@ -138,9 +211,11 @@ function renderCell(record, stage) {
   const persona = state.activePersona;
   const expandKey = `${record.id}::${stage}`;
   const expanded = state.expandedCells.has(expandKey);
+  const isArtifact = record.kind === "artifact";
 
   const classes = ["cell"];
   if (record.upstream_status === "unknown") classes.push("cell-unknown");
+  if (isArtifact) classes.push("cell-artifact");
   if (personaNeedsReview(record, persona) || stageNeedsReview(record, stage)) {
     classes.push("cell-nr-axis");
   }
@@ -150,12 +225,16 @@ function renderCell(record, stage) {
     synopsisHtml = renderSynopsis(record, stage, persona);
   }
 
+  const nameMarkup = isArtifact
+    ? `<em>${escapeHtml(record.name)}</em><span class="artifact-badge" aria-label="artifact">artifact</span>`
+    : escapeHtml(record.name);
+
   return `
     <div class="${classes.join(" ")}">
       <div class="cell-header">
         <button type="button" class="cell-name" data-record-id="${escapeAttr(record.id)}"
                 aria-label="${escapeAttr(record.name)} — open record detail">
-          ${escapeHtml(record.name)}
+          ${nameMarkup}
         </button>
         <button type="button" class="cell-toggle"
                 data-expand-key="${escapeAttr(expandKey)}"
@@ -215,12 +294,23 @@ function openDetail(recordId) {
   const record = state.data.records.find((r) => r.id === recordId);
   if (!record) return;
   elements.detail.innerHTML = renderDetailBody(record);
-  if (typeof elements.detail.showModal === "function") {
+  if (typeof elements.detail.showModal === "function" && !elements.detail.open) {
     elements.detail.showModal();
   } else {
     elements.detail.setAttribute("open", "");
   }
   elements.detail.querySelector(".detail-close").addEventListener("click", closeDetail);
+  // Feature 005: clicking a relationship link inside the dialog routes to
+  // the target's panel (FR-016, T023). Update the hash so back/forward
+  // and copy-link work; openDetail will re-fire from the hashchange.
+  elements.detail.querySelectorAll(".relationship-link").forEach((a) => {
+    a.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      const targetId = a.dataset.recordId;
+      const target = state.data.records.find((r) => r.id === targetId);
+      if (target) navigateToRecord(target);
+    });
+  });
 }
 
 function closeDetail() {
@@ -252,10 +342,44 @@ function renderDetailBody(record) {
     ? renderStewardship(record)
     : "";
 
+  // Feature 005: categories (when present) and outgoing/incoming
+  // relationship sections. Sections are omitted when the record has no
+  // edges of that direction so detail panels stay tight.
+  const categoriesHtml = (record.categories || []).length
+    ? `<h3>Categories</h3><p class="categories-line">${
+        record.categories.map((c) => `<span class="category-chip-static">${escapeHtml(categoryDisplay(c))}</span>`).join(" ")
+      }</p>`
+    : "";
+
+  const outgoingHtml = (record.relationships || []).length
+    ? renderRelationshipsSection("Outgoing", record.relationships, "outgoing_display", "target")
+    : "";
+  const incomingHtml = (record.incoming || []).length
+    ? renderRelationshipsSection("Incoming", record.incoming, "incoming_display", "source_id")
+    : "";
+
+  // Kind/header line varies across the three kinds.
+  let kindLine = "";
+  if (record.kind === "project") {
+    kindLine = `project · ${escapeHtml(record.upstream_status || "unknown")}`;
+  } else if (record.kind === "working-group") {
+    kindLine = `working group · ${escapeHtml(record.type || "other")}`;
+  } else if (record.kind === "artifact") {
+    kindLine = "artifact";
+  }
+
+  // Artifacts without placement don't need empty SDLC/persona sections.
+  const stagesHtml = (record.sdlc_stages || []).length
+    ? `<h3>SDLC stages</h3><ul>${record.sdlc_stages.map(renderAxisItem).join("")}</ul>`
+    : "";
+  const personasHtml = (record.personas || []).length
+    ? `<h3>Personas</h3><ul>${record.personas.map(renderAxisItem).join("")}</ul>`
+    : "";
+
   return `
     <div class="detail-header">
       <h2>${escapeHtml(record.name)}</h2>
-      <span class="kind">${record.kind === "project" ? "project · " + escapeHtml(record.upstream_status || "unknown") : "working group · " + escapeHtml(record.type || "other")}</span>
+      <span class="kind">${kindLine}</span>
       <button type="button" class="detail-close" aria-label="Close detail view">Close</button>
     </div>
     <div class="detail-body">
@@ -263,17 +387,58 @@ function renderDetailBody(record) {
       <h3>Summary</h3>
       <p>${escapeHtml(record.summary || "")}</p>
 
-      <h3>SDLC stages</h3>
-      <ul>${(record.sdlc_stages || []).map(renderAxisItem).join("")}</ul>
-
-      <h3>Personas</h3>
-      <ul>${(record.personas || []).map(renderAxisItem).join("")}</ul>
+      ${categoriesHtml}
+      ${stagesHtml}
+      ${personasHtml}
 
       ${stewardshipHtml}
+
+      ${outgoingHtml}
+      ${incomingHtml}
 
       <h3>Sources</h3>
       <ul>${(record.sources || []).map(renderSource).join("")}</ul>
     </div>
+  `;
+}
+
+function categoryDisplay(value) {
+  const found = (state.data.categories || []).find((c) => c.value === value);
+  return found ? found.display : value;
+}
+
+function relationshipKindDisplay(kind, direction) {
+  const found = (state.data.relationship_kinds || []).find((rk) => rk.kind === kind);
+  if (!found) return kind;
+  return direction === "outgoing_display" ? found.outgoing_display : found.incoming_display;
+}
+
+function renderRelationshipsSection(headingLabel, items, displayKey, targetKey) {
+  // displayKey: "outgoing_display" or "incoming_display"
+  // targetKey:  "target" (outgoing) or "source_id" (incoming)
+  const heading = headingLabel === "Outgoing"
+    ? "Outgoing relationships"
+    : "Incoming relationships";
+  const entries = items.map((rel) => {
+    const otherId = rel[targetKey];
+    const other = state.data.records.find((r) => r.id === otherId);
+    const otherName = other ? other.name : otherId;
+    const verb = relationshipKindDisplay(rel.kind, displayKey);
+    const nr = rel.status === "needs-review";
+    const nrTag = nr ? '<span class="nr-tag">needs-review</span>' : "";
+    const note = rel.note ? `<span class="note">${escapeHtml(rel.note)}</span>` : "";
+    return `
+      <li class="relationship-entry${nr ? " needs-review" : ""}">
+        <span class="relationship-verb">${escapeHtml(verb)}</span>
+        <a href="#${escapeAttr(other ? routeForRecord(other) : "")}" class="relationship-link"
+           data-record-id="${escapeAttr(otherId)}">${escapeHtml(otherName)}</a>
+        ${nrTag}${note}
+      </li>
+    `;
+  }).join("");
+  return `
+    <h3>${escapeHtml(heading)}</h3>
+    <ul class="relationships-list">${entries}</ul>
   `;
 }
 
@@ -309,12 +474,42 @@ elements.switcher.addEventListener("click", (ev) => {
   setPersonaInHash(btn.dataset.persona);
 });
 
-window.addEventListener("hashchange", () => {
-  state.activePersona = personaFromHash();
-  state.expandedCells.clear();
+if (elements.categoryFilter) {
+  elements.categoryFilter.addEventListener("click", (ev) => {
+    const btn = ev.target.closest(".category-button");
+    if (!btn) return;
+    const value = btn.dataset.category;
+    if (value === "") {
+      // "All" chip — clear filter.
+      state.activeCategories.clear();
+    } else if (state.activeCategories.has(value)) {
+      state.activeCategories.delete(value);
+    } else {
+      state.activeCategories.add(value);
+    }
+    renderCategoryFilter();
+    renderColumns();
+  });
+}
+
+function applyRoute() {
+  const route = routeFromHash();
+  // Always render so a direct deep-link like #artifact/<id> on first
+  // page load still populates the matrix behind the open dialog.
+  const personaChanged = state.activePersona !== route.persona;
+  state.activePersona = route.persona;
+  if (personaChanged) state.expandedCells.clear();
   renderPersonaSwitcher();
+  renderCategoryFilter();
   renderColumns();
-});
+  if (route.recordId) {
+    openDetail(route.recordId);
+  } else {
+    closeDetail();
+  }
+}
+
+window.addEventListener("hashchange", applyRoute);
 
 // ---------- HTML escaping helpers ----------
 
@@ -334,9 +529,7 @@ function escapeAttr(s) {
 (async () => {
   try {
     state.data = await loadData();
-    state.activePersona = personaFromHash();
-    renderPersonaSwitcher();
-    renderColumns();
+    applyRoute();
   } catch (err) {
     elements.columns.innerHTML =
       `<p class="empty-persona">Failed to load data.json: ${escapeHtml(err.message)}</p>`;

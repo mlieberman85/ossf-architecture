@@ -66,3 +66,4 @@ cell_synopses:
     supply-chain stories on the non-ML side.
   status: needs-review
   note: Distribution-stage WG focus is implicit in the AI/ML supply chain story; confirm explicit framing.
+categories: [governance]

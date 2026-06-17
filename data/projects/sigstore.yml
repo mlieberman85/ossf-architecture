@@ -96,3 +96,4 @@ cell_synopses:
   synopsis: Producers' Sigstore signatures (and Rekor inclusion proofs) ride with their artefacts through
     registries, so the signed claim survives intermediate hops in the distribution chain.
   status: confirmed
+categories: [framework, service]

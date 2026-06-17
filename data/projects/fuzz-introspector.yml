@@ -41,3 +41,4 @@ cell_synopses:
   synopsis: Analyses the source code of fuzz harnesses (and the code they exercise) to expose untouched
     reachability, helping producers improve harness coverage rather than running fuzzers blind.
   status: confirmed
+categories: [tooling]

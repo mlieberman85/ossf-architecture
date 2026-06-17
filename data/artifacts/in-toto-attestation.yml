@@ -1,0 +1,12 @@
+id: in-toto-attestation
+name: in-toto Attestation
+summary: |
+  The signed-envelope format that SLSA Provenance and other supply-chain
+  attestations ship in. Defines the predicate/statement structure and
+  signature wrapper used by every conforming attestation.
+sources:
+- url: https://github.com/in-toto/attestation
+  description: in-toto attestation framework — envelope spec, predicate registry, and reference implementations.
+- url: https://in-toto.io/
+  description: in-toto project home — overall framework and supply-chain integrity model.
+categories: [specification]

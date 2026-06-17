@@ -61,3 +61,12 @@ cell_synopses:
   status: needs-review
   note: Distribution-stage role is implicit in SLSA Build L1+ but not framed as a separate producer obligation
     by the spec.
+relationships:
+- kind: produces
+  target: slsa-provenance
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.0/provenance
+    description: SLSA Provenance is the output format the SLSA build track produces and the verification track consumes.
+  note: Conforming SLSA build-track implementations emit signed SLSA Provenance for every artefact they produce.
+categories: [specification, best-practices]

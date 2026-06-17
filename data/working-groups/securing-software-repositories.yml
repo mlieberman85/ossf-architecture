@@ -54,3 +54,4 @@ cell_synopses:
     WG-led work.
   status: needs-review
   note: Producer-side benefit is downstream of the source-forge focus.
+categories: [governance]

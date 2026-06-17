@@ -31,6 +31,21 @@ to open its full detail view.
 <button type="button" class="persona-button" data-persona="other" aria-pressed="false">Other</button>
 </nav>
 
+<nav aria-label="Category filter" class="category-filter">
+<span class="category-label" id="category-label">Category:</span>
+<div role="group" aria-labelledby="category-label" class="category-buttons">
+<button type="button" class="category-button category-all" data-category="" aria-pressed="true">All</button>
+<button type="button" class="category-button" data-category="best-practices" aria-pressed="false">Best Practices</button>
+<button type="button" class="category-button" data-category="data-source" aria-pressed="false">Data Source</button>
+<button type="button" class="category-button" data-category="education" aria-pressed="false">Education</button>
+<button type="button" class="category-button" data-category="framework" aria-pressed="false">Framework</button>
+<button type="button" class="category-button" data-category="governance" aria-pressed="false">Governance</button>
+<button type="button" class="category-button" data-category="service" aria-pressed="false">Service</button>
+<button type="button" class="category-button" data-category="specification" aria-pressed="false">Specification</button>
+<button type="button" class="category-button" data-category="tooling" aria-pressed="false">Tooling</button>
+</div>
+</nav>
+
 <main id="columns" aria-labelledby="persona-label" aria-live="polite">
 <!-- Six SDLC-stage columns are rendered into here by script.js after data.json loads. -->
 <p class="loading">Loading corpus…</p>
@@ -50,7 +65,8 @@ Static views: <a href="../pillars/secure-production.svg">Production</a> ·
 <a href="../pillars/stewardship.svg">Stewardship</a> ·
 <a href="../slsa_threats.svg">SLSA threats</a> ·
 <a href="../overview.md">Overview</a> ·
-<a href="../tac_summary.md">TAC summary</a>.
+<a href="../tac_summary.md">TAC summary</a> ·
+<a href="../gaps.md">Structural gaps</a>.
 </p>
 </footer>
 

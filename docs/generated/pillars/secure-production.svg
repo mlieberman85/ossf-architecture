@@ -27,7 +27,7 @@
   </defs>
 
   <text class="title" x="30" y="40">Secure Production</text>
-  <text class="subtitle" x="30" y="62">Pillar id: <tspan font-family="monospace">secure-production</tspan> · persona-axis value: <tspan font-family="monospace">software-producer</tspan> · 30 distinct OSSF records on this pillar.</text>
+  <text class="subtitle" x="30" y="62">Pillar id: <tspan font-family="monospace">secure-production</tspan> · persona-axis value: <tspan font-family="monospace">software-producer</tspan> · 33 distinct OSSF records on this pillar.</text>
   <text class="subtitle" x="30" y="80">A record appears in a column iff its <tspan font-family="monospace">sdlc_stages</tspan> includes that stage AND its <tspan font-family="monospace">personas</tspan> includes <tspan font-family="monospace">software-producer</tspan> (strict transpose; no curator overrides).</text>
   <text class="legend" x="30" y="96">Italic record names are <tspan font-family="monospace">needs-review</tspan> on at least one matching axis classification. Records with <tspan font-family="monospace">upstream_status: unknown</tspan> render in amber italic.</text>
 
@@ -65,23 +65,26 @@
   <g transform="translate(516, 110)">
     <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
     <text class="column-header" x="111" y="26" text-anchor="middle">build</text>
-    <rect x="0" y="40" width="223" height="258" rx="4" class="column-body" />
+    <rect x="0" y="40" width="223" height="324" rx="4" class="column-body" />
 <text class="row-name" x="10" y="58" clip-path="url(#col-clip-secure-production)">AI/ML Security<title>AI/ML Security (ai-ml-security)</title></text>
 <text class="row-name-nr" x="10" y="80" clip-path="url(#col-clip-secure-production)">Fuzz Introspector ?<title>Fuzz Introspector (fuzz-introspector) — needs-review</title></text>
-<text class="row-name-nr" x="10" y="102" clip-path="url(#col-clip-secure-production)">OpenBao ?<title>OpenBao (openbao) — needs-review</title></text>
-<text class="row-name" x="10" y="124" clip-path="url(#col-clip-secure-production)">OpenSSF Model Signing<title>OpenSSF Model Signing (openssf-model-signing)</title></text>
-<text class="row-name" x="10" y="146" clip-path="url(#col-clip-secure-production)">Protobom<title>Protobom (protobom)</title></text>
-<text class="row-name" x="10" y="168" clip-path="url(#col-clip-secure-production)">SBOMit<title>SBOMit (sbomit)</title></text>
-<text class="row-name-nr" x="10" y="190" clip-path="url(#col-clip-secure-production)">OpenSSF Scorecard ?<title>OpenSSF Scorecard (scorecard) — needs-review</title></text>
-<text class="row-name" x="10" y="212" clip-path="url(#col-clip-secure-production)">Security Tooling<title>Security Tooling (security-tooling)</title></text>
-<text class="row-name" x="10" y="234" clip-path="url(#col-clip-secure-production)">Sigstore<title>Sigstore (sigstore)</title></text>
-<text class="row-name" x="10" y="256" clip-path="url(#col-clip-secure-production)">SLSA<title>SLSA (slsa)</title></text>
-<text class="row-name" x="10" y="278" clip-path="url(#col-clip-secure-production)">Supply Chain Integrity<title>Supply Chain Integrity (supply-chain-integrity)</title></text>
+<text class="row-name-unknown" x="10" y="102" clip-path="url(#col-clip-secure-production)">in-toto ?<title>in-toto (in-toto) — needs-review</title></text>
+<text class="row-name-nr" x="10" y="124" clip-path="url(#col-clip-secure-production)">OpenBao ?<title>OpenBao (openbao) — needs-review</title></text>
+<text class="row-name" x="10" y="146" clip-path="url(#col-clip-secure-production)">OpenSSF Model Signing<title>OpenSSF Model Signing (openssf-model-signing)</title></text>
+<text class="row-name" x="10" y="168" clip-path="url(#col-clip-secure-production)">Protobom<title>Protobom (protobom)</title></text>
+<text class="row-name" x="10" y="190" clip-path="url(#col-clip-secure-production)">SBOMit<title>SBOMit (sbomit)</title></text>
+<text class="row-name-nr" x="10" y="212" clip-path="url(#col-clip-secure-production)">OpenSSF Scorecard ?<title>OpenSSF Scorecard (scorecard) — needs-review</title></text>
+<text class="row-name" x="10" y="234" clip-path="url(#col-clip-secure-production)">Security Tooling<title>Security Tooling (security-tooling)</title></text>
+<text class="row-name" x="10" y="256" clip-path="url(#col-clip-secure-production)">Sigstore<title>Sigstore (sigstore)</title></text>
+<text class="row-name" x="10" y="278" clip-path="url(#col-clip-secure-production)">SLSA<title>SLSA (slsa)</title></text>
+<text class="row-name-unknown" x="10" y="300" clip-path="url(#col-clip-secure-production)">slsa-github-generator ?<title>slsa-github-generator (slsa-github-generator) — needs-review</title></text>
+<text class="row-name-unknown" x="10" y="322" clip-path="url(#col-clip-secure-production)">slsa-verifier ?<title>slsa-verifier (slsa-verifier) — needs-review</title></text>
+<text class="row-name" x="10" y="344" clip-path="url(#col-clip-secure-production)">Supply Chain Integrity<title>Supply Chain Integrity (supply-chain-integrity)</title></text>
 </g>
   <g transform="translate(759, 110)">
     <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />
     <text class="column-header" x="111" y="26" text-anchor="middle">distribution</text>
-    <rect x="0" y="40" width="223" height="214" rx="4" class="column-body" />
+    <rect x="0" y="40" width="223" height="236" rx="4" class="column-body" />
 <text class="row-name-nr" x="10" y="58" clip-path="url(#col-clip-secure-production)">AI/ML Security ?<title>AI/ML Security (ai-ml-security) — needs-review</title></text>
 <text class="row-name-nr" x="10" y="80" clip-path="url(#col-clip-secure-production)">Bomctl ?<title>Bomctl (bomctl) — needs-review</title></text>
 <text class="row-name" x="10" y="102" clip-path="url(#col-clip-secure-production)">OpenSSF Model Signing<title>OpenSSF Model Signing (openssf-model-signing)</title></text>
@@ -90,7 +93,8 @@
 <text class="row-name-nr" x="10" y="168" clip-path="url(#col-clip-secure-production)">Securing Software Repositories ?<title>Securing Software Repositories (securing-software-repositories) — needs-review</title></text>
 <text class="row-name" x="10" y="190" clip-path="url(#col-clip-secure-production)">Sigstore<title>Sigstore (sigstore)</title></text>
 <text class="row-name-nr" x="10" y="212" clip-path="url(#col-clip-secure-production)">SLSA ?<title>SLSA (slsa) — needs-review</title></text>
-<text class="row-name" x="10" y="234" clip-path="url(#col-clip-secure-production)">Supply Chain Integrity<title>Supply Chain Integrity (supply-chain-integrity)</title></text>
+<text class="row-name-unknown" x="10" y="234" clip-path="url(#col-clip-secure-production)">slsa-verifier ?<title>slsa-verifier (slsa-verifier) — needs-review</title></text>
+<text class="row-name" x="10" y="256" clip-path="url(#col-clip-secure-production)">Supply Chain Integrity<title>Supply Chain Integrity (supply-chain-integrity)</title></text>
 </g>
   <g transform="translate(1002, 110)">
     <rect x="0" y="0" width="223" height="40" rx="4" class="column-bg" />

@@ -43,3 +43,4 @@ cell_synopses:
   synopsis: Producers publish a `SECURITY-INSIGHTS.yml` file in their source repository declaring contact
     points, response SLAs, signing policy, and dependency-management practices in a machine-readable form.
   status: confirmed
+categories: [specification]

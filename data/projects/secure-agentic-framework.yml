@@ -36,3 +36,4 @@ cell_synopses:
     into developer workflows. Awaiting public docs to refine.'
   status: needs-review
   note: Formation-stage project; upstream documentation not yet available.
+categories: [framework]

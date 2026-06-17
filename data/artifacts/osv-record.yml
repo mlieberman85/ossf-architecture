@@ -1,0 +1,37 @@
+id: osv-record
+name: OSV Record (vulnerability record format)
+aliases:
+- OSV Record
+summary: |
+  The serialised vulnerability-record format produced by OSV-aligned
+  databases (osv.dev, GHSA, PyPA, Go vuln DB) and consumed by vuln
+  scanners and SCA tools. Distinct from the `osv-schema` project, which
+  is the authoring effort defining the format.
+sources:
+- url: https://ossf.github.io/osv-schema/
+  description: OSV schema documentation — the format every OSV record validates against.
+- url: https://osv.dev/
+  description: OSV database — the canonical consumer-facing distribution of OSV records.
+categories: [specification, data-source]
+sdlc_stages:
+- value: dependencies
+  status: needs-review
+  note: OSV records describe vulnerabilities in dependencies; the dependency-aware tooling on the consumer side is the primary audience.
+  sources:
+  - url: https://osv.dev/
+    description: OSV records key the dependency-vulnerability flow.
+personas:
+- value: software-consumer
+  status: needs-review
+  note: Consumers (manufacturers, end users, SCA tools) ingest OSV records to evaluate dependency risk; producers may publish records about their own products.
+  sources:
+  - url: https://osv.dev/
+    description: Consumer-side OSV scanning is the dominant use case.
+relationships:
+- kind: extends
+  target: osv-schema
+  status: confirmed
+  sources:
+  - url: https://ossf.github.io/osv-schema/
+    description: The OSV Record format is precisely the serialisation defined by the OSV Schema project.
+  note: The artifact (the record format itself) is the concrete instance of what the OSV Schema project specifies.

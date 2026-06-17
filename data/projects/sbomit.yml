@@ -59,3 +59,4 @@ cell_synopses:
   status: needs-review
   note: Distribution-stage tag is a flow observation; framing depends on whether the attestation is detached
     or inline.
+categories: [tooling]

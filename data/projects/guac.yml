@@ -64,3 +64,17 @@ cell_synopses:
     disclosures.
   status: needs-review
   note: Producer use case is documented but less central than consumer-side analysis; confirm with upstream.
+relationships:
+- kind: consumes
+  target: slsa-provenance
+  status: confirmed
+  sources:
+  - url: https://docs.guac.sh/
+    description: GUAC ingests SLSA Provenance as one of its supported attestation types into the supply-chain knowledge graph.
+- kind: consumes
+  target: sbom
+  status: confirmed
+  sources:
+  - url: https://docs.guac.sh/
+    description: GUAC ingests SBOM documents (CycloneDX and SPDX) to build the dependency graph it queries.
+categories: [tooling]

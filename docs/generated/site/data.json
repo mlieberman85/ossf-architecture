@@ -1,4 +1,38 @@
 {
+  "categories": [
+    {
+      "display": "Best Practices",
+      "value": "best-practices"
+    },
+    {
+      "display": "Data Source",
+      "value": "data-source"
+    },
+    {
+      "display": "Education",
+      "value": "education"
+    },
+    {
+      "display": "Framework",
+      "value": "framework"
+    },
+    {
+      "display": "Governance",
+      "value": "governance"
+    },
+    {
+      "display": "Service",
+      "value": "service"
+    },
+    {
+      "display": "Specification",
+      "value": "specification"
+    },
+    {
+      "display": "Tooling",
+      "value": "tooling"
+    }
+  ],
   "manifest": {
     "audiences": [
       "end-user",
@@ -7,7 +41,7 @@
       "governing-board"
     ],
     "generated_by": "scripts/generators/site.py",
-    "schema_set": "v1.1"
+    "schema_set": "v1.2"
   },
   "personas": [
     {
@@ -29,6 +63,9 @@
   ],
   "records": [
     {
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "note": "Consumer-as-producer pattern; confirm scope.",
@@ -135,6 +172,9 @@
       "type": "working-group"
     },
     {
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "persona": "other",
@@ -196,6 +236,9 @@
       "aliases": [
         "OpenSSF Best Practices Badge",
         "CII Best Practices Badge"
+      ],
+      "categories": [
+        "best-practices"
       ],
       "cell_synopses": [
         {
@@ -292,6 +335,10 @@
       "aliases": [
         "Best Practices WG"
       ],
+      "categories": [
+        "best-practices",
+        "governance"
+      ],
       "cell_synopses": [
         {
           "persona": "software-producer",
@@ -359,6 +406,9 @@
       "type": "working-group"
     },
     {
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -451,6 +501,9 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "note": "Funder / policy framing is documented in Alpha-Omega material; confirm direct upstream statement.",
@@ -520,6 +573,9 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "note": "The build-stage placement is a deployment-pattern observation, not a stated upstream scope; confirm.",
@@ -589,6 +645,9 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "note": "Formation-stage project; upstream documentation not yet available.",
@@ -629,6 +688,9 @@
       "upstream_status": "unknown"
     },
     {
+      "categories": [
+        "specification"
+      ],
       "cell_synopses": [
         {
           "note": "Gemara's framing as repo-anchored governance modelling is recent; confirm scope with the project.",
@@ -686,6 +748,9 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "specification"
+      ],
       "cell_synopses": [
         {
           "persona": "software-producer",
@@ -743,6 +808,9 @@
       "upstream_status": "incubating"
     },
     {
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "note": "SDLC-stage tagging is a shoehorn per the constitution v1.1.0 note on governance records; confirm whether persona/stage placement should evolve.",
@@ -794,6 +862,9 @@
         "Governing Board",
         "GB"
       ],
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "persona": "other",
@@ -837,6 +908,9 @@
     {
       "aliases": [
         "Graph for Understanding Artifact Composition"
+      ],
+      "categories": [
+        "tooling"
       ],
       "cell_synopses": [
         {
@@ -887,6 +961,30 @@
           "value": "software-producer"
         }
       ],
+      "relationships": [
+        {
+          "kind": "consumes",
+          "sources": [
+            {
+              "description": "GUAC ingests SBOM documents (CycloneDX and SPDX) to build the dependency graph it queries.",
+              "url": "https://docs.guac.sh/"
+            }
+          ],
+          "status": "confirmed",
+          "target": "sbom"
+        },
+        {
+          "kind": "consumes",
+          "sources": [
+            {
+              "description": "GUAC ingests SLSA Provenance as one of its supported attestation types into the supply-chain knowledge graph.",
+              "url": "https://docs.guac.sh/"
+            }
+          ],
+          "status": "confirmed",
+          "target": "slsa-provenance"
+        }
+      ],
       "sdlc_stages": [
         {
           "sources": [
@@ -930,6 +1028,105 @@
       "upstream_status": "incubating"
     },
     {
+      "categories": [
+        "specification"
+      ],
+      "id": "in-toto",
+      "kind": "project",
+      "name": "in-toto",
+      "personas": [
+        {
+          "note": "Producers integrate in-toto into their build platforms to emit attestations; consumers verify the same attestations downstream.",
+          "sources": [
+            {
+              "description": "Producer-side adoption is the entry point for in-toto's supply-chain model.",
+              "url": "https://in-toto.io/"
+            }
+          ],
+          "status": "needs-review",
+          "value": "software-producer"
+        }
+      ],
+      "relationships": [
+        {
+          "kind": "produces",
+          "sources": [
+            {
+              "description": "in-toto defines and produces the attestation envelope; the framework is the authoring project for the format.",
+              "url": "https://github.com/in-toto/attestation"
+            }
+          ],
+          "status": "confirmed",
+          "target": "in-toto-attestation"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "in-toto's primary concern is recording and verifying build-time steps; the spec is implemented by build platforms emitting attestations.",
+          "sources": [
+            {
+              "description": "in-toto framework home — build-time attestation generation and verification.",
+              "url": "https://in-toto.io/"
+            }
+          ],
+          "status": "needs-review",
+          "value": "build"
+        }
+      ],
+      "sources": [
+        {
+          "description": "Project home — overall framework and supply-chain integrity model.",
+          "url": "https://in-toto.io/"
+        },
+        {
+          "description": "in-toto attestation framework — envelope spec, predicate registry, and reference implementations.",
+          "url": "https://github.com/in-toto/attestation"
+        }
+      ],
+      "stewarded_by": "unknown",
+      "stewarded_by_note": "in-toto is a CNCF incubating project, not directly OSSF-stewarded.\nCross-foundation collaboration via the SLSA project; confirm whether\nany OSSF WG formally tracks the relationship.\n",
+      "stewarded_by_status": "needs-review",
+      "summary": "A framework for cryptographically attesting supply-chain steps. Defines\nthe in-toto attestation envelope that SLSA Provenance and other\nsigned-statement formats ship in.\n",
+      "upstream_status": "unknown"
+    },
+    {
+      "categories": [
+        "specification"
+      ],
+      "id": "in-toto-attestation",
+      "incoming": [
+        {
+          "kind": "produces",
+          "source_id": "in-toto",
+          "sources": [
+            {
+              "description": "in-toto defines and produces the attestation envelope; the framework is the authoring project for the format.",
+              "url": "https://github.com/in-toto/attestation"
+            }
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "kind": "artifact",
+      "name": "in-toto Attestation",
+      "personas": [],
+      "sdlc_stages": [],
+      "sources": [
+        {
+          "description": "in-toto attestation framework — envelope spec, predicate registry, and reference implementations.",
+          "url": "https://github.com/in-toto/attestation"
+        },
+        {
+          "description": "in-toto project home — overall framework and supply-chain integrity model.",
+          "url": "https://in-toto.io/"
+        }
+      ],
+      "summary": "The signed-envelope format that SLSA Provenance and other supply-chain\nattestations ship in. Defines the predicate/statement structure and\nsignature wrapper used by every conforming attestation.\n"
+    },
+    {
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "note": "Compliance-team framing is documented in marketing material; confirm specific upstream framing.",
@@ -999,6 +1196,9 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "note": "Less common than producer-side build use; confirm whether to tag.",
@@ -1090,6 +1290,9 @@
       "aliases": [
         "OMS",
         "Model Signing"
+      ],
+      "categories": [
+        "specification"
       ],
       "cell_synopses": [
         {
@@ -1187,6 +1390,9 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "specification"
+      ],
       "cell_synopses": [
         {
           "note": "Same caveat as producer × consumer cell; confirm framing.",
@@ -1282,6 +1488,9 @@
       "aliases": [
         "ORBIT WG"
       ],
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "persona": "other",
@@ -1373,6 +1582,10 @@
     {
       "aliases": [
         "Open Source Project Security Baseline"
+      ],
+      "categories": [
+        "best-practices",
+        "specification"
       ],
       "cell_synopses": [
         {
@@ -1469,6 +1682,9 @@
       "aliases": [
         "Open Source Cyber Reasoning System"
       ],
+      "categories": [
+        "specification"
+      ],
       "cell_synopses": [
         {
           "note": "Sandbox-stage project; framing is in flux as the framework matures.",
@@ -1519,6 +1735,87 @@
       "upstream_status": "sandbox"
     },
     {
+      "aliases": [
+        "OSV Record"
+      ],
+      "categories": [
+        "data-source",
+        "specification"
+      ],
+      "id": "osv-record",
+      "incoming": [
+        {
+          "kind": "consumes",
+          "note": "Scorecard reads vulnerability data via the OSV API; whether that counts as consuming OSV records or only querying the database is a curator judgement call.",
+          "source_id": "scorecard",
+          "sources": [
+            {
+              "description": "Scorecard's Vulnerabilities check queries the OSV database; the boundary between record-format and database-query is what's under review.",
+              "url": "https://github.com/ossf/scorecard"
+            }
+          ],
+          "status": "needs-review"
+        }
+      ],
+      "kind": "artifact",
+      "name": "OSV Record (vulnerability record format)",
+      "personas": [
+        {
+          "note": "Consumers (manufacturers, end users, SCA tools) ingest OSV records to evaluate dependency risk; producers may publish records about their own products.",
+          "sources": [
+            {
+              "description": "Consumer-side OSV scanning is the dominant use case.",
+              "url": "https://osv.dev/"
+            }
+          ],
+          "status": "needs-review",
+          "value": "software-consumer"
+        }
+      ],
+      "relationships": [
+        {
+          "kind": "extends",
+          "note": "The artifact (the record format itself) is the concrete instance of what the OSV Schema project specifies.",
+          "sources": [
+            {
+              "description": "The OSV Record format is precisely the serialisation defined by the OSV Schema project.",
+              "url": "https://ossf.github.io/osv-schema/"
+            }
+          ],
+          "status": "confirmed",
+          "target": "osv-schema"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "OSV records describe vulnerabilities in dependencies; the dependency-aware tooling on the consumer side is the primary audience.",
+          "sources": [
+            {
+              "description": "OSV records key the dependency-vulnerability flow.",
+              "url": "https://osv.dev/"
+            }
+          ],
+          "status": "needs-review",
+          "value": "dependencies"
+        }
+      ],
+      "sources": [
+        {
+          "description": "OSV schema documentation — the format every OSV record validates against.",
+          "url": "https://ossf.github.io/osv-schema/"
+        },
+        {
+          "description": "OSV database — the canonical consumer-facing distribution of OSV records.",
+          "url": "https://osv.dev/"
+        }
+      ],
+      "summary": "The serialised vulnerability-record format produced by OSV-aligned\ndatabases (osv.dev, GHSA, PyPA, Go vuln DB) and consumed by vuln\nscanners and SCA tools. Distinct from the `osv-schema` project, which\nis the authoring effort defining the format.\n"
+    },
+    {
+      "categories": [
+        "data-source",
+        "specification"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -1541,6 +1838,20 @@
         }
       ],
       "id": "osv-schema",
+      "incoming": [
+        {
+          "kind": "extends",
+          "note": "The artifact (the record format itself) is the concrete instance of what the OSV Schema project specifies.",
+          "source_id": "osv-record",
+          "sources": [
+            {
+              "description": "The OSV Record format is precisely the serialisation defined by the OSV Schema project.",
+              "url": "https://ossf.github.io/osv-schema/"
+            }
+          ],
+          "status": "confirmed"
+        }
+      ],
       "kind": "project",
       "name": "OSV Schema",
       "personas": [
@@ -1608,6 +1919,10 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "data-source",
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -1703,6 +2018,10 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "specification",
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -1798,6 +2117,9 @@
       "aliases": [
         "RSTUF"
       ],
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -1871,6 +2193,153 @@
       "upstream_status": "incubating"
     },
     {
+      "aliases": [
+        "Static Analysis Results Interchange Format"
+      ],
+      "categories": [
+        "specification"
+      ],
+      "id": "sarif",
+      "incoming": [
+        {
+          "kind": "produces",
+          "source_id": "scorecard",
+          "sources": [
+            {
+              "description": "Scorecard emits its check results in SARIF format for ingestion by GitHub Code Scanning and other SARIF consumers.",
+              "url": "https://github.com/ossf/scorecard"
+            }
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "kind": "artifact",
+      "name": "SARIF",
+      "personas": [
+        {
+          "note": "Producers run analyzers in CI and review SARIF output during development; downstream consumption is rare for SARIF specifically.",
+          "sources": [
+            {
+              "description": "Primary SARIF audience is the developer/producer.",
+              "url": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html"
+            }
+          ],
+          "status": "needs-review",
+          "value": "software-producer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "SARIF is primarily produced by source-level analysis tools (linters, code scanners, Scorecard) running on repos and consumed in code-review UIs.",
+          "sources": [
+            {
+              "description": "SARIF results from source-level static analysis.",
+              "url": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html"
+            }
+          ],
+          "status": "needs-review",
+          "value": "source"
+        }
+      ],
+      "sources": [
+        {
+          "description": "SARIF v2.1.0 OASIS standard — the authoritative format specification.",
+          "url": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html"
+        },
+        {
+          "description": "SARIF community site — schemas, viewers, and producer/consumer registry.",
+          "url": "https://sarifweb.azurewebsites.net/"
+        }
+      ],
+      "summary": "An OASIS standard JSON format for representing static analysis tool\nresults. Consumed by code-scanning UIs (e.g. GitHub Code Scanning) and\nproduced by linters, scanners, and policy tools such as Scorecard.\n"
+    },
+    {
+      "aliases": [
+        "SBOM"
+      ],
+      "categories": [
+        "specification"
+      ],
+      "id": "sbom",
+      "incoming": [
+        {
+          "kind": "consumes",
+          "source_id": "guac",
+          "sources": [
+            {
+              "description": "GUAC ingests SBOM documents (CycloneDX and SPDX) to build the dependency graph it queries.",
+              "url": "https://docs.guac.sh/"
+            }
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "kind": "artifact",
+      "name": "Software Bill of Materials",
+      "personas": [
+        {
+          "note": "Registries and package forges ship SBOMs alongside artifacts.",
+          "sources": [
+            {
+              "description": "Distribution-side SBOM publication is part of the SBOM lifecycle.",
+              "url": "https://www.cisa.gov/sbom"
+            }
+          ],
+          "status": "needs-review",
+          "value": "software-distributor"
+        },
+        {
+          "note": "End consumers (manufacturers, end users) read SBOMs to evaluate what they depend on.",
+          "sources": [
+            {
+              "description": "Consumer-side SBOM use cases.",
+              "url": "https://www.cisa.gov/sbom"
+            }
+          ],
+          "status": "needs-review",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "SBOMs are typically published alongside distributed artifacts so downstream consumers can audit components.",
+          "sources": [
+            {
+              "description": "SBOMs accompany distributed releases for consumer audit.",
+              "url": "https://www.cisa.gov/sbom"
+            }
+          ],
+          "status": "needs-review",
+          "value": "distribution"
+        },
+        {
+          "note": "Consumers ingest SBOMs to evaluate dependency and license risk before adoption.",
+          "sources": [
+            {
+              "description": "Consumer-side SBOM use cases (vuln correlation, compliance).",
+              "url": "https://www.cisa.gov/sbom"
+            }
+          ],
+          "status": "needs-review",
+          "value": "consumer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "CISA SBOM resource hub — definitions, minimum elements, and adoption guidance.",
+          "url": "https://www.cisa.gov/sbom"
+        },
+        {
+          "description": "NTIA SBOM minimum elements report — the umbrella definition referenced by both CycloneDX and SPDX.",
+          "url": "https://www.ntia.gov/SBOM"
+        }
+      ],
+      "summary": "A machine-readable inventory of the components contained in a software\nartifact. Multiple authoritative formats exist (CycloneDX, SPDX); this\nrecord models the SBOM concept itself rather than any single format.\n"
+    },
+    {
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -1966,6 +2435,9 @@
       "aliases": [
         "Scorecard"
       ],
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "note": "Scorecard's build-stage coverage is partial within its overall check set; framing depends on which checks the consumer cares about.",
@@ -2019,6 +2491,31 @@
           "value": "software-consumer"
         }
       ],
+      "relationships": [
+        {
+          "kind": "consumes",
+          "note": "Scorecard reads vulnerability data via the OSV API; whether that counts as consuming OSV records or only querying the database is a curator judgement call.",
+          "sources": [
+            {
+              "description": "Scorecard's Vulnerabilities check queries the OSV database; the boundary between record-format and database-query is what's under review.",
+              "url": "https://github.com/ossf/scorecard"
+            }
+          ],
+          "status": "needs-review",
+          "target": "osv-record"
+        },
+        {
+          "kind": "produces",
+          "sources": [
+            {
+              "description": "Scorecard emits its check results in SARIF format for ingestion by GitHub Code Scanning and other SARIF consumers.",
+              "url": "https://github.com/ossf/scorecard"
+            }
+          ],
+          "status": "confirmed",
+          "target": "sarif"
+        }
+      ],
       "sdlc_stages": [
         {
           "sources": [
@@ -2062,6 +2559,9 @@
       "upstream_status": "incubating"
     },
     {
+      "categories": [
+        "framework"
+      ],
       "cell_synopses": [
         {
           "note": "Formation-stage project; upstream documentation not yet available.",
@@ -2118,6 +2618,9 @@
       "upstream_status": "unknown"
     },
     {
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "note": "Archived WG; placement is historical context.",
@@ -2172,6 +2675,9 @@
       "type": "working-group"
     },
     {
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "persona": "software-distributor",
@@ -2253,6 +2759,9 @@
       "type": "working-group"
     },
     {
+      "categories": [
+        "specification"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -2326,6 +2835,10 @@
       "upstream_status": "sandbox"
     },
     {
+      "categories": [
+        "governance",
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "persona": "software-producer",
@@ -2388,6 +2901,10 @@
       "type": "working-group"
     },
     {
+      "categories": [
+        "framework",
+        "service"
+      ],
       "cell_synopses": [
         {
           "note": "Not the central consumer-facing pattern; confirm if this should be tagged at all.",
@@ -2539,6 +3056,10 @@
       "aliases": [
         "Supply-chain Levels for Software Artifacts"
       ],
+      "categories": [
+        "best-practices",
+        "specification"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -2568,6 +3089,30 @@
         }
       ],
       "id": "slsa",
+      "incoming": [
+        {
+          "kind": "implements",
+          "source_id": "slsa-github-generator",
+          "sources": [
+            {
+              "description": "Repository README states the generator implements SLSA build track requirements.",
+              "url": "https://github.com/slsa-framework/slsa-github-generator"
+            }
+          ],
+          "status": "confirmed"
+        },
+        {
+          "kind": "implements",
+          "source_id": "slsa-verifier",
+          "sources": [
+            {
+              "description": "slsa-verifier is the reference verifying-system per the SLSA verifying-systems guidance.",
+              "url": "https://slsa.dev/spec/v1.0/verifying-systems"
+            }
+          ],
+          "status": "confirmed"
+        }
+      ],
       "kind": "project",
       "name": "SLSA",
       "personas": [
@@ -2590,6 +3135,20 @@
           ],
           "status": "confirmed",
           "value": "software-consumer"
+        }
+      ],
+      "relationships": [
+        {
+          "kind": "produces",
+          "note": "Conforming SLSA build-track implementations emit signed SLSA Provenance for every artefact they produce.",
+          "sources": [
+            {
+              "description": "SLSA Provenance is the output format the SLSA build track produces and the verification track consumes.",
+              "url": "https://slsa.dev/spec/v1.0/provenance"
+            }
+          ],
+          "status": "confirmed",
+          "target": "slsa-provenance"
         }
       ],
       "sdlc_stages": [
@@ -2631,6 +3190,269 @@
       "upstream_status": "graduated"
     },
     {
+      "categories": [
+        "tooling"
+      ],
+      "id": "slsa-github-generator",
+      "kind": "project",
+      "name": "slsa-github-generator",
+      "personas": [
+        {
+          "note": "Producers (maintainers, CI authors) install the generator into their build workflows; consumers do not run it.",
+          "sources": [
+            {
+              "description": "Audience is producers integrating SLSA into GitHub-Actions-based builds.",
+              "url": "https://github.com/slsa-framework/slsa-github-generator"
+            }
+          ],
+          "status": "needs-review",
+          "value": "software-producer"
+        }
+      ],
+      "relationships": [
+        {
+          "kind": "implements",
+          "sources": [
+            {
+              "description": "Repository README states the generator implements SLSA build track requirements.",
+              "url": "https://github.com/slsa-framework/slsa-github-generator"
+            }
+          ],
+          "status": "confirmed",
+          "target": "slsa"
+        },
+        {
+          "kind": "produces",
+          "sources": [
+            {
+              "description": "Generator's purpose is to emit SLSA Provenance attestations for built artefacts.",
+              "url": "https://github.com/slsa-framework/slsa-github-generator"
+            }
+          ],
+          "status": "confirmed",
+          "target": "slsa-provenance"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "Tool runs at build time inside CI to emit SLSA Provenance for the produced artefact.",
+          "sources": [
+            {
+              "description": "Repository README — the tool generates SLSA Level 3 provenance during the GitHub Actions build job.",
+              "url": "https://github.com/slsa-framework/slsa-github-generator"
+            }
+          ],
+          "status": "needs-review",
+          "value": "build"
+        }
+      ],
+      "sources": [
+        {
+          "description": "Project repository — reference implementation of SLSA L3 provenance generation for GitHub Actions.",
+          "url": "https://github.com/slsa-framework/slsa-github-generator"
+        },
+        {
+          "description": "SLSA build-track spec the tool implements.",
+          "url": "https://slsa.dev/spec/v1.0/build-track"
+        }
+      ],
+      "stewarded_by": "unknown",
+      "stewarded_by_note": "Lives under the slsa-framework GitHub org; OSSF stewardship not yet\nresearched. Likely shares stewardship with the SLSA project itself.\n",
+      "stewarded_by_status": "needs-review",
+      "summary": "Reference implementations of SLSA Level 3 build provenance generators\nfor GitHub Actions. Produces signed in-toto attestations bound to the\nbuilder identity per the SLSA build track.\n",
+      "upstream_status": "unknown"
+    },
+    {
+      "categories": [
+        "specification"
+      ],
+      "id": "slsa-provenance",
+      "incoming": [
+        {
+          "kind": "consumes",
+          "source_id": "guac",
+          "sources": [
+            {
+              "description": "GUAC ingests SLSA Provenance as one of its supported attestation types into the supply-chain knowledge graph.",
+              "url": "https://docs.guac.sh/"
+            }
+          ],
+          "status": "confirmed"
+        },
+        {
+          "kind": "consumes",
+          "source_id": "slsa-verifier",
+          "sources": [
+            {
+              "description": "Verifier's primary input is the SLSA Provenance attestation accompanying an artefact.",
+              "url": "https://github.com/slsa-framework/slsa-verifier"
+            }
+          ],
+          "status": "confirmed"
+        },
+        {
+          "kind": "produces",
+          "note": "Conforming SLSA build-track implementations emit signed SLSA Provenance for every artefact they produce.",
+          "source_id": "slsa",
+          "sources": [
+            {
+              "description": "SLSA Provenance is the output format the SLSA build track produces and the verification track consumes.",
+              "url": "https://slsa.dev/spec/v1.0/provenance"
+            }
+          ],
+          "status": "confirmed"
+        },
+        {
+          "kind": "produces",
+          "source_id": "slsa-github-generator",
+          "sources": [
+            {
+              "description": "Generator's purpose is to emit SLSA Provenance attestations for built artefacts.",
+              "url": "https://github.com/slsa-framework/slsa-github-generator"
+            }
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "kind": "artifact",
+      "name": "SLSA Provenance",
+      "personas": [
+        {
+          "note": "Producers generate provenance during their build pipelines; downstream consumers verify it but do not produce it.",
+          "sources": [
+            {
+              "description": "Producers adopt SLSA build levels to emit provenance.",
+              "url": "https://slsa.dev/spec/v1.0/build-track"
+            }
+          ],
+          "status": "needs-review",
+          "value": "software-producer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "Provenance is produced during the build phase. Confirm whether the spec also formally covers verification-at-distribution.",
+          "sources": [
+            {
+              "description": "Provenance is generated by the build platform.",
+              "url": "https://slsa.dev/spec/v1.0/provenance"
+            }
+          ],
+          "status": "needs-review",
+          "value": "build"
+        }
+      ],
+      "sources": [
+        {
+          "description": "The SLSA v1.0 Provenance specification — fields, format, and verification model.",
+          "url": "https://slsa.dev/spec/v1.0/provenance"
+        },
+        {
+          "description": "SLSA build track defining the levels at which provenance is produced and verified.",
+          "url": "https://slsa.dev/spec/v1.0/build-track"
+        }
+      ],
+      "summary": "Cryptographically attested record of how a software artifact was built,\nincluding the build platform identity, source revision, build\nparameters, and the resulting artifact digest.\n"
+    },
+    {
+      "categories": [
+        "tooling"
+      ],
+      "id": "slsa-verifier",
+      "kind": "project",
+      "name": "slsa-verifier",
+      "personas": [
+        {
+          "note": "Producers verify SLSA artefacts they depend on (e.g., transitive build tools) before incorporating them into their own builds.",
+          "sources": [
+            {
+              "description": "Producer-side verifier use case.",
+              "url": "https://github.com/slsa-framework/slsa-verifier"
+            }
+          ],
+          "status": "needs-review",
+          "value": "software-producer"
+        },
+        {
+          "note": "Consumers (manufacturers, end users) run the verifier on artefacts they install to confirm SLSA build expectations.",
+          "sources": [
+            {
+              "description": "Consumer-side verifier use case.",
+              "url": "https://github.com/slsa-framework/slsa-verifier"
+            }
+          ],
+          "status": "needs-review",
+          "value": "software-consumer"
+        }
+      ],
+      "relationships": [
+        {
+          "kind": "consumes",
+          "sources": [
+            {
+              "description": "Verifier's primary input is the SLSA Provenance attestation accompanying an artefact.",
+              "url": "https://github.com/slsa-framework/slsa-verifier"
+            }
+          ],
+          "status": "confirmed",
+          "target": "slsa-provenance"
+        },
+        {
+          "kind": "implements",
+          "sources": [
+            {
+              "description": "slsa-verifier is the reference verifying-system per the SLSA verifying-systems guidance.",
+              "url": "https://slsa.dev/spec/v1.0/verifying-systems"
+            }
+          ],
+          "status": "confirmed",
+          "target": "slsa"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "Producer-side use case — building pipelines run the verifier on their inputs (e.g., reusable workflows) to enforce SLSA constraints.",
+          "sources": [
+            {
+              "description": "Repository README — verifier validates SLSA provenance produced by SLSA-conformant builders.",
+              "url": "https://github.com/slsa-framework/slsa-verifier"
+            }
+          ],
+          "status": "needs-review",
+          "value": "build"
+        },
+        {
+          "note": "Consumer-side use case — downstream distributors and end users run the verifier on artefacts pulled from registries before installing them.",
+          "sources": [
+            {
+              "description": "Verifier is the canonical pre-install gate for SLSA Provenance.",
+              "url": "https://github.com/slsa-framework/slsa-verifier"
+            }
+          ],
+          "status": "needs-review",
+          "value": "distribution"
+        }
+      ],
+      "sources": [
+        {
+          "description": "Project repository — reference SLSA Provenance verifier implementation.",
+          "url": "https://github.com/slsa-framework/slsa-verifier"
+        },
+        {
+          "description": "SLSA verifying-systems guidance.",
+          "url": "https://slsa.dev/spec/v1.0/verifying-systems"
+        }
+      ],
+      "stewarded_by": "unknown",
+      "stewarded_by_note": "Lives under the slsa-framework GitHub org; OSSF stewardship not yet\nresearched. Likely shares stewardship with the SLSA project itself.\n",
+      "stewarded_by_status": "needs-review",
+      "summary": "Reference implementation of the SLSA Provenance verifier. Consumes\nsigned in-toto attestations, validates the builder identity, and\nenforces SLSA build-level expectations on incoming artefacts.\n",
+      "upstream_status": "unknown"
+    },
+    {
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -2743,6 +3565,9 @@
         "TAC",
         "OpenSSF TAC"
       ],
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "persona": "other",
@@ -2789,6 +3614,57 @@
       "type": "committee"
     },
     {
+      "aliases": [
+        "VEX"
+      ],
+      "categories": [
+        "specification"
+      ],
+      "id": "vex",
+      "kind": "artifact",
+      "name": "Vulnerability Exploitability eXchange",
+      "personas": [
+        {
+          "note": "Consumers ingest VEX to filter vuln scanner output; producers issue VEX about their own products.",
+          "sources": [
+            {
+              "description": "Consumer use case for VEX.",
+              "url": "https://www.cisa.gov/resources-tools/resources/vulnerability-exploitability-exchange-vex-use-cases"
+            }
+          ],
+          "status": "needs-review",
+          "value": "software-consumer"
+        }
+      ],
+      "sdlc_stages": [
+        {
+          "note": "VEX statements are consumed downstream to suppress false-positive vuln noise; produced upstream by vendors.",
+          "sources": [
+            {
+              "description": "VEX is consumed by downstream tools and end users.",
+              "url": "https://www.cisa.gov/resources-tools/resources/vulnerability-exploitability-exchange-vex-use-cases"
+            }
+          ],
+          "status": "needs-review",
+          "value": "consumer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "CISA VEX use cases — the primary reference for VEX semantics and adoption.",
+          "url": "https://www.cisa.gov/resources-tools/resources/vulnerability-exploitability-exchange-vex-use-cases"
+        },
+        {
+          "description": "OpenVEX specification — one of the concrete VEX formats.",
+          "url": "https://github.com/openvex/spec"
+        }
+      ],
+      "summary": "A machine-readable statement asserting whether a known vulnerability\naffects a given software artifact (and under what conditions). Pairs\nwith SBOM and OSV records to reduce false-positive vuln signal.\n"
+    },
+    {
+      "categories": [
+        "governance"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -2872,6 +3748,9 @@
       "type": "working-group"
     },
     {
+      "categories": [
+        "tooling"
+      ],
       "cell_synopses": [
         {
           "persona": "software-consumer",
@@ -2962,6 +3841,33 @@
       "stewarded_by_status": "confirmed",
       "summary": "Enables continuous software delivery onto air-gapped, disconnected, or otherwise constrained systems by bundling applications and their dependencies into portable packages.",
       "upstream_status": "sandbox"
+    }
+  ],
+  "relationship_kinds": [
+    {
+      "incoming_display": "consumed by",
+      "kind": "consumes",
+      "outgoing_display": "consumes"
+    },
+    {
+      "incoming_display": "extended by",
+      "kind": "extends",
+      "outgoing_display": "extends"
+    },
+    {
+      "incoming_display": "implemented by",
+      "kind": "implements",
+      "outgoing_display": "implements"
+    },
+    {
+      "incoming_display": "produced by",
+      "kind": "produces",
+      "outgoing_display": "produces"
+    },
+    {
+      "incoming_display": "supersedes",
+      "kind": "superseded-by",
+      "outgoing_display": "superseded by"
     }
   ],
   "sdlc_stages": [

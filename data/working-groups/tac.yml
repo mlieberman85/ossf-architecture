@@ -30,3 +30,4 @@ cell_synopses:
   synopsis: 'Provides technical oversight for the OpenSSF as a whole: project lifecycle approval, working-group
     charters, technical funding allocation, conflict resolution.'
   status: confirmed
+categories: [governance]

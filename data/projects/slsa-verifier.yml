@@ -1,0 +1,57 @@
+id: slsa-verifier
+name: slsa-verifier
+summary: |
+  Reference implementation of the SLSA Provenance verifier. Consumes
+  signed in-toto attestations, validates the builder identity, and
+  enforces SLSA build-level expectations on incoming artefacts.
+sdlc_stages:
+- value: build
+  status: needs-review
+  note: Producer-side use case — building pipelines run the verifier on their inputs (e.g., reusable workflows) to enforce SLSA constraints.
+  sources:
+  - url: https://github.com/slsa-framework/slsa-verifier
+    description: Repository README — verifier validates SLSA provenance produced by SLSA-conformant builders.
+- value: distribution
+  status: needs-review
+  note: Consumer-side use case — downstream distributors and end users run the verifier on artefacts pulled from registries before installing them.
+  sources:
+  - url: https://github.com/slsa-framework/slsa-verifier
+    description: Verifier is the canonical pre-install gate for SLSA Provenance.
+upstream_status: unknown
+personas:
+- value: software-producer
+  status: needs-review
+  note: Producers verify SLSA artefacts they depend on (e.g., transitive build tools) before incorporating them into their own builds.
+  sources:
+  - url: https://github.com/slsa-framework/slsa-verifier
+    description: Producer-side verifier use case.
+- value: software-consumer
+  status: needs-review
+  note: Consumers (manufacturers, end users) run the verifier on artefacts they install to confirm SLSA build expectations.
+  sources:
+  - url: https://github.com/slsa-framework/slsa-verifier
+    description: Consumer-side verifier use case.
+stewarded_by: unknown
+stewarded_by_status: needs-review
+stewarded_by_note: |
+  Lives under the slsa-framework GitHub org; OSSF stewardship not yet
+  researched. Likely shares stewardship with the SLSA project itself.
+sources:
+- url: https://github.com/slsa-framework/slsa-verifier
+  description: Project repository — reference SLSA Provenance verifier implementation.
+- url: https://slsa.dev/spec/v1.0/verifying-systems
+  description: SLSA verifying-systems guidance.
+relationships:
+- kind: implements
+  target: slsa
+  status: confirmed
+  sources:
+  - url: https://slsa.dev/spec/v1.0/verifying-systems
+    description: slsa-verifier is the reference verifying-system per the SLSA verifying-systems guidance.
+- kind: consumes
+  target: slsa-provenance
+  status: confirmed
+  sources:
+  - url: https://github.com/slsa-framework/slsa-verifier
+    description: Verifier's primary input is the SLSA Provenance attestation accompanying an artefact.
+categories: [tooling]

@@ -15,7 +15,7 @@ Audiences:
 - **Governing Board** — for strategic visibility into where the
   foundation has coverage versus where gaps remain.
 
-Corpus snapshot: **25 project records**,
+Corpus snapshot: **28 project records**,
 **12 working-group / committee records**.
 
 ## Maturity-level counts
@@ -26,7 +26,7 @@ Corpus snapshot: **25 project records**,
 | `incubating` | 5 |
 | `graduated` | 3 |
 | `archived` | 0 |
-| `unknown` | 2 |
+| `unknown` | 5 |
 
 ## SDLC-axis coverage
 
@@ -37,8 +37,8 @@ Multi-stage records contribute to every stage they include.
 |---|---:|
 | `producer` | 10 |
 | `source` | 14 |
-| `build` | 11 |
-| `distribution` | 12 |
+| `build` | 14 |
+| `distribution` | 13 |
 | `consumer` | 7 |
 | `dependencies` | 7 |
 
@@ -49,15 +49,15 @@ contribute to every persona they include.
 
 | Persona | record count |
 |---|---:|
-| `software-producer` | 30 |
+| `software-producer` | 33 |
 | `software-distributor` | 7 |
-| `software-consumer` | 20 |
+| `software-consumer` | 21 |
 | `other` | 11 |
 
 ## Review-debt backlog
 
 The full set of `needs-review` classifications across the corpus
-(41 entries). Each row shows the file and JSON
+(52 entries). Each row shows the file and JSON
 pointer where the classification lives, the inferred value, and the
 curator's note explaining the inference. A reviewer with a credible
 upstream citation can open the file, flip `status` to `confirmed`, and
@@ -72,6 +72,7 @@ remove the note.
 | `data/projects/fuzzingbrain.yml/sdlc_stages/0` | `source` *(needs-review)* | Provisional; "fuzzing" projects historically span source and build stages. Awaiting public docs to refine. |
 | `data/projects/gemara.yml/sdlc_stages/0` | `source` *(needs-review)* | Governance controls often live at the source-repo level; confirm with upstream docs. |
 | `data/projects/guac.yml/sdlc_stages/1` | `consumer` *(needs-review)* | Consumers query GUAC for supply-chain insights at evaluation time; confirm formal stage scoping with upstream docs. |
+| `data/projects/in-toto.yml/sdlc_stages/0` | `build` *(needs-review)* | in-toto's primary concern is recording and verifying build-time steps; the spec is implemented by build platforms emitting attestations. |
 | `data/projects/openbao.yml/sdlc_stages/0` | `build` *(needs-review)* | Build pipelines consume secrets from OpenBao at build time; confirm whether the project formally scopes the build stage. |
 | `data/projects/openvex.yml/sdlc_stages/1` | `consumer` *(needs-review)* | Consumers ingest VEX documents during evaluation; confirm formal stage scoping. |
 | `data/projects/protobom.yml/sdlc_stages/1` | `distribution` *(needs-review)* | SBOMs travel with artifacts through distribution; confirm whether the project formally scopes the distribution stage. |
@@ -79,6 +80,9 @@ remove the note.
 | `data/projects/scorecard.yml/sdlc_stages/1` | `build` *(needs-review)* | Some checks (signed releases, packaging) touch the build/release stage; confirm whether to also tag `build`. |
 | `data/projects/secure-agentic-framework.yml/sdlc_stages/0` | `producer` *(needs-review)* | Provisional; "agentic framework" naming suggests developer/producer tooling (likely AI-assisted). Awaiting public docs. |
 | `data/projects/sigstore.yml/sdlc_stages/2` | `consumer` *(needs-review)* | Sigstore's verification flows are exercised by consumers at install time; confirm with upstream verification docs. |
+| `data/projects/slsa-github-generator.yml/sdlc_stages/0` | `build` *(needs-review)* | Tool runs at build time inside CI to emit SLSA Provenance for the produced artefact. |
+| `data/projects/slsa-verifier.yml/sdlc_stages/0` | `build` *(needs-review)* | Producer-side use case — building pipelines run the verifier on their inputs (e.g., reusable workflows) to enforce SLSA constraints. |
+| `data/projects/slsa-verifier.yml/sdlc_stages/1` | `distribution` *(needs-review)* | Consumer-side use case — downstream distributors and end users run the verifier on artefacts pulled from registries before installing them. |
 | `data/projects/slsa.yml/sdlc_stages/1` | `distribution` *(needs-review)* | SLSA provenance flows through distribution channels; confirm whether the framework formally scopes distribution-stage controls. |
 | `data/working-groups/ai-ml-security.yml/sdlc_stages/1` | `distribution` *(needs-review)* | AI-model distribution practices overlap with general distribution; confirm explicit WG scoping. |
 | `data/working-groups/ai-ml-security.yml/sdlc_stages/2` | `consumer` *(needs-review)* | AI-consumer verification flows are within scope; confirm explicit WG framing. |
@@ -100,11 +104,15 @@ remove the note.
 | `data/projects/fuzzingbrain.yml/personas/0` | `software-producer` *(needs-review)* | Provisional; fuzzing tools typically target producers (maintainers running fuzzers). Awaiting public docs. |
 | `data/projects/gemara.yml/personas/1` | `software-producer` *(needs-review)* | Maintainers may use Gemara to express their controls; confirm with upstream documentation. |
 | `data/projects/guac.yml/personas/1` | `software-producer` *(needs-review)* | Producers may also publish/consume their own metadata via GUAC; confirm with upstream guidance. |
+| `data/projects/in-toto.yml/personas/0` | `software-producer` *(needs-review)* | Producers integrate in-toto into their build platforms to emit attestations; consumers verify the same attestations downstream. |
 | `data/projects/minder.yml/personas/1` | `other` *(needs-review)* | Compliance teams reportedly use Minder; confirm formal persona scope. |
 | `data/projects/osps-baseline.yml/personas/1` | `other` *(needs-review)* | Compliance/risk reviewers may treat the baseline as a checklist; confirm formal persona scope. |
 | `data/projects/osv-schema.yml/personas/2` | `software-producer` *(needs-review)* | Producers may publish OSV records for vulnerabilities in their software; confirm formal persona scope. |
 | `data/projects/secure-agentic-framework.yml/personas/0` | `software-producer` *(needs-review)* | Provisional; agentic-AI security tooling typically targets producers. Awaiting public docs. |
 | `data/projects/secure-agentic-framework.yml/personas/1` | `other` *(needs-review)* | Governance/policy aspects may apply if the framework addresses AI safety; awaiting public docs. |
+| `data/projects/slsa-github-generator.yml/personas/0` | `software-producer` *(needs-review)* | Producers (maintainers, CI authors) install the generator into their build workflows; consumers do not run it. |
+| `data/projects/slsa-verifier.yml/personas/0` | `software-producer` *(needs-review)* | Producers verify SLSA artefacts they depend on (e.g., transitive build tools) before incorporating them into their own builds. |
+| `data/projects/slsa-verifier.yml/personas/1` | `software-consumer` *(needs-review)* | Consumers (manufacturers, end users) run the verifier on artefacts they install to confirm SLSA build expectations. |
 | `data/projects/zarf.yml/personas/1` | `software-distributor` *(needs-review)* | Zarf reshapes the distribution model; confirm whether to classify the project as a distributor itself or a tool used by distributors. |
 | `data/working-groups/bear.yml/personas/1` | `software-producer` *(needs-review)* | BEAR's work shapes the producer community indirectly via DEI initiatives; confirm scope. |
 | `data/working-groups/securing-critical-projects-wg.yml/personas/1` | `other` *(needs-review)* | Funding/policy aspects may have been in scope (e.g., Alpha-Omega coordination); confirm with historical charter. |
@@ -116,8 +124,18 @@ remove the note.
 |---|---|---|
 | `data/projects/fuzzingbrain.yml/stewarded_by` | `unknown` *(needs-review)* | Project still in LF formation; stewarding WG not yet assigned in ossf/tac README at the 2026-06-04 retrieval. |
 | `data/projects/gemara.yml/stewarded_by` | `unknown` *(needs-review)* | No WG mapping found in the ossf/tac README at the 2026-06-04 retrieval; needs upstream confirmation. |
+| `data/projects/in-toto.yml/stewarded_by` | `unknown` *(needs-review)* | in-toto is a CNCF incubating project, not directly OSSF-stewarded.
+Cross-foundation collaboration via the SLSA project; confirm whether
+any OSSF WG formally tracks the relationship.
+ |
 | `data/projects/openbao.yml/stewarded_by` | `unknown` *(needs-review)* | No WG mapping found in the ossf/tac README at the 2026-06-04 retrieval; needs upstream confirmation. |
 | `data/projects/oss-crs.yml/stewarded_by` | `unknown` *(needs-review)* | No WG mapping found in the ossf/tac README at the 2026-06-04 retrieval; needs upstream confirmation. |
+| `data/projects/slsa-github-generator.yml/stewarded_by` | `unknown` *(needs-review)* | Lives under the slsa-framework GitHub org; OSSF stewardship not yet
+researched. Likely shares stewardship with the SLSA project itself.
+ |
+| `data/projects/slsa-verifier.yml/stewarded_by` | `unknown` *(needs-review)* | Lives under the slsa-framework GitHub org; OSSF stewardship not yet
+researched. Likely shares stewardship with the SLSA project itself.
+ |
 
 ## Unknown-stewardship list
 
@@ -130,8 +148,18 @@ update once the relationship is established.
 |---|---|---|
 | **FuzzingBrain** (`fuzzingbrain`) | `data/projects/fuzzingbrain.yml` | Project still in LF formation; stewarding WG not yet assigned in ossf/tac README at the 2026-06-04 retrieval. |
 | **Gemara** (`gemara`) | `data/projects/gemara.yml` | No WG mapping found in the ossf/tac README at the 2026-06-04 retrieval; needs upstream confirmation. |
+| **in-toto** (`in-toto`) | `data/projects/in-toto.yml` | in-toto is a CNCF incubating project, not directly OSSF-stewarded.
+Cross-foundation collaboration via the SLSA project; confirm whether
+any OSSF WG formally tracks the relationship.
+ |
 | **OpenBao** (`openbao`) | `data/projects/openbao.yml` | No WG mapping found in the ossf/tac README at the 2026-06-04 retrieval; needs upstream confirmation. |
 | **OSS-CRS** (`oss-crs`) | `data/projects/oss-crs.yml` | No WG mapping found in the ossf/tac README at the 2026-06-04 retrieval; needs upstream confirmation. |
+| **slsa-github-generator** (`slsa-github-generator`) | `data/projects/slsa-github-generator.yml` | Lives under the slsa-framework GitHub org; OSSF stewardship not yet
+researched. Likely shares stewardship with the SLSA project itself.
+ |
+| **slsa-verifier** (`slsa-verifier`) | `data/projects/slsa-verifier.yml` | Lives under the slsa-framework GitHub org; OSSF stewardship not yet
+researched. Likely shares stewardship with the SLSA project itself.
+ |
 
 ## Where to go next
 

@@ -57,3 +57,4 @@ cell_synopses:
   synopsis: Producers' build-time SBOMs are attached to the artefact and travel through distribution channels.
   status: needs-review
   note: Distribution-stage tag is a flow observation, not Protobom's stated central scope.
+categories: [specification, tooling]

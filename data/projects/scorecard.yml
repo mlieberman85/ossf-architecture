@@ -66,3 +66,18 @@ cell_synopses:
     dependency-update, vulnerability scanning, etc. — and assigns each a per-check score so the producer
     can spot gaps.
   status: confirmed
+relationships:
+- kind: produces
+  target: sarif
+  status: confirmed
+  sources:
+  - url: https://github.com/ossf/scorecard
+    description: Scorecard emits its check results in SARIF format for ingestion by GitHub Code Scanning and other SARIF consumers.
+- kind: consumes
+  target: osv-record
+  status: needs-review
+  sources:
+  - url: https://github.com/ossf/scorecard
+    description: Scorecard's Vulnerabilities check queries the OSV database; the boundary between record-format and database-query is what's under review.
+  note: Scorecard reads vulnerability data via the OSV API; whether that counts as consuming OSV records or only querying the database is a curator judgement call.
+categories: [tooling]

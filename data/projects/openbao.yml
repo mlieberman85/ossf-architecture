@@ -57,3 +57,4 @@ cell_synopses:
   synopsis: Producers run OpenBao to manage the secrets their applications consume at runtime, replacing
     static configuration with short-lived, audited credential leases.
   status: confirmed
+categories: [tooling]

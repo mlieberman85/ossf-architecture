@@ -1,0 +1,56 @@
+# Structural gaps in the OSSF architecture corpus
+
+<!-- generated_by: scripts/generators/gaps.py -->
+<!-- audiences: tac, governing-board, community -->
+
+This document is derived from the relationship graph in `data/`. It
+lists structural gaps the corpus currently exposes; it is not curated,
+and any change here reflects a change in the data.
+
+Sections always render in the same order, even when empty, to keep
+diffs informative.
+
+## Specifications without implementing tooling
+
+{% if specs_without_tooling_bullets %}
+{% for line in specs_without_tooling_bullets %}
+{{ line }}
+{% endfor %}
+{% else %}
+_No gaps detected._
+{% endif %}
+
+## Artifacts with producers but no consumers
+
+{% if artifacts_p_no_c_bullets %}
+{% for line in artifacts_p_no_c_bullets %}
+{{ line }}
+{% endfor %}
+{% else %}
+_No gaps detected._
+{% endif %}
+
+## Artifacts with consumers but no producers
+
+{% if artifacts_c_no_p_bullets %}
+{% for line in artifacts_c_no_p_bullets %}
+{{ line }}
+{% endfor %}
+{% else %}
+_No gaps detected._
+{% endif %}
+
+## Tools with no modelled artifact flow
+
+{% if tools_no_flow_bullets %}
+{% for line in tools_no_flow_bullets %}
+{{ line }}
+{% endfor %}
+{% else %}
+_No gaps detected._
+{% endif %}
+
+---
+
+Generated from `data/` by `scripts/generators/gaps.py`. To update the
+report, edit the relevant YAML records and run `make generate`.

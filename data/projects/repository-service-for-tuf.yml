@@ -44,3 +44,4 @@ cell_synopses:
   synopsis: Registries and mirrors run RSTUF to add TUF-style signed metadata over the artefacts they
     serve, so downstream clients can detect tampering between the registry and themselves.
   status: confirmed
+categories: [tooling]

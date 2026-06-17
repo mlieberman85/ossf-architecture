@@ -60,3 +60,4 @@ cell_synopses:
   status: needs-review
   note: Distribution-stage producer use case; bomctl is currently distribution-tagged needs-review on
     the record itself.
+categories: [tooling]

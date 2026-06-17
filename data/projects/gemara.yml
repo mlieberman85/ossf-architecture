@@ -39,3 +39,4 @@ cell_synopses:
     form alongside the source they control.
   status: needs-review
   note: Producer-side adoption is the design intent but documentation is sparse; confirm with upstream.
+categories: [specification]

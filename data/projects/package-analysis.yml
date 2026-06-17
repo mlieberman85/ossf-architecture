@@ -58,3 +58,4 @@ cell_synopses:
     can detect malicious behaviour (network exfiltration, credential theft, backdoors) before consumers
     download them.
   status: confirmed
+categories: [tooling, data-source]

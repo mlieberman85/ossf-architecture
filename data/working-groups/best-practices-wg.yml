@@ -40,3 +40,4 @@ cell_synopses:
   synopsis: Stewards source-layer best-practice work (Scorecard, Best Practices Badge, education materials)
     targeting open source maintainers and the repos they manage.
   status: confirmed
+categories: [governance, best-practices]

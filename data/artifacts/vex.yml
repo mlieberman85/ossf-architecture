@@ -1,0 +1,28 @@
+id: vex
+name: Vulnerability Exploitability eXchange
+aliases:
+- VEX
+summary: |
+  A machine-readable statement asserting whether a known vulnerability
+  affects a given software artifact (and under what conditions). Pairs
+  with SBOM and OSV records to reduce false-positive vuln signal.
+sources:
+- url: https://www.cisa.gov/resources-tools/resources/vulnerability-exploitability-exchange-vex-use-cases
+  description: CISA VEX use cases — the primary reference for VEX semantics and adoption.
+- url: https://github.com/openvex/spec
+  description: OpenVEX specification — one of the concrete VEX formats.
+categories: [specification]
+sdlc_stages:
+- value: consumer
+  status: needs-review
+  note: VEX statements are consumed downstream to suppress false-positive vuln noise; produced upstream by vendors.
+  sources:
+  - url: https://www.cisa.gov/resources-tools/resources/vulnerability-exploitability-exchange-vex-use-cases
+    description: VEX is consumed by downstream tools and end users.
+personas:
+- value: software-consumer
+  status: needs-review
+  note: Consumers ingest VEX to filter vuln scanner output; producers issue VEX about their own products.
+  sources:
+  - url: https://www.cisa.gov/resources-tools/resources/vulnerability-exploitability-exchange-vex-use-cases
+    description: Consumer use case for VEX.

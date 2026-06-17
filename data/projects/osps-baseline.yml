@@ -60,3 +60,4 @@ cell_synopses:
   synopsis: Baseline requirements that anchor at the repository — branch protection, signed commits, vulnerability
     disclosure metadata, contribution policies — live here and are graded by ORBIT-aligned tooling.
   status: confirmed
+categories: [specification, best-practices]

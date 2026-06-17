@@ -61,3 +61,4 @@ cell_synopses:
   synopsis: Signed model manifests travel with the model through Hugging Face, registries, and other ML
     distribution channels, so the signature is available wherever the model is fetched.
   status: confirmed
+categories: [specification]
